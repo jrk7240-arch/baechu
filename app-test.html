@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배추사업 길잡이</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c7a4b">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="배추 길잡이">
+<style>
+:root{--bg:#f3f5ee;--card:#ffffff;--ink:#1b2a1f;--muted:#56655a;--line:#d3dccd;--accent:#2c7a4b;--accent-soft:#e3f0e6;--up:#b3372e;--down:#1f5fa8;--warn:#9a5b00;--warn-soft:#fbefd8;--font-display:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;--font-body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{font-size:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.75;word-break:keep-all}
+main{max-width:860px;margin:0 auto;padding:24px 18px 80px;display:flex;flex-direction:column;gap:28px}
+header h1{font-family:var(--font-display);font-size:1.9rem;line-height:1.3;margin:8px 0 6px}
+header p,.intro p{margin:0;color:var(--muted);font-size:.9rem}
+.intro{display:flex;flex-direction:column;gap:10px}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:.85rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none}
+nav a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--font-display);font-size:1.35rem;line-height:1.35;margin:0}
+h3{font-size:1.02rem;margin:8px 0 0;font-weight:700}
+h4{font-size:.95rem;margin:6px 0 0;font-weight:700}
+p{margin:0}
+.lead{font-weight:500;background:var(--accent-soft);border-left:6px solid var(--accent);padding:12px 14px}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.key li{font-size:1.02rem}
+.key b{color:var(--accent)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left;white-space:normal}
+thead th{background:var(--accent-soft);font-weight:700}
+tbody tr:last-child td{border-bottom:0}
+.up{color:var(--up);font-weight:700}.dn{color:var(--down);font-weight:700}
+.note{font-size:.82rem;color:var(--muted)}
+.warn{background:var(--warn-soft);border-left:6px solid var(--warn);padding:10px 14px;font-size:.92rem}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:560px;height:auto}
+.chart text{font-family:var(--font-body)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px solid var(--muted)}
+.check li{list-style:"□  "}
+#ask textarea,#ask input{width:100%;font:inherit;font-size:1rem;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#ask textarea{min-height:150px}
+#ask .row{display:flex;flex-wrap:wrap;gap:10px}
+#ask button{font:inherit;font-size:1.05rem;font-weight:700;padding:14px 22px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+#ask button.sub{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:500}
+#ask button[disabled]{opacity:.55}
+#askmsg{font-weight:700;color:var(--accent);min-height:1.6em}
+footer{font-size:.8rem;color:var(--muted)}
+@media (max-width:480px){html{font-size:18px}section{padding:18px 14px}}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px}summary{cursor:pointer;font-weight:700;color:var(--accent)}details[open]>summary{margin-bottom:12px}details>*+*{margin-top:12px}
+
+th,td{white-space:normal}
+.tw{overflow-x:visible}
+.tw.keep th,.tw.keep td{padding-left:6px;padding-right:6px}
+.tw.stack{border:0}
+.tw.stack table,.tw.stack tbody,.tw.stack tr,.tw.stack td,.tw.stack tbody th{display:block;width:auto}
+.tw.stack thead{display:none}
+.tw.stack tr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;background:var(--card)}
+.tw.stack tr:last-child{margin-bottom:0}
+.tw.stack td{border:0;padding:3px 0;text-align:left;font-size:.95rem}
+.tw.stack td:first-child{font-weight:700;font-size:1.05rem;color:var(--accent);padding-bottom:6px}
+.tw.stack td:not(:first-child)[data-l]::before{content:attr(data-l) " : ";font-weight:700;color:var(--muted)}
+.tw.stack td:empty{display:none}
+.chart{overflow-x:visible}
+.chart svg{min-width:0}
+.calrow{flex-wrap:wrap;overflow-x:visible}
+h4{color:var(--accent)}
+.fb{margin-top:6px;padding:14px;border:2px dashed var(--line);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.fb label{font-weight:700;font-size:.98rem}
+.fb p{margin:0}
+.fb textarea{width:100%;font:inherit;font-size:1rem;min-height:84px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.fb button{align-self:flex-start;font:inherit;font-size:1rem;font-weight:700;padding:11px 20px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.fb button[disabled]{opacity:.55}
+.fbmsg{font-weight:700;color:var(--accent);min-height:1.4em}
+.fbrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.inst{background:var(--accent-soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.inst[hidden]{display:none}
+.inst p{margin:0}
+.inst button{align-self:flex-start;font:inherit;font-size:1.05rem;font-weight:700;padding:12px 20px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+.fb button.mic,#ask button.mic{background:var(--card);color:var(--accent);border:2px solid var(--accent)}
+.fb button.mic.on,#ask button.mic.on{background:var(--up);border-color:var(--up);color:#fff}
+
+.way{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.way h3{margin:0}
+.way h3 span{display:inline-block;font-size:.78rem;font-weight:500;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:2px;vertical-align:middle;line-height:1.5}
+.way h3 span.up{background:#fbe6e3;color:var(--up)}
+.way h3 span.dn{background:#e3ecf8;color:var(--down)}
+.way h3 span.w{background:var(--warn-soft);color:var(--warn)}
+.way details{border:0;padding:0}
+.todo li b{color:var(--accent)}
+.todo li span{color:var(--muted);font-size:.9em}
+nav details{flex-basis:100%;background:var(--card);padding:8px 12px}
+nav details summary{font-size:.9rem}
+.navlist{display:flex;flex-wrap:wrap;gap:8px}
+#p1,#p2,#p3,#ref{background:var(--accent-soft);border-color:var(--accent)}
+.hint{font-size:.9rem;color:var(--ink);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+.fbd{margin-top:6px;border:2px dashed var(--line);background:var(--bg)}
+.fbd .fb{margin:0;padding:0;border:0;background:none}
+footer details{border:0;padding:0}
+details.prep{margin-top:8px;background:var(--bg);border-left:6px solid var(--accent);font-size:.95rem}
+.prep p b{color:var(--accent)}
+.prep ul,.prep ol{gap:6px}
+.prep details{background:var(--card)}
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fcgrid label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.9rem}
+.fcgrid input{font:inherit;font-size:1rem;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+.fcout{font-weight:700;color:var(--ink);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px}
+#fieldcalc button{font:inherit;font-size:1rem;font-weight:700;padding:11px 20px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+#fieldcalc button.sub{font-size:.85rem;padding:4px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;margin-left:6px}
+#fieldcalc button[hidden]{display:none}
+#fc-list li{font-size:.92rem}
+html.big{font-size:23px}
+@media (max-width:480px){html.big{font-size:21px}}
+.bigbtn{font:inherit;font-size:.95rem;font-weight:700;min-height:48px;padding:8px 18px;border:2px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);cursor:pointer;align-self:flex-start}
+html.big .bigbtn{background:var(--accent);color:#fff}
+.hdrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+nav a,.navlist a{min-height:48px;display:inline-flex;align-items:center}
+summary{min-height:48px;padding:10px 0;box-sizing:border-box}
+button{min-height:48px}
+.asof{margin:-8px 0 0;font-size:.8rem;color:var(--muted)}
+.today{background:var(--card);border:3px solid var(--accent);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.tdhd{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.tdhd b{font-size:1.25rem;color:var(--accent)}
+.tdhd span{font-size:.8rem;color:var(--muted)}
+.big4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big4>div{background:var(--accent-soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.big4 .k{font-size:.8rem;color:var(--muted);line-height:1.35}
+.big4 b{font-size:1.45rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.big4 .s{font-size:.8rem;line-height:1.35}
+.lights{list-style:none;padding:0;margin:0;gap:8px}
+.lights li{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;line-height:1.5}
+.lights i{flex:0 0 18px;height:18px;border-radius:50%;margin-top:4px;background:var(--muted)}
+.lights li.lt-up i{background:var(--up)}.lights li.lt-dn i{background:var(--down)}.lights li.lt-mid i{background:#9aa39c}
+.hyp{border-top:1px dashed var(--line);padding-top:8px}
+.hyp b{color:var(--warn)}
+
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem("baechu-big")==="1")document.documentElement.classList.add("big");}catch(e){}</script>
+<main>
+<header>
+  <div class="hdrow"><p>2026년 11월 28일 기준</p><button type="button" id="bigbtn" class="bigbtn" aria-pressed="false">글자 크게</button></div>
+  <h1>배추사업 길잡이</h1>
+</header>
+
+<div id="today" class="today">
+  <p class="tdhd"><b>오늘 한 장</b> <span>11월 28일 기준 · 값은 대아청과 10kg 한 망</span></p>
+  <div class="big4">
+    <div><span class="k">지난 한 주 값</span><b>4,982원</b><span class="s dn">전주보다 19% 내림</span></div>
+    <div><span class="k">다음 열흘 어림(12월 상순)</span><b>4,860원</b><span class="s">16번 중 12번이 3,820~5,160원</span></div>
+    <div><span class="k">이번 주 비·영하 7도</span><b>영하 7도 없음</b><span class="s">7일(월) 한때 비 · 아침 4~10도</span></div>
+    <div><span class="k">겨울배추 수매 공고</span><b>아직 없음</b><span class="s">11월 28일 유통공사 게시판</span></div>
+  </div>
+  <ul class="lights">
+    <li class="lt-dn"><i></i><span><b>해남 하루 물량</b> 5만 망 넘은 날이 이번 주 두 번(26일 5만 4,707망, 28일 5만 1,876망) → 내림 쪽</span></li>
+    <li class="lt-mid"><i></i><span><b>좋은·나쁜 값 차이</b> 1.7배로 2배 아래 → 아직 보통</span></li>
+    <li class="lt-dn"><i></i><span><b>가락 반입량</b> 28일 1,046톤, 평년(943톤)보다 11% 많음 → 내림 쪽</span></li>
+  </ul>
+  <p class="note">신호등: 빨강은 값이 오를 쪽, 파랑은 내릴 쪽, 회색은 아직 어느 쪽도 아님. 기준은 1장 '앞으로 지켜볼 신호' 표입니다. 어림은 Claude(AI)의 판단이라 틀릴 수 있습니다.</p>
+</div>
+
+<div class="intro">
+  <p>청원주식회사 두 분이 알고 싶어 하신 것(한두 달 시세, 곧 나올 산지)과 풀어야 할 숙제(자본금, 좋은 밭), 그리고 돈 셈을 차례로 정리했습니다. 값은 10kg 그물망 한 망 기준입니다.</p>
+  <p class="hint">장마다 맨 위에 결론을 두고, 제목 아래에 그 장 자료의 기준일을 적었습니다. 근거는 접어 두었습니다. <b style="color:var(--accent)">초록 글씨 제목</b>을 누르면 펼쳐집니다. 장마다 맨 아래 <b>이 장에 답하거나 묻기</b>를 누르면 적는 칸이 열립니다.</p>
+  <details><summary>쓴 자료 14가지 펼쳐 보기</summary>
+  <p style="color:var(--ink)"><b>읽은 자료</b>: 두 분의 장부·정산서와 말씀, 경매 기록 두 가지(대아청과 17년치 약 56만 7천 건, 가락시장 등급 기록 159만 건), 정부·기관 자료와 보도 10가지입니다.</p>
+  <ul style="margin:6px 0 0;padding-left:1.1em;color:var(--ink);font-size:.9rem;line-height:1.6;display:flex;flex-direction:column;gap:6px">
+  <li><b>청원주식회사 매출 장부와 정산서</b>: 매출 장부 엑셀(2024년 12월~2026년 11월)과 올해 10월 도매시장 정산서 다섯 장. 공장과 시장에서 남는 돈, 새는 돈, 밭마다의 평당 수확량을 여기서 셈했습니다.</li>
+  <li><b>두 분이 알려 주신 것</b>: 거래 구조, 작업비와 운임, 요즘 값, 계약 방식, 풀어야 할 숙제.</li>
+  <li><b>대아청과 경매 기록(가락시장)</b>: 2010년 1월~2026년 11월 28일, 17년치 약 56만 7천 건. 시세 흐름, 산지 출하 달력, 지역 성적, 품질에 따른 값 차이를 여기서 계산했습니다.</li>
+  <li><b>서울시농수산식품공사 가락시장 경매결과(서울 열린데이터광장)</b>: 등급(특·상·보통)이 적힌 배추류 경매 기록 약 159만 건, 2017~2026년. 등급별 값을 보는 데 썼습니다.</li>
+  <li><b>국가데이터처(옛 통계청)</b>: 가을배추 생산량과 재배면적, 2010~2025년. 생산량과 김장철 값의 관계를 보는 데 썼습니다.</li>
+  <li><b>농업관측센터 관측월보(한국농촌경제연구원)</b>: 올해 재배면적·작황·출하량 전망.</li>
+  <li><b>농촌진흥청 농업날씨</b>: 해남·영양·봉화 관측소의 날마다 비와 기온, 2014~2026년.</li>
+  <li><b>기상청</b>: 1개월·3개월 전망과 중기(10일)예보, 11월 27일 저녁 발표까지.</li>
+  <li><b>농림축산식품부</b>: 올해 수매비축·출하 조절 대책, 여름배추 값 자료, 배추·무 수출 간담회, 세제 개편안, 내년 농산물 안정생산·공급지원사업 발표, 농산물가격안정제(9월 10일).</li>
+  <li><b>농촌진흥청 소득조사</b>: 지역별 배추 농사 경영비, 2018~2025년.</li>
+  <li><b>농촌진흥청 병해충 발생정보</b>: 11월 배추 병해충 예보.</li>
+  <li><b>농업경영체 등록정보 현황서비스(농림축산식품부)</b>: 읍·면별 배추 재배 면적, 2025년. 군 안에서 배추밭이 어느 면에 몰려 있는지 보는 데 썼습니다.</li>
+  <li><b>정책 자금과 보증 안내</b>: 유통공사의 산지유통활성화자금·노지채소수급안정자금, 농림수산업자신용보증기금(농신보), 중소벤처기업진흥공단 매출채권 팩토링, 신용보증기금 매출채권보험, 도 농어촌 기금 공고. 자본금 장에 썼습니다.</li>
+  <li><b>농업 전문지와 보도</b>: 온라인도매시장 판매자 요건 폐지(2026년 9월), 해남 배추 수출, 해남 꿀통 피해, 가격안정제 품목 확대 요구, 지난 겨울배추 수매 시기, 가락시장 출하비용 보전(2026년 3월).</li>
+  </ul>
+  <p class="note">장부·정산서와 두 분 말씀 말고는 모두 누구나 볼 수 있는 공개 자료입니다. 자료별 주소와 이 길잡이가 말하지 못하는 것은 맨 아래 <a href="#limits">한계와 자료</a>에 적었습니다.</p>
+  </details>
+</div>
+
+<nav aria-label="바로 가기">
+  <a href="#summary">결론</a><a href="#near">두 달 값·날씨</a><a href="#todo">이번 달 할 일</a><a href="#p1">하나. 앞을 내다보기</a><a href="#p2">둘. 숙제와 새 길</a><a href="#p3">셋. 돈 셈</a><a href="#ref">넷. 참고 자료</a><a href="#ask">궁금한 점 적기</a>
+  <details><summary>22개 장 전체 목록</summary><div class="navlist"><a href="#forecast">1. 시세 전망</a><a href="#now">2. 지금 시장</a><a href="#winter">3. 겨울 해남</a><a href="#flow">4. 산지 출하 달력</a><a href="#weather">5. 날씨·정부</a><a href="#supply">6. 출하량 전망</a><a href="#fund">7. 자본금 마련</a><a href="#field">8. 좋은 밭 확보</a><a href="#gov">9. 내년 정부 사업</a><a href="#more">10. 안 해 본 길</a><a href="#biz">11. 우리 거래</a><a href="#choice">12. 공장이냐 시장이냐</a><a href="#money">13. 새는 돈</a><a href="#spot">14. 덜 확보한 물량</a><a href="#next">15. 내년 계약</a><a href="#farm">16. 농가 점검</a><a href="#quality">17. 품질 값 차이</a><a href="#month">18. 월별 값 달력</a><a href="#calendar">19. 값이 좋았던 열흘</a><a href="#region">20. 지역 성적표</a><a href="#base">21. 기초 자료</a><a href="#limits">22. 한계와 자료</a></div></details>
+</nav>
+
+<div id="inst" class="inst" hidden><b>앱처럼 설치하기</b><p id="insttxt"></p><button type="button" id="instbtn" hidden>앱으로 설치하기</button></div>
+
+<section id="summary">
+  <h2>한눈에 보는 결론</h2>
+  <p class="asof">11월 28일 기준</p>
+  <h3>가장 중요한 일곱 가지</h3>
+  <ol class="key">
+<li><b>두 달 시세: 오르기보다 옆걸음하거나 조금 내릴 가능성이 큽니다.</b> 지난 한 주(11월 23~28일) 대아청과 배추 평균은 한 망 4,982원으로 전주보다 19% 내렸습니다. 지난 16번의 겨울에 비춰 보면 12월은 4,700~4,900원, 1월 중순은 4,600원 안팎이 가운데 어림이고, 1월 하순에는 오른 해가 더 많았습니다(16번 중 9번). 해남 물량이 하루 5만 망을 넘기 시작해 12월 상순에 값이 더 눌릴 수 있습니다(Claude의 판단, 바로 아래 '앞으로 두 달 값과 날씨').</li>
+<li><b>두 달 날씨: 12월 첫 주는 평년보다 따뜻하고 7일(월)에 한때 비가 옵니다.</b> 12월과 1월도 평년보다 따뜻할 가능성이 크고(높을 확률 40~50%, 낮을 확률 10~20%), 비·눈은 비슷하거나 많겠습니다. 1월에는 찬 공기가 잠깐씩 내려와 기온이 크게 출렁일 수 있습니다(광주지방기상청 11월 23·26·27일 발표).</li>
+<li><b>곧 나올 산지: 12월과 1월은 해남이 75~91%입니다.</b> 12월 중순부터 나오는 양은 11월 하순의 3분의 1쯤으로 줄고, 1월 하순부터 진도가 늘어납니다(4장).</li>
+<li><b>자본금: 지금 움직일 것은 공장 선입금과 팩토링입니다.</b> 농신보 보증 대출은 재무제표가 나오는 3월 이후에 다시 두드리고, 받지 못한 돈 약 5,000만 원이 먼저 돌아야 합니다(7장).</li>
+<li><b>좋은 밭: 셈보다 닿는 길이 문제입니다.</b> 평당 51kg 밭은 1만 원을 줘도 1kg에 196원, 34kg 밭은 8,250원에도 243원입니다. 막힌 곳은 일등 농민과 닿는 길과 자본금입니다(8장).</li>
+<li><b>요즘 값이면 공장이 시장보다 더 남습니다.</b> 공장 kg당 283~296원, 가락시장 263원. 시장 값이 공장 kg 단가의 13배를 넘을 때만 시장이 낫습니다(12장).</li>
+<li><b>아직 안 해 보신 길이 있습니다.</b> 온라인도매시장, 8~9월 물량, 바닥 값을 넣은 공장 계약, 배추 수출, 세금 감면 확인(10장).</li>
+  </ol>
+  <details><summary>도매시장 기록에서 확인한 것 펼쳐 보기 (지역별 성적, 요일, 물량)</summary>
+  <h3>우리 지역별 한 줄</h3>
+  <div class="tw"><table><thead><tr><th class="l">지역</th><th class="l">가락시장에서</th></tr></thead><tbody>
+  <tr><td class="l"><b>해남</b><br>11·12·1월</td><td class="l up">11월은 17년 모두 시장 평균보다 높음(+13%)</td></tr>
+  <tr><td class="l"><b>고창</b><br>11월</td><td class="l dn">17년 중 11년 시장 평균보다 낮음</td></tr>
+  <tr><td class="l"><b>봉화</b><br>7·10월</td><td class="l dn">최근 3년 연속 시장 평균보다 낮음</td></tr>
+  <tr><td class="l"><b>영양</b><br>6·10월</td><td class="l up">길게 보면 시장 평균보다 5% 높음</td></tr>
+  </tbody></table></div>
+  <p class="note">대아청과 17년 기록으로 셈했습니다.</p>
+  
+  <ul>
+    <li><b>10월은 달 초가 비쌌습니다</b>(17년 중 16년). 7월은 반대로 달 말이 더 비쌌습니다(17년 중 14년).</li>
+    <li><b>월요일자 경매(일요일 밤)가 가장 값이 좋았습니다</b>(17년 중 13년, 그 주 평균보다 +2.7%).</li>
+    <li><b>물량이 몰리는 날은 값이 내렸습니다.</b> 평소보다 20% 넘게 많은 날은 6% 낮았고, 20% 넘게 적은 날은 9% 높았습니다.</li>
+    <li><b>품질에 따른 값 차이는 7~9월에 가장 큽니다.</b> 좋은 배추가 나쁜 배추의 3.5~5.1배를 받았습니다(2023~2026년 평균, 17장).</li>
+    <li><b>가락의 등급 '상'은 '특' 값의 60%였습니다.</b> 등급을 맞춰 견줘도 지역 간 값 차이는 거의 그대로였습니다.</li>
+    <li><b>올가을 해남은 비 온 날이 13년 가운데 가장 많았습니다</b>(10월 1일~11월 24일에 19~20일).</li>
+    <li><b>올해 따로 봐야 할 것 둘</b>: 해남에서 속잎이 갈변하는 '꿀통' 피해가 보도되고 있지만 두 분이 보신 밭은 평년보다 조금 많은 정도이고, 올해 가을배추 면적을 두고 농업관측센터(-1.7%)와 국가데이터처(+5.5%)의 숫자가 다릅니다.</li>
+  </ul>
+  </details>
+  <p class="warn">장부·정산서·경매 기록에서 확인한 사실과 Claude(AI)의 판단이 함께 들어 있습니다. 판단에는 그때마다 판단이라고 적었습니다. 결정은 밭과 거래처를 아시는 두 분의 몫입니다.</p>
+</section>
+
+<section id="near">
+  <h2>앞으로 두 달 값과 날씨</h2>
+  <p class="asof">11월 28일 기준</p>
+  <p class="lead">지난 한 주(11월 23~28일) 대아청과 배추는 하루 평균 8만 5천 망이 나와 한 망 4,982원을 받았습니다. 전주보다 19% 내렸고, 해남 물량이 하루 5만 망을 넘는 날이 나오기 시작했습니다. 지난 16번의 겨울에 비춰 보면 12월은 4,700~4,900원 언저리에서 옆걸음하거나 조금 내리고, 1월 하순에 오른 해가 많았습니다. 날씨는 12월~1월 평년보다 따뜻할 가능성이 큽니다.</p>
+  <p class="warn">값 어림은 지난 겨울들의 흐름을 올해에 대 본 Claude(AI)의 판단이고 틀릴 수 있습니다. 날씨는 기상청 발표를 옮긴 것입니다.</p>
+
+  <h3>지난 한 주 값 (대아청과, 10kg 한 망)</h3>
+  <div class="tw keep"><table><thead><tr><th>날짜</th><th>물량(망)</th><th>평균값</th><th>해남 비중</th></tr></thead><tbody>
+  <tr><td>11월 23일</td><td>89,123</td><td>4,752원</td><td>54%</td></tr>
+  <tr><td>11월 24일</td><td>81,408</td><td>4,564원</td><td>53%</td></tr>
+  <tr><td>11월 25일</td><td>66,249</td><td>5,669원</td><td>64%</td></tr>
+  <tr><td>11월 26일</td><td>90,350</td><td>5,278원</td><td>61%</td></tr>
+  <tr><td>11월 27일</td><td>92,600</td><td>5,465원</td><td>52%</td></tr>
+  <tr><td>11월 28일</td><td>93,050</td><td>4,312원</td><td>56%</td></tr>
+  </tbody></table></div>
+  <details><summary>전주, 다른 해, 산지별로 견주기</summary>
+  <ul>
+    <li><b>전주(11월 16~21일)</b>: 하루 평균 7만 7,783망, 한 망 6,130원. 이번 주는 물량이 10% 늘고 값이 19% 내렸습니다.</li>
+    <li><b>다른 해 같은 때(11월 하순 평균)</b>: 2021년 6,808원, 2022년 3,826원, 2023년 4,859원, 2024년 8,272원, 2025년 10,697원. 올해는 2023년과 비슷한 자리입니다.</li>
+    <li><b>11월 28일 산지별</b>: 해남 4,614원(56%, 5만 1,876망), 서산 4,565원(14%), 무안 2,662원(8%), 고창 4,316원(6%).</li>
+  </ul>
+  </details>
+
+  <h3>열흘마다 값 어림 (배추 전체 평균, Claude의 판단)</h3>
+  <div class="tw keep"><table><thead><tr><th>때</th><th>가운데 어림</th><th>16번 중 12번이 든 폭</th><th>지금보다 오른 해</th></tr></thead><tbody>
+  <tr><td>12월 상순</td><td>4,860원</td><td>3,820~5,160원</td><td>16번 중 4번</td></tr>
+  <tr><td>12월 중순</td><td>4,740원</td><td>3,790~5,620원</td><td>16번 중 5번</td></tr>
+  <tr><td>12월 하순</td><td>4,720원</td><td>3,560~5,840원</td><td>16번 중 6번</td></tr>
+  <tr><td>1월 상순</td><td>4,610원</td><td>3,550~6,410원</td><td>16번 중 7번</td></tr>
+  <tr><td>1월 중순</td><td>4,580원</td><td>3,580~5,930원</td><td>16번 중 6번</td></tr>
+  <tr><td>1월 하순</td><td class="up">5,260원</td><td>3,820~6,670원</td><td class="up">16번 중 9번</td></tr>
+  </tbody></table></div>
+  <details><summary>어림을 셈한 방법과 지난 겨울로 맞혀 본 성적</summary>
+  <ul>
+    <li><b>셈한 방법</b>: 2010~2025년 16번의 겨울마다 11월 하순(열흘) 값에서 그 열흘 값이 몇 배가 됐는지를 구해, 지난 한 주 값 4,982원에 곱했습니다. '가운데 어림'은 16번의 가운데값, '16번 중 12번이 든 폭'은 가장 높은 두 해와 가장 낮은 두 해를 뺀 폭입니다. 지난 한 주 값에 견줬으므로 그 열흘 평균과는 조금 어긋납니다.</li>
+    <li><b>16번 중 8번이 든 좁은 폭</b>: 12월 상순 4,700~4,950원, 12월 중순 4,100~5,020원, 12월 하순 3,840~5,240원, 1월 상순 4,290~5,480원, 1월 중순 4,320~5,420원, 1월 하순 4,500~6,400원.</li>
+    <li><b>최근 5년만 보면</b> 12월은 지금보다 1~4% 낮고, 1월 상순은 8%, 1월 중순은 11% 낮고, 1월 하순은 19% 높았습니다.</li>
+    <li>위 숫자는 대아청과 배추 전체 평균입니다. 해남 배추는 같은 날 평균보다 대개 조금 높습니다(11월 28일 +7%). 공장 값이 시세를 따라간다면 이 흐름도 함께 따라갑니다.</li>
+  </ul>
+  <h4>한 해씩 빼고 맞혀 본 성적</h4>
+  <p>지난 16번의 겨울을 하나씩 빼고, 나머지 15번으로 그 해를 맞혀 봤습니다.</p>
+  <div class="tw keep"><table><thead><tr><th>때</th><th>어림과 20% 안</th><th>폭 안에 든 해</th><th>어긋난 정도(가운데)</th></tr></thead><tbody>
+  <tr><td>12월 상순</td><td>16번 중 13번</td><td>16번 중 10번</td><td>4%</td></tr>
+  <tr><td>12월 중순</td><td>16번 중 11번</td><td>16번 중 10번</td><td>13%</td></tr>
+  <tr><td>12월 하순</td><td>16번 중 10번</td><td>16번 중 10번</td><td>16%</td></tr>
+  <tr><td>1월 상순</td><td>16번 중 9번</td><td>16번 중 10번</td><td>20%</td></tr>
+  <tr><td>1월 중순</td><td>16번 중 9번</td><td>16번 중 10번</td><td>16%</td></tr>
+  <tr><td>1월 하순</td><td>16번 중 8번</td><td>16번 중 10번</td><td>22%</td></tr>
+  </tbody></table></div>
+  <p class="note">'폭'은 빼고 남은 15번 가운데 위아래 두 해씩을 뺀 폭(15번 중 11번)입니다. 이름은 '16번 중 12번'이지만 앞날을 맞힐 때는 열에 여섯쯤만 그 안에 들었다는 뜻입니다. 열흘이 멀수록 덜 맞습니다.</p>
+  </details>
+  <details><summary>지난 어림과 실제 (매주 한 줄씩 쌓음)</summary>
+  <ul>
+    <li><b>11월 27일에 본 12월 상순</b>: 4,980원(넓게 4,850~5,260원) → 실제는 12월 상순이 끝난 뒤에 적습니다.</li>
+    <li><b>11월 28일에 본 12월 상순</b>: 4,860원(16번 중 12번 폭 3,820~5,160원) → 실제는 12월 상순이 끝난 뒤에 적습니다.</li>
+  </ul>
+  </details>
+
+  <h3>날씨 (전남, 기상청 광주지방기상청)</h3>
+  <div class="tw"><table><thead><tr><th class="l">때</th><th class="l">기온</th><th class="l">비·눈</th></tr></thead><tbody>
+  <tr><td class="l"><b>12월 2~7일</b><br>10일 예보(11월 27일 저녁)</td><td class="l up">아침 4~10도, 낮 12~18도. 평년(아침 -2~5도, 낮 9~12도)보다 높음</td><td class="l">7일(월)에 한때 비. 그 밖에는 구름 많거나 흐림</td></tr>
+  <tr><td class="l"><b>12월 7~13일</b><br>1개월 전망(11월 26일)</td><td class="l up">평년(3.5~5.3도)보다 높을 확률 50%, 낮을 확률 10%</td><td class="l">평년(1.7~6.9mm)보다 많을 확률 50%</td></tr>
+  <tr><td class="l"><b>12월 14~20일</b></td><td class="l">평년(2.5~4.5도)과 비슷하거나 높음 각 40%, 낮음 20%</td><td class="l">비슷하거나 많음 각 40%</td></tr>
+  <tr><td class="l"><b>12월 21~27일</b></td><td class="l up">평년(2.4~4.2도)보다 높을 확률 50%</td><td class="l">비슷하거나 많음 각 40%</td></tr>
+  <tr><td class="l"><b>12월 28일~1월 3일</b></td><td class="l up">평년(1.4~2.8도)보다 높을 확률 50%</td><td class="l">비슷하거나 많음 각 40%</td></tr>
+  <tr><td class="l"><b>1월</b><br>3개월 전망(11월 23일)</td><td class="l">평년(1.2~2.2도)보다 높거나 비슷 각 40%, 낮음 20%. 찬 공기가 잠깐씩 내려와 크게 출렁일 수 있음</td><td class="l">비슷하거나 많음 각 40%. 서쪽 지방 중심으로 눈·비</td></tr>
+  <tr><td class="l"><b>2월</b></td><td class="l up">평년(2.6~3.8도)보다 높을 확률 50%</td><td class="l">비슷하거나 많음 각 40%</td></tr>
+  </tbody></table></div>
+
+  <details><summary>따뜻한 겨울을 내다보는 까닭</summary>
+  <p class="note">따뜻한 겨울을 내다보는 까닭은 강한 엘니뇨입니다. 10월 열대 태평양 바닷물 온도가 평년보다 2.6도 높아 관측 이래 가장 높았고, 12월에 가장 강하겠다고 했습니다. 기상청 장기 전망은 군 단위가 없어 전남·광주 전체 기준입니다.</p>
+  </details>
+
+  <details><summary>날씨가 값에 주는 뜻 (Claude의 판단, 틀릴 수 있습니다)</summary>
+  <ul>
+    <li><b>따뜻하면 값이 눌리는 쪽입니다.</b> 해남 배추가 밭에서 잘 버티고 작업도 쉬워 물량이 고르게 나옵니다. 올해는 해남 출하가 늦어 12월 상순에 몰릴 수 있어 더 그렇습니다.</li>
+    <li><b>비·눈 오는 날은 그날 값이 오릅니다.</b> 작업이 막혀 다음 날 경매 물량이 줄기 때문입니다(11월 25일: 물량 19% 줄고 값 24% 오름). 12월 7일처럼 비 소식이 있는 날 앞뒤가 출하를 고르는 틈이 됩니다.</li>
+    <li><b>값을 크게 올릴 수 있는 것은 한파입니다.</b> 배추는 영하 7도 아래에서 얼 수 있습니다. 지금 예보에는 그런 추위가 없지만, 1월에 찬 공기가 잠깐씩 내려올 수 있다고 했습니다. 큰 한파는 그 달보다 다음 달 값에 더 크게 나타났습니다(5장).</li>
+    <li><b>3~4월 값</b>은 날씨보다, 겨울배추를 얼마나 저장했는지와 상인들이 저장 상태·시세를 보며 내는 양을 조절하는 데 더 크게 좌우된다고 두 분이 알려 주셨습니다.</li>
+  </ul>
+  </details>
+
+  <details><summary>이 기간 정부 일정</summary>
+  <ul>
+    <li><b>지금</b>: 가을배추 1만 톤 수매비축(11월 12일부터), 해남 중심 출하정지 약 3만 톤(11월 20일부터, 3.3㎡당 4,471원 보전).</li>
+    <li><b>12월 하순부터</b>: 값이 계속 약하면 겨울배추 추가 수매비축. 두 분은 입찰 공고가 뜨면 바로 응찰하실 계획입니다. 11월 28일 유통공사(aT) 정부수매 공고 게시판에는 아직 배추 공고가 없습니다. 지난 겨울배추 수매는 2022년에 11월 공고·12월 6일 입찰, 2023년에 12월 9일부터 입찰로 진행됐습니다(기사).</li>
+    <li><b>12월 2일</b>: 국회의 2027년 예산 처리 시한. 농업계는 농산물가격안정제 대상에 배추·무를 넣는 예산을 요구하고 있습니다(지금은 마늘·양파만).</li>
+    <li><b>12월 하순</b>: 국가데이터처가 올해 가을배추 공식 생산량을 냅니다. 전망(121만 4천 톤)보다 많으면 1월 값이 더 눌릴 수 있습니다.</li>
+    <li><b>다음 날씨 발표</b>: 1개월 전망 12월 3일(목) 오전 11시, 3개월 전망 12월 23일 무렵.</li>
+  </ul>
+  </details>
+
+  <details><summary>날씨를 더 정확히 보는 법 (날마다, 주마다)</summary>
+  <ol>
+    <li><b>사흘 안, 밭 동네</b>: 기상청 날씨누리(weather.go.kr) 또는 기상청 날씨알리미 앱에서 '해남군 산이면'처럼 면 이름을 찾으면 시간마다 기온·비가 나옵니다. 작업 날을 고를 때 씁니다.</li>
+    <li><b>열흘</b>: 날씨누리 '중기예보'에서 전남을 봅니다. 날마다 아침 6시, 저녁 6시에 새로 나옵니다.</li>
+    <li><b>한 달</b>: '1개월 전망'이 매주 목요일 오전 11시에 나옵니다. 주마다 평년보다 따뜻할지, 비가 많을지를 확률로 줍니다.</li>
+    <li><b>석 달</b>: '3개월 전망'이 매달 23일 무렵 나옵니다.</li>
+    <li><b>밭 근처에서 실제로 잰 값</b>: 농촌진흥청 농업날씨365(weather.rda.go.kr)에서 해남 삼산면 관측을 봅니다. 기상청 해남 관측소보다 밭에 가깝습니다.</li>
+    <li><b>꼭 볼 것</b>: 예보에 해남 아침 기온 영하 7도 아래가 나오면 작업과 출하를 미리 당기거나 덮개를 챙깁니다. 한파 특보(주의보·경보)가 뜨면 날씨알리미 앱이 알려 줍니다.</li>
+  </ol>
+  </details>
+  <p class="note">값: 대아청과 경매 기록(10kg 그물망, 봄·여름·고냉지·가을·월동·저장배추, 물량 가중평균, 11월 28일자까지)과 해마다 열흘별 평균값 표(2010년부터). 날씨: 광주지방기상청 10일 예보(11월 27일 18시), 1개월 전망(11월 26일, 12월 7일~1월 3일), 3개월 전망(11월 23일, 12~2월). 정부 일정: 농림축산식품부 11월 11일 발표, 유통공사 게시판(11월 28일), 농민신문(11월 23일).</p>
+</section>
+<section id="todo">
+<h2>이번 달에 해 볼 일</h2>
+<p class="asof">11월 28일 기준</p>
+<p class="lead">전화 몇 통과 서류 정리로 시작할 수 있는 일만 골랐습니다. 위에서부터 급한 순서입니다. 칸마다 <b>준비해 둔 것</b>을 누르면 아들과 Claude(AI)가 미리 찾아 두고 해 둔 일이 펼쳐집니다. 전화와 서류는 두 분이 하실 일로 남겨 두었습니다.</p>
+<ol class="todo">
+<li><b>겨울배추 정부 수매 응찰 준비</b> <span>· 유통공사(aT) 입찰 공고</span><br>값이 계속 약하면 12월 하순부터 겨울배추를 더 사들입니다. 두 분은 공고가 뜨면 바로 응찰하실 계획이니, 응찰 자격과 서류를 미리 챙겨 둡니다(앞으로 두 달, 5장).
+<details class="prep"><summary>준비해 둔 것: 매일 공고 확인, 미리 해 둘 등록, 낙찰 높이는 법</summary>
+<ul>
+<li>11월 28일에 유통공사 정부수매 공고 게시판을 다시 봤습니다. 아직 배추 공고는 없습니다. 지난 겨울배추 수매는 2022년에 11월 공고·12월 6일 입찰(7천 톤), 2023년에 12월 9일부터 입찰로 진행됐습니다(이투데이, 한국농정신문). 11월 30일부터 1월 말까지 평일 아침마다 게시판을 확인해, 새 공고가 뜨면 아들에게 바로 알림이 가도록 해 두었습니다. 공고일과 마감일은 이 길잡이에도 적습니다.</li>
+<li>공고보다 먼저 해 둘 일을 찾았습니다. 정부 수매 입찰에 내려면 회사 주소지(해남군 문내면)를 맡는 <b>유통공사 전남광주지역본부</b>(광주 서구 시청로 84, 한국부동산원 1층)에 <b>정부수매비축사업 입찰참가자격</b>을 등록해야 하고, 등록에 하루이틀 걸립니다. 공고 뒤 마감이 짧을 수 있어 미리 해 두는 편이 안전합니다. 신청서는 유통공사 누리집(at.or.kr) 정부수매/국영무역공고 게시판에 '정부수매 입찰참가자격 등록신청서'로 올라와 있습니다.</li>
+</ul>
+<details><summary>지난 배추 수매 공고에서 본 조건 (겨울배추는 다를 수 있음)</summary>
+<ul>
+<li><b>누가 낼 수 있나</b>: 배추밭을 가진 농가, 생산자단체, 산지유통인(2023년 봄배추 공고). 낙찰 뒤 밭 검사에서 거짓 밭이 드러나면 낙찰이 취소됩니다. 응찰할 밭의 지번과 평수를 미리 적어 두세요.</li>
+<li><b>규격</b>: 한 망 3포기 10kg 이상(52망). 올해 봄배추는 망과 플라스틱 박스(둘 다 10kg, 3포기)로 받았습니다.</li>
+<li><b>응찰 단위</b>: 2023년 봄배추는 100톤(1만 망) 단위로, 적게는 200톤, 많게는 600톤까지였습니다.</li>
+<li><b>낙찰</b>: 가장 낮은 값을 써낸 쪽부터 낙찰됩니다(올해 봄배추). 지난해 낙찰을 포기한 곳은 입찰보증금을 잃었습니다.</li>
+<li><b>값 보전</b>: 올해 봄배추부터 수매 기간 가락시장 상품 값이 평년보다 15% 넘게 오르면, 오른 비율의 절반(최대 20%)을 낙찰 값에 얹어 줍니다.</li>
+<li><b>응찰 값 셈</b>: 한 망 값을 실제 한 망 무게로 나누면 kg 값입니다. 11월 고창 납품에서 잰 평균 11.3kg이면 11.3으로 나눕니다(규격이 10kg 이상이라 망이 무거울수록 kg 값은 낮아집니다). 그것이 공장 값(지금 kg 400원)보다 나을 때 냅니다. 운임과 작업비는 공고에 적힌 입고 장소를 보고 더합니다. 값은 두 분이 정하실 일입니다.</li>
+</ul>
+<p class="note">출처: 유통공사 2023년 노지봄배추 긴급 정부수매 공고, 한국농어민신문(2026년 봄배추 정부수매). 겨울배추 공고의 조건은 확인하지 못했습니다.</p>
+</details>
+<details><summary>낙찰될 가능성을 높이는 다섯 가지</summary>
+<ol>
+<li><b>써낼 값은 '예정가격의 88%' 바로 위</b>: 값이 가장 낮은 쪽부터 낙찰되지만, 예정가격의 88%보다 낮게 쓰면 자격 미달로 떨어집니다(2021년 월동배추 공고). 예정가격은 알려 주지 않으므로 공고 무렵 가락시장 상품 평균값으로 어림합니다. 아래 표가 그 셈입니다.</li>
+<li><b>회차마다 다시 내기</b>: 2021년 월동배추는 세 번에 나눠 사들였고, 회차마다 응찰할 수 있었습니다. 한 번 떨어져도 값을 고쳐 다음 회차에 냅니다.</li>
+<li><b>댈 수 있는 만큼만</b>: 2021년에는 한 업체가 100~200톤을 100톤 단위로 냈습니다. 지난해 봄배추에서는 싸게 낙찰받고 물건을 채우지 못한 곳이 계약을 포기해 보증금을 잃었습니다. 공장에 댈 물량을 뺀 해남 물량 안에서만 냅니다.</li>
+<li><b>자격에서 떨어지지 않기</b>: 입찰참가자격을 미리 등록하고, 실제 밭 지번을 준비하고(거짓 밭이면 취소), 한 망 3포기 10kg 이상(포기당 3.3kg 이상) 품위검사를 통과할 고른 밭 물건으로 냅니다.</li>
+<li><b>지난 낙찰가 알아 두기</b>: 지역본부에 작년 겨울배추·올가을 배추 수매의 낙찰 값 범위를 묻습니다. 알려 주지 않으면 정보공개포털(open.go.kr)에 아래 청구 글을 그대로 붙여 넣으면 됩니다.</li>
+</ol>
+<div class="tw keep"><table><thead><tr><th>공고 무렵 상품 평균(한 망)</th><th>88% 선(이보다 낮으면 탈락)</th><th>kg 값(한 망 11.3kg)</th></tr></thead><tbody>
+<tr><td>4,500원</td><td>3,960원</td><td>350원</td></tr>
+<tr><td>5,000원</td><td>4,400원</td><td>389원</td></tr>
+<tr><td>5,500원</td><td>4,840원</td><td>428원</td></tr>
+</tbody></table></div>
+<p class="note">예정가격이 상품 평균과 같다고 놓고 셈한 어림입니다. 실제 예정가격은 공사가 정하고 알려 주지 않습니다. kg 값은 한 망이 11.3kg(11월 고창 납품 실측 평균, 9.6~13.6kg)이라고 놓았습니다. 해남 겨울배추 망 무게가 다르면 그 무게로 나눕니다(10kg으로 나누면 396·440·484원). 상품 평균이 5,000원이면 88% 선의 kg 값(389원)이 지금 공장 값(400원)보다 낮습니다. kg 값이 공장 값보다 높아도, 입고 장소까지 운임과 작업비를 빼고 견줘야 합니다. 겨울배추 공고의 조건은 2021년·2023년·2026년 공고와 다를 수 있습니다. 공고가 뜨면 '입찰유의서'에서 낙찰하한율과 중복 응찰을 먼저 확인하세요.</p>
+<p><b>정보공개 청구 글 (그대로 붙여 넣기)</b></p>
+<p>청구 기관: 한국농수산식품유통공사<br>청구 내용: 2025년산 월동(겨울)배추와 2026년산 가을배추 정부수매비축 구매 입찰의 회차별 예정가격 대비 낙찰률 범위, 낙찰 단가(10kg 망 기준)의 최저·최고·평균, 응찰 업체 수와 낙찰 업체 수. 개별 업체 이름은 필요 없습니다.<br>공개 방법: 전자파일</p>
+<p class="warn">Claude(AI)의 판단이며 틀릴 수 있습니다. 같은 값을 써낸 곳이 여럿일 때 누가 낙찰되는지는 11월 28일 다시 찾아봤지만 확인하지 못했습니다.</p>
+</details>
+<p><b>두 분이 하실 일</b>: 유통공사 전남광주지역본부 관리·비축 담당(062-940-7004)에 전화해 입찰참가자격 등록이 돼 있는지, 안 돼 있으면 서류를 무엇을 내는지 묻고 미리 등록해 두기.</p>
+</details></li>
+<li><b>12월 상순 해남 값 지켜보기</b> <span>· 대아청과 경매 결과</span><br>해남 물량이 몰려 값이 눌리는지. 덜 확보한 물량을 살 때를 고르는 데 씁니다(1장, 4장, 14장).
+<details class="prep"><summary>준비해 둔 것: 매주 목요일 자동 갱신, 견줄 기준 값</summary>
+<ul>
+<li>매주 목요일 오후에 '앞으로 두 달 값과 날씨' 장을 그 주 경매 기록으로 새로 고치도록 해 두었습니다. 다음은 12월 3일입니다. 두 분은 그 장만 보시면 됩니다.</li>
+<li>견줄 기준: 지난 한 주(11월 23~28일) 배추 전체 평균은 한 망 4,982원, 12월 상순 어림은 4,860원(16번 중 8번이 4,700~4,950원, 12번이 3,820~5,160원)입니다. 11월 28일 해남은 4,614원이었습니다.</li>
+<li>Claude의 생각: 12월 상순 전체 평균이 4,700원 아래로 내려가면 해남 물량이 몰리는 쪽입니다. 덜 확보한 물량을 사기에 나은 때일 수 있습니다. 틀릴 수 있습니다.</li>
+</ul></details></li>
+<li><b>다음 주문 때 선입금과 바닥 값 묻기</b> <span>· 거래하는 김치공장</span><br>공장은 보통 보름~한 달 전에 주문하고 그때 단가를 정해, 내년 물량을 미리 정하는 일은 드뭅니다. 그래서 다음 주문을 받을 때 이번 물량의 선입금을 언제 얼마 줄지, 값이 떨어져도 지켜 줄 바닥 값을 넣을 수 있는지를 함께 묻습니다(7장, 10장).
+<details class="prep"><summary>준비해 둔 것: 공장에 하실 말 세 가지, 바닥 값 셈</summary>
+<ul>
+<li>"이번 주문 ○대를 대 드릴 테니, 주문하실 때 선입금을 ○○만 원 먼저 주실 수 있을까요?"</li>
+<li>"값은 지금처럼 대아청과 시세에 맞추되, kg ○○원 아래로는 내리지 않기로 정할 수 있을까요? 대신 ○○원 위로도 올리지 않겠습니다."</li>
+<li>"결제는 납품한 다음 달 ○일까지로 정해 주시면 좋겠습니다."</li>
+</ul>
+<p><b>바닥 값 셈</b>: 시장 한 망 값을 13으로 나눈 값보다 공장 kg 값이 낮으면 시장과 남는 돈이 비슷하거나 시장이 낫습니다(12장).</p>
+<div class="tw keep"><table><thead><tr><th>시장 한 망 값</th><th>공장 kg 값이 이보다 낮으면</th></tr></thead><tbody>
+<tr><td>4,982원 (지난 한 주)</td><td>약 383원</td></tr>
+<tr><td>4,720~4,860원 (12월 어림)</td><td>약 363~374원</td></tr>
+<tr><td>4,000~4,300원 (10월 중순)</td><td>약 308~331원</td></tr>
+</tbody></table></div>
+<p class="note">12월 어림대로라면 공장이 kg 370원 아래를 부를 때 시장과 견줘 볼 만합니다. 바닥 값을 얼마로 할지는 두 분이 정하실 일입니다.</p>
+</details></li>
+<li><b>해남 산이면 계약 농가와 내년 이야기</b> <span>· 올해 겨울배추 계약 농가</span><br>일등은 아니어도 지금까지 만난 농가 가운데 가장 낫다고 하셨습니다. 잔금을 치를 때 내년 계약을 먼저 이야기해 둡니다(8장).
+<details class="prep"><summary>준비해 둔 것: 잔금 때 함께 정할 것 목록</summary>
+<ul class="check">
+<li>내년 평당 값(올해 해남 8,000~8,500원, 종자·비닐은 청원이 댐)</li>
+<li>내년 계약금을 얼마, 언제 줄지(표준계약서는 계약금을 전체 값의 30% 이상으로 권합니다)</li>
+<li>잘 나오면 얹어 드리는 약속(예: 평당 45kg을 넘으면 넘는 만큼 얼마). 기준과 금액은 두 분이 정하실 일</li>
+<li>밭 지번과 평수, 가져갈 날(반출 약정일)</li>
+<li>올해 그 밭의 평당 수확량(아래 6번 칸에 적으면 바로 나옵니다)</li>
+</ul>
+<p class="note">배추 밭떼기 계약은 법으로 서면으로 해야 하고, 서면으로 하지 않으면 사는 쪽에 500만 원 이하 과태료가 붙을 수 있습니다. 농림축산식품부의 '농산물 포전매매 표준계약서'를 쓰면 반출일·관리 약속이 빠지지 않습니다. 법률 상담이 아닙니다.</p>
+</details></li>
+<li><b>정부 사업 문의</b> <span>· 유통공사(aT)</span><br>내년 안정생산·공급지원사업에 연 2천 톤쯤 다루는 농업회사법인이 신청할 수 있는지, 언제 신청하는지, 공장 납품 물량과 겹치면 어떻게 되는지(9장). 온라인도매시장 판매자 가입 방법과, 거래하는 공장과 지정거래로 쓸 수 있는지도 같이 묻습니다(10장).
+<details class="prep"><summary>준비해 둔 것: 찾아 둔 것, 전화로 물으실 말</summary>
+<ul>
+<li>11월 28일에 네이버 뉴스와 농식품부 자료를 다시 찾았지만 2027년 시행 지침 원문은 공개된 것을 찾지 못했습니다. 농식품부 7월 24일 설명자료에는 참여 대상을 산지유통법인까지 넓혔고(배추는 산지유통법인 몫이 70~80%), 내년부터 계약재배 밖의 계통출하 물량도 넣을 예정이라고 적혀 있습니다. 다만 올해 해남 출하정지에 참여한 농가의 보전금이 이미 이 사업으로 나가고 있어, 해남군청이나 지역 농협 담당자도 사업 내용을 알고 있을 수 있습니다.</li>
+<li>온라인도매시장은 판매자의 한 해 매출 요건이 2026년 9월부터 없어졌습니다. 가입 자체는 막히지 않습니다.</li>
+<li>전화할 곳: 농림축산식품부 원예산업과(044-201-2234), 유통공사 수급 담당 부서.</li>
+</ul>
+<details><summary>전화로 물으실 말 다섯 가지</summary>
+<ol>
+<li>연 2천 톤쯤 다루는 농업회사법인도 내년 안정생산·공급지원사업에 들어갈 수 있나요?</li>
+<li>언제, 어디에 신청하고, 무슨 서류가 필요한가요?</li>
+<li>계약 물량 가운데 일부만 사업에 넣을 수 있나요? 공장에 대기로 한 물량은 수급조절 의무에서 어떻게 되나요?</li>
+<li>온라인도매시장 판매자 가입은 어떻게 하나요? 판매자 이용료는 지금도 면제인가요?</li>
+<li>지금 거래하는 김치공장과 '지정거래'로 쓰면 대금은 언제 들어오나요?</li>
+</ol>
+</details>
+</details></li>
+<li><b>밭별 기록 정리</b> <span>· 두 분 장부</span><br>올해 납품한 밭마다 평수와 실은 무게를 적어 평당 수확량을 냅니다. 내년 계약 값과 웃돈의 근거가 됩니다(8장).
+<details class="prep" id="fieldcalc"><summary>준비해 둔 것: 적기만 하면 셈이 되는 칸</summary>
+<p>밭마다 아래 칸을 채우고 <b>기록에 넣기</b>를 누르세요. 평당 수확량과 배추 1kg에 드는 밭값이 바로 나옵니다. 적은 것은 이 폰에 남고, <b>아들에게 보내기</b>를 누르면 아들에게 갑니다.</p>
+<div class="fcgrid">
+<label>밭 (지역·마을)<input id="fc-name" type="text" placeholder="예: 해남 산이면"></label>
+<label>평수<input id="fc-py" type="text" inputmode="decimal" placeholder="예: 3000"></label>
+<label>실은 무게 (톤, 한 차는 약 9톤)<input id="fc-ton" type="text" inputmode="decimal" placeholder="예: 150"></label>
+<label>평당 계약 값 (원)<input id="fc-price" type="text" inputmode="decimal" placeholder="예: 8250"></label>
+</div>
+<p id="fc-out" class="fcout">평수와 무게를 적으면 여기에 셈이 나옵니다.</p>
+<div class="fbrow"><button type="button" id="fc-add">기록에 넣기</button></div>
+<ul id="fc-list"></ul>
+<div class="fbrow"><button type="button" id="fc-send" hidden>아들에게 보내기</button></div>
+<p id="fc-msg" class="fbmsg"></p>
+<p class="note">셈: 평당 수확량 = 실은 무게(kg) ÷ 평수, 1kg 밭값 = 평당 계약 값 ÷ 평당 수확량. 공장 값 kg 400원이면 작업비와 운임을 빼고 283원쯤 남으므로(8장), 283원에서 1kg 밭값을 뺀 것이 대략 남는 돈입니다. 2월 장부의 두 밭은 평당 34kg·51kg이었습니다.</p>
+</details></li>
+<li><b>세금 감면 확인</b> <span>· 거래하는 세무사</span><br>농업회사법인의 유통·판매 소득 법인세 감면을 받고 있는지, 받을 수 있는지. 정책자금을 위해 법인세를 어느 정도 내고 계시니, 감면이 그 점에 불리하지 않은지도 함께 묻습니다(10장).
+<details class="prep"><summary>준비해 둔 것: 세무사에게 물으실 말 네 가지</summary>
+<ol>
+<li>청원이 조세특례제한법 68조 감면(농산물 유통·판매 소득 50%, 처음 소득이 난 해와 그 뒤 4년)을 받고 있나요? 기간이 남았나요?</li>
+<li>이 특례는 원래 올해 말에 끝나는데, 정부가 8월에 기한 없이 잇는 개편안을 냈고 12월 국회에서 확정됩니다. 확정되면 내년에도 받을 수 있나요?</li>
+<li>계약재배로 농가가 키운 배추를 파는 소득은 '작물재배업 소득'이 아니라 유통·판매 소득으로 본다는 해석이 있습니다. 청원 소득은 어느 쪽으로 신고하고 있나요?</li>
+<li>감면을 받으면 정책자금이나 보증 심사에서 불리해지나요? 심사가 보는 것이 낸 세금인지, 이익(재무제표)인지요?</li>
+</ol>
+<p class="note">세무 상담이 아닙니다. 2번은 12월 국회 의결 결과를 보고 다시 적겠습니다.</p>
+</details></li>
+<li><b>보증 대출 서류 모아 두기</b> <span>· 3월 이후 거래하는 농협 지점</span><br>농신보 자금은 연초에 거의 바닥나고 재무제표가 나와야 하므로, 지금은 재무제표·공장 납품 세금계산서·계약재배 계약서만 모아 두고 3월 이후에 신청합니다(7장).
+<details class="prep"><summary>준비해 둔 것: 3월 알림, 모아 둘 서류 목록</summary>
+<ul>
+<li>내년 3월 2일 오후에 아들에게 '농신보 신청 시기' 알림이 오도록 해 두었습니다. 그때 바뀐 제도가 있는지도 함께 찾아 봅니다.</li>
+<li>모아 둘 서류 목록(아래). 표시하며 모으세요.</li>
+</ul>
+<ul class="check">
+<li>재무제표(2023~2025년, 2026년 것은 3월에)</li>
+<li>공장 납품 세금계산서, 계약재배 계약서</li>
+<li>사업자등록증, 법인 등기사항전부증명서, 정관, 주주명부, 법인인감증명서</li>
+<li>국세·지방세 완납증명서</li>
+<li>농업경영체 등록확인서</li>
+<li>대표 신분증</li>
+</ul>
+<p class="note">11월 28일 네이버까지 다시 찾아봤지만 농신보가 공개한 법인 서류 목록 원문은 찾지 못해, 다른 신용보증재단의 법인 상담 서류에 농업 쪽 서류를 더해 만든 목록입니다. 확인하지 못했습니다. 발급일이 오래되면 다시 떼야 하는 서류(증명서류)는 신청 직전에 떼세요. 최종 목록은 농협 창구에서 받으세요.</p>
+</details></li>
+</ol>
+</section>
+
+<section id="p1">
+<h2>하나. 앞을 내다보는 자료</h2>
+<p>두 분이 가장 알고 싶다고 하신 것입니다. 한두 달 뒤 시세, 곧 어느 지역에서 많이 나오는지, 날씨와 정부 대책을 여기에 모았습니다.</p>
+</section>
+
+<section id="forecast">
+  <h2>1. 기준 시세 전망: 공장 값이 따라가는 대아청과 값 (틀릴 수 있습니다)</h2>
+  <p class="asof">11월 26일 기준(지켜볼 신호는 11월 28일)</p>
+  <p class="warn">여기부터는 확인된 사실이 아니라, 위 숫자들을 바탕으로 Claude(AI)가 내린 판단입니다. 가능성을 함께 적었고, 틀릴 수 있는 이유도 끝에 적었습니다. 출하 결정은 밭과 거래처를 아시는 두 분의 판단이 먼저입니다.</p>
+  <p class="lead">한 줄 판단: 12월과 1월 해남 값은 지금(한 망 5,000원대)보다 오르기보다 옆걸음하거나 조금 내릴 가능성이 더 큽니다. 값을 끌어올릴 수 있는 것은 해남 꿀통 피해가 알려진 것보다 클 때와 큰 한파, 두 가지입니다.</p>
+  <details><summary>11월 26일에 더 본 것: 해남이 늦게 나오고 있음</summary><p class="note"><b>11월 26일에 더 본 것</b>: 올해는 해남 배추가 가락시장에 평소보다 늦게 나오고 있습니다. 11월 중순 해남 비중이 14%(최근 5년 평균 38%), 11월 하순은 26일까지 53%(평균 67%)입니다. 덜 나온 만큼이 12월 상순으로 밀리면 그때 값이 한 번 더 눌릴 수 있습니다. 자세한 표는 4장 산지 출하 달력에 있습니다.</p></details>
+
+  <details><summary>지난 흐름: 많이 나온 해일수록 쌌습니다</summary>
+  <p>가을배추 생산량이 많은 해부터 차례로 놓으면 11~12월 값이 거의 그 순서대로 낮습니다.</p>
+  <details><summary>연도별 생산량과 값 표 펼쳐 보기</summary>
+  <div class="tw"><table><thead><tr><th>연도</th><th>가을배추 생산량</th><th>11~12월 평균값</th></tr></thead><tbody>
+  <tr><td>2011</td><td>189만 7천 톤</td><td>2,061원</td></tr>
+  <tr><td>2014</td><td>169만 8천 톤</td><td>2,447원</td></tr>
+  <tr><td>2013</td><td>153만 6천 톤</td><td>4,042원</td></tr>
+  <tr><td>2015</td><td>143만 6천 톤</td><td>3,396원</td></tr>
+  <tr><td>2018</td><td>140만 4천 톤</td><td>3,656원</td></tr>
+  <tr><td>2017</td><td>136만 3천 톤</td><td>3,953원</td></tr>
+  <tr><td>2022</td><td>135만 2천 톤</td><td>4,083원</td></tr>
+  <tr><td>2020</td><td>134만 톤</td><td>4,118원</td></tr>
+  <tr><td>2012</td><td>129만 8천 톤</td><td>5,912원</td></tr>
+  <tr><td>2023</td><td>124만 2천 톤</td><td>5,450원</td></tr>
+  <tr><td><b>2026(전망)</b></td><td><b>121만 4천 톤</b></td><td><b>5,346원(11월 25일까지)</b></td></tr>
+  <tr><td>2010</td><td>118만 8천 톤</td><td>7,079원</td></tr>
+  <tr><td>2024</td><td>116만 4천 톤</td><td>7,980원</td></tr>
+  <tr><td>2021</td><td>114만 7천 톤</td><td>7,272원</td></tr>
+  <tr><td>2016</td><td>112만 8천 톤</td><td>6,700원</td></tr>
+  <tr><td>2019</td><td>106만 톤</td><td>7,116원</td></tr>
+  <tr><td>2025</td><td>102만 4천 톤</td><td>9,271원</td></tr>
+  </tbody></table></div>
+  </details>
+  <ul>
+    <li>12월 값(설명되는 정도 82%)과 1월 값(72%)도 가을배추 생산량을 따라갔습니다. 3~4월 값은 가을배추가 아니라 겨울배추 생산량을 따라갔습니다. 두 분 말씀으로는 실제로는 겨울배추를 얼마나 저장했는지, 그리고 상인들이 저장 상태와 시세를 보며 내는 양을 조절하는 것이 3~4월 값에 더 크게 작용합니다.</li>
+    <li>값이 낮은 해 다음에는 농가가 덜 심었습니다. 김장철 값이 낮았던 8번 중 7번은 이듬해 가을배추 면적이 줄었고(가운데값 -8%), 6번은 이듬해 김장철 값이 올랐습니다.</li>
+    <li>해남 한파 날수(기상청 해남 관측소 최저기온)만으로는 1월 값이 설명되지 않았습니다. 추운 겨울에도 물량이 많으면 값이 내렸습니다(2014년 1월, 2019년 1월).</li>
+  </ul>
+</details>
+
+  <details><summary>지금: 올해는 어디쯤인가</summary>
+  <ul>
+    <li>올해 생산량 전망 121만 4천 톤을 위 관계에 넣으면 11~12월 평균은 5,500~5,900원이 나옵니다. 실제 11월 평균은 5,346원으로 계산보다 조금 낮습니다. 시장은 전망치보다 물량이 조금 더 많다고 보고 있는 셈입니다.</li>
+    <li>해남 물량이 11월 23일부터 대아청과에 하루 4만 망 넘게 나오기 시작했습니다. 가락시장 전체 반입량은 23일 1,002톤으로 이달 들어 가장 많았고 그날 값이 21% 내렸습니다(농넷).</li>
+    <li><b>값이 더 낮아질 수 있는 쪽</b>: 국가데이터처 조사로는 올해 가을배추 면적이 13,909ha로 작년보다 5.5% 늘었습니다. 농업관측센터는 12,955ha(-1.7%)로 봅니다. 국가데이터처 쪽이 맞으면 생산량은 130만 톤 안팎이 되고, 값은 지금 계산보다 17%쯤 낮을 수 있습니다. 공식 생산량은 12월 하순에 나옵니다.</li>
+    <li><b>값이 높아질 수 있는 쪽</b>: 해남 꿀통 피해입니다. 조사된 숫자는 아직 없지만, 두 분이 밭에서 보신 바로는 평년보다 조금 많은 정도입니다. 꿀통, 폭우로 밭이 군데군데 비는 피해, 무름병, 바이러스로 해마다 얼마쯤은 줄어 왔기 때문에 올해만 크게 모자랄 것으로 보지는 않으십니다. 그래서 꿀통만으로 값이 오를 가능성은 낮게 잡았습니다. 팔 수 있는 물량이 전망보다 5% 적으면 값은 14%쯤, 10% 적으면 31%쯤 높아질 수 있습니다.</li>
+  </ul>
+</details>
+
+  <h3>앞으로: 12월~1월 해남 값 세 가지 경우</h3>
+  <div style="display:flex;width:100%;border-radius:10px;overflow:hidden;font-size:.9rem;font-weight:700;color:#fff;text-align:center;line-height:1.35" role="img" aria-label="세 가지 경우의 가능성: 옆걸음·조금 내림 60%, 오름 20%, 더 내림 20%">
+    <div style="width:60%;background:var(--accent);padding:10px 4px">옆걸음·조금 내림<br>60%</div>
+    <div style="width:20%;background:var(--up);padding:10px 4px">오름<br>20%</div>
+    <div style="width:20%;background:var(--down);padding:10px 4px">더 내림<br>20%</div>
+  </div>
+  <div class="tw"><table><thead><tr><th>경우</th><th>가능성</th><th>12월~1월 값(한 망)</th><th class="l">이렇게 되는 조건</th></tr></thead><tbody>
+  <tr><td>옆걸음·조금 내림</td><td>60%</td><td>4,500~5,500원</td><td class="l">생산량이 전망대로 나오고, 겨울이 따뜻하고, 정부 출하정지 3만 톤이 시행됨</td></tr>
+  <tr><td>오름</td><td>20%</td><td>6,500~8,000원</td><td class="l">꿀통·속 덜 참으로 상품 물량이 5~10% 모자람, 또는 12월 큰 한파나 잦은 비·눈</td></tr>
+  <tr><td>더 내림</td><td>20%</td><td>3,500~4,500원</td><td class="l">공식 생산량이 130만 톤 수준으로 나옴, 늦어진 해남 물량이 12월 중순에 몰림</td></tr>
+  </tbody></table></div>
+  <p class="note">가능성 숫자는 통계로 계산한 값이 아니라, 아래 근거들을 놓고 Claude가 매긴 어림입니다.</p>
+  <details><summary>세 가지 경우를 이렇게 본 근거 (그림과 풀이)</summary>
+<div class="chart" id="c-proj"></div>
+  <p class="note">올해 11월 마지막 주 해남 값(23~25일 평균 5,090원)에 지난 16번 겨울의 흐름을 그대로 대입한 그림입니다. 굵은 선은 김장철 값이 낮았던 8번의 겨울 평균, 가는 선은 나머지 8번의 평균입니다.</p>
+  <ul>
+    <li>김장철 값이 낮았던 8번의 겨울은 8번 모두 12월 하순 값이 11월 마지막 주보다 낮았습니다(-4%~-46%, 가운데값 -28%).</li>
+    <li>다만 올해 생산량(121만 톤)은 그 8번(134만~190만 톤)보다 적습니다. 그만큼 크게 내릴 근거는 약해서, 두 선 사이인 4,500~5,500원을 기본으로 봤습니다.</li>
+    <li>1월 마지막 주에는 그 8번 중 6번 값이 전주보다 올랐고, 4번은 11월 마지막 주 값을 넘어섰습니다. 크게 오른 해(2012·2016·2018·2021·2023년 1월)는 모두 해남 최저기온이 영하 10도 안팎까지 내려간 한파가 있었습니다. 올겨울은 강한 엘니뇨로 따뜻할 전망(전남 1월 기온이 평년보다 낮을 확률 20%)이어서 한파 덕을 볼 가능성은 낮은 쪽입니다.</li>
+    <li>정부 출하정지 3만 톤은 가을배추 생산량의 2.5%입니다. 위 관계로 어림하면 값을 7%쯤(한 망 300~400원) 받쳐 주는 크기입니다. 2022년 겨울에도 정부가 수매와 출하정지를 했지만 해남 값은 1월 중순까지 3,200~3,600원에 머물렀고, 1월 25일 한파 뒤에야 5,100원대로 올랐습니다.</li>
+  </ul>
+</details>
+
+  <details><summary>우리 지역에 주는 뜻</summary>
+  <ul>
+    <li><b>해남, 일찍 나간 쪽이 유리했던 해가 많았습니다.</b> 해남 배추는 11월에는 다른 산지보다 평균 13% 더 받았고, 12월에는 4%, 1월에는 차이가 없었습니다. 값 자체도 16번 중 13번은 12월로 가며 내렸습니다.</li>
+    <li><b>올해는 속이 성한 배추가 귀해질 수 있습니다.</b> 지금 같은 날 좋은 배추와 나쁜 배추의 값 차이는 1.7배(한 망 약 2,800원)입니다. 이 차이가 벌어지기 시작하면 상품 물량이 모자란다는 신호입니다. 좋은 농가를 골라 관리해 온 두 분의 강점이 값으로 드러날 수 있는 해입니다.</li>
+    
+    
+    <li><b>영양 10월은 출하 날짜가 중요했습니다.</b> 10월은 시장 전체로 달 초가 비싸고 달 말에 내린 해가 17년 중 16년입니다.</li>
+    
+    <li><b>내년(2027년) 계약</b>: 값이 낮았던 해 다음에는 면적이 줄고 값이 오른 경우가 많았습니다(8번 중 6번). 올해 손해를 본 농가와 상인이 물량을 줄일 때가, 좋은 농가와의 계약을 지키거나 늘리기에 유리한 때일 수 있습니다. 내년 봄 농업관측센터의 재배의향 조사와 10월 말 국가데이터처 면적 발표로 확인하십시오.</li>
+  </ul>
+</details>
+
+  <details><summary>앞으로 지켜볼 신호 아홉 가지</summary>
+  <div class="tw"><table><thead><tr><th>신호</th><th class="l">어디서 보나</th><th class="l">뜻</th></tr></thead><tbody>
+  <tr><td>해남 하루 물량</td><td class="l">대아청과 경매결과</td><td class="l">12월 첫 주에도 4만 망 아래면 물량 부족(오름 쪽). 5만 망 넘는 날이 12월 둘째 주까지 이어지면 내림 쪽. 11월 26일 5만 4,707망, 28일 5만 1,876망</td></tr>
+  <tr><td>좋은 것과 나쁜 것의 값 차이</td><td class="l">대아청과 경매결과</td><td class="l">11월 23~28일 1.7배. 2배를 넘어가면 꿀통으로 상품이 모자란다는 뜻</td></tr>
+  <tr><td>12월호 생산량 전망</td><td class="l">농업관측센터(12월 2일)</td><td class="l">가을 121만 4천 톤, 겨울 26만 5천 톤에서 내려가면 오름 쪽</td></tr>
+  <tr><td>공식 가을배추 생산량</td><td class="l">국가데이터처(12월 하순)</td><td class="l">121만 톤보다 많으면 내림 쪽</td></tr>
+  <tr><td>해남 최저기온 영하 7도 예보</td><td class="l">기상청 중기예보</td><td class="l">배추가 얼 수 있는 온도. 작업도 막혀 1~3주 안에 값이 오른 적이 많음</td></tr>
+  <tr><td>가락시장 전체 반입량</td><td class="l">농넷 일일 수급상황</td><td class="l">11월 25일은 비로 736톤(평년 943톤)이었다가 28일 1,046톤으로 평년보다 11% 많았음. 날이 갠 뒤에도 평년을 밑돌면 물량 부족(오름 쪽), 평년을 넘으면 내림 쪽</td></tr>
+  <tr><td>꿀통 피해 규모</td><td class="l">농민신문·농업인신문, 농식품부 발표</td><td class="l">두 분이 보신 밭은 평년보다 조금 많은 정도. 조사된 숫자는 아직 없음. 상품 물량이 5% 넘게 준다는 조사가 나오면 오름 쪽</td></tr>
+  <tr><td>농산물가격안정제에 배추가 드는지</td><td class="l">국회 2027년 예산(12월 2일 시한), 농식품부 발표</td><td class="l">지금은 마늘·양파만(평년 도매값의 80% 보장, 10a 넘게 재배한 농업인·농업법인). 배추가 들면 값이 내린 해에 농가가 보전을 받아 밭떼기 값 흥정이 달라질 수 있음(Claude의 판단). 청원처럼 직접 재배하지 않는 상인이 받는지는 확인하지 못했음</td></tr>
+  <tr><td>수급 위기단계</td><td class="l">농넷 수급일보</td><td class="l">11월 28일 순별 '하락주의', 일별 '하락경계'. 단계가 더 내려가면 정부 추가 수매·출하정지 가능성</td></tr>
+  </tbody></table></div>
+</details>
+
+  <details><summary>이 예측이 틀릴 수 있는 이유</summary>
+  <ul>
+    <li>같은 계산을 지난 16년에 해 보면 12월 값은 16번 중 12번 실제와 20% 안쪽이었습니다. 가장 크게 틀린 2024년에는 실제 값이 계산보다 48% 높았습니다. 같은 자료로 맞춘 것이라 앞날에 대한 정확도는 이보다 낮습니다.</li>
+    <li>올해 생산량은 아직 전망치이고 기관마다 다릅니다. 꿀통 피해는 조사된 숫자가 없습니다.</li>
+    <li>대아청과 한 곳의 경매 값입니다. 김치공장·절임공장 납품 값과 밭떼기 거래 값은 들어 있지 않습니다.</li>
+    <li>값은 물가 상승을 빼지 않은 숫자입니다. 날씨는 석 달 전망이 확률로만 나옵니다.</li>
+    <li>두 분이 밭에서 보시는 것과 다르면 밭이 맞습니다. 다른 점을 아래 칸에 적어 주시면 계산을 고치겠습니다.</li>
+  </ul>
+</details>
+  <details><summary>가을비가 잦았던 해의 12월 값</summary>
+  <p>올가을 해남은 비 온 날이 13년 중 가장 많았습니다(10월 1일~11월 24일, 19~20일). 이것이 12월 값을 올릴 근거가 되는지 2014~2025년 12번의 겨울로 따져 봤는데, 뚜렷한 관계는 없었습니다. 그래서 위 가능성 숫자는 그대로 두었습니다.</p>
+  <details><summary>해마다의 가을비와 해남 값 변화</summary>
+  <div class="tw"><table><thead><tr><th>해</th><th>비 온 날</th><th>11월 하순 해남 값</th><th>12월 하순 해남 값</th><th>변화</th></tr></thead><tbody>
+  <tr><td>2016</td><td>17~18일</td><td>7,240원</td><td>7,737원</td><td class="up">+7%</td></tr>
+  <tr><td>2024</td><td>13~15일</td><td>8,511원</td><td>10,869원</td><td class="up">+28%</td></tr>
+  <tr><td>2015</td><td>12일</td><td>4,698원</td><td>3,306원</td><td class="dn">-30%</td></tr>
+  <tr><td>2018</td><td>11~13일</td><td>4,300원</td><td>2,565원</td><td class="dn">-40%</td></tr>
+  <tr><td>2025</td><td>12일</td><td>11,547원</td><td>8,233원</td><td class="dn">-29%</td></tr>
+  <tr><td>2021</td><td>11~12일</td><td>7,720원</td><td>6,753원</td><td class="dn">-13%</td></tr>
+  <tr><td>2014</td><td>7~14일</td><td>2,700원</td><td>2,246원</td><td class="dn">-17%</td></tr>
+  <tr><td>2023</td><td>10~11일</td><td>5,105원</td><td>5,776원</td><td class="up">+13%</td></tr>
+  <tr><td>2017</td><td>6~9일</td><td>4,858원</td><td>4,326원</td><td class="dn">-11%</td></tr>
+  <tr><td>2019</td><td>6~8일</td><td>8,058원</td><td>7,910원</td><td class="dn">-2%</td></tr>
+  <tr><td>2020</td><td>6~7일</td><td>4,853원</td><td>2,755원</td><td class="dn">-43%</td></tr>
+  <tr><td>2022</td><td>6~7일</td><td>4,110원</td><td>3,778원</td><td class="dn">-8%</td></tr>
+  </tbody></table></div>
+  </details>
+  <ul>
+    <li>비 온 날이 12일 안팎을 넘은 5번 가운데 12월 하순 값이 오른 것은 2번, 내린 것은 3번입니다. 그보다 적었던 7번 가운데는 1번 올랐습니다. 비 온 날 수와 값 변화의 상관은 0.31로 약합니다.</li>
+    <li>비가 가장 잦았던 두 해(2016년, 2024년)는 값이 올랐지만, 둘 다 생산량이 적어 값이 이미 높던 해였습니다. 올해처럼 11월 값이 5,000원 안팎이면서 비가 잦았던 2015년과 2018년은 30~40% 내렸습니다.</li>
+    <li>올해의 비 온 날 수는 이 12번 어느 해보다 많아, 지난 기록으로 가늠할 수 있는 범위 밖입니다. 그래서 꿀통 피해 규모가 숫자로 나오는지를 지켜볼 신호에 넣었습니다.</li>
+  </ul>
+  <p class="note">비 온 날은 농촌진흥청 해남 삼산면·옥천면 관측(하루 1mm 이상)이고, 값은 대아청과 해남 배추의 11월 21~30일과 12월 21~31일 평균입니다.</p>
+</details>
+</section>
+
+<section id="now">
+  <h2>2. 지금 시장 상황</h2>
+  <p class="asof">11월 27일 기준(맨 아래 가락 전체는 11월 28일)</p>
+  <p class="lead">11월 27일 배추 평균은 5,465원, 물량은 9만 2,600망으로 이번 주 가운데 가장 많았습니다. 25일에는 해남 비로 물량이 6만 6천 망까지 줄어 값이 24% 올랐다가, 26일부터 다시 9만 망대로 늘었습니다. 지난 한 주 표는 맨 앞 '앞으로 두 달 값과 날씨'에 있습니다.</p>
+  <details><summary>11월 27일 산지별 낙찰가</summary>
+  <div class="tw"><table><thead><tr><th>산지</th><th>물량(망)</th><th>비중</th><th>평균값</th><th>최저~최고</th></tr></thead><tbody>
+  <tr><td>해남</td><td>48,555</td><td>52%</td><td>5,891원</td><td>2,600~8,900원</td></tr>
+  <tr><td>서산</td><td>17,900</td><td>19%</td><td>5,733원</td><td>3,800~7,500원</td></tr>
+  <tr><td>무안</td><td>8,807</td><td>10%</td><td>4,192원</td><td>2,100~5,100원</td></tr>
+  <tr><td>고창</td><td>7,768</td><td>8%</td><td>5,147원</td><td>2,000~7,400원</td></tr>
+  <tr><td>홍성</td><td>2,982</td><td>3%</td><td>3,962원</td><td>3,300~4,900원</td></tr>
+  </tbody></table></div>
+</details>
+  <h3>최근 2주 해남·고창 값</h3>
+  <div class="chart" id="c-two"></div>
+  <details><summary>최근 2주 흐름 풀이</summary>
+  <ul>
+    <li>11~17일은 5,000원대였고, 18~20일은 김장철 수요로 해남 7,558원까지 올랐습니다.</li>
+    <li>해남 물량이 하루 2만 6천 망(21일)에서 4만 8천 망(23일)으로 늘면서 24일에 해남 4,626원, 고창 4,252원까지 내렸습니다.</li>
+    <li>23일부터 고창이 해남보다 300~1,300원 낮습니다.</li>
+    <li><b>가락시장 전체</b>(농넷 수급일보, 상품 한 포기): 20일 2,628원에서 24일 1,716원으로 내렸습니다. 24일 값은 작년보다 59%, 평년보다 37% 낮습니다. 수급 위기단계는 '하락 주의'입니다. 대아청과 기록과 방향이 같습니다.</li>
+  </ul>
+</details>
+  <details><summary>산지 소식 (농업 전문지)</summary>
+  <ul>
+    <li><b>해남 꿀통</b>(농업인신문 11월 20일, 24일 고침): 수확을 앞두고 가을비가 잦은 뒤, 일부 김장배추 품종에서 겉은 멀쩡한데 속잎이 검붉게 갈변하고 속이 덜 차는 피해가 여러 밭에서 나왔습니다. 원인(생리장해인지 병인지 품종 문제인지)은 아직 밝혀지지 않았고, 피해 면적 숫자도 없습니다. 월동배추는 피해가 상대적으로 적다고 알려졌습니다.</li>
+    <li><b>밭떼기 거래</b>(농민신문 11월 5~6일): 해남 겨울배추의 80% 이상이 상인과의 밭떼기 거래인데, 값이 내려 중도금이 밀리거나 계약을 포기하는 사례가 보도됐습니다.</li>
+    <li><b>해남 비</b>(기상청 해남 관측소): 9월에는 24mm(4일)로 가물다가 10월 18~25일 여드레 사이에 137mm가 왔고, 11월에는 25일까지 14일 비가 왔습니다. 가물다가 한꺼번에 비가 오면 배추가 석회를 제대로 빨아들이지 못해 속이 타는 꿀통이 생기기 쉽습니다. 올해 꿀통을 날씨와 이어 본 것은 Claude의 해석입니다.</li>
+  </ul>
+</details>
+  <details><summary>작년 같은 기간과 비교 (11월 11~25일)</summary>
+  <div class="tw"><table><thead><tr><th>산지</th><th>작년 물량</th><th>올해 물량</th><th>변화</th><th>작년 값</th><th>올해 값</th><th>변화</th></tr></thead><tbody>
+  <tr><td>해남</td><td>458,111</td><td>261,750</td><td class="dn">-43%</td><td>11,443원</td><td>5,733원</td><td class="dn">-50%</td></tr>
+  <tr><td>서산</td><td>80,101</td><td>222,461</td><td class="up">+178%</td><td>10,494원</td><td>6,203원</td><td class="dn">-41%</td></tr>
+  <tr><td>춘천</td><td>106,188</td><td>162,726</td><td class="up">+53%</td><td>6,210원</td><td>4,927원</td><td class="dn">-21%</td></tr>
+  <tr><td>고창</td><td>149,785</td><td>124,141</td><td class="dn">-17%</td><td>9,931원</td><td>5,429원</td><td class="dn">-45%</td></tr>
+  <tr><td>무안</td><td>27,005</td><td>51,952</td><td class="up">+92%</td><td>9,542원</td><td>4,588원</td><td class="dn">-52%</td></tr>
+  <tr><td>영양</td><td>5,853</td><td>24,593</td><td class="up">+320%</td><td>6,918원</td><td>6,047원</td><td class="dn">-13%</td></tr>
+  <tr><td>전체</td><td>1,131,852</td><td>1,041,300</td><td class="dn">-8%</td><td>9,482원</td><td>5,610원</td><td class="dn">-41%</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>해남·고창 물량이 줄어든 자리를 서산·춘천·경북이 채워 전체 물량은 8%만 줄었습니다.</li>
+    <li>해남 출하가 작년보다 늦게 시작됐습니다. 작년에는 11월 18일에 하루 4만 망, 올해는 23일에야 그 수준이 됐습니다.</li>
+  </ul>
+</details>
+  <p class="note">가락시장 전체로 보면 11월 28일 배추 반입량은 1,046톤으로 전날(1,013톤)과 평년(943톤)보다 많았고, 값은 포기당 1,737원으로 전날 2,213원보다 내렸습니다(평년보다 36% 낮음). 수급 단계는 순별 '하락주의', 일별 '하락경계'입니다. 비가 온 11월 25일에는 736톤으로 평년보다 적었습니다(유통공사 농넷 일일 수급상황).</p>
+</section>
+
+<section id="winter">
+  <h2>3. 겨울 해남 흐름 (16번의 겨울)</h2>
+  <p class="asof">11월 25일 기준</p>
+  <p class="lead">해남 값은 11월 마지막 주보다 12월 하순이 낮았던 해가 16번 중 13번, 1월 중순이 낮았던 해도 16번 중 13번입니다.</p>
+  <div class="chart" id="c-winter"></div>
+  <details><summary>16번의 겨울 표 펼쳐 보기</summary>
+  <div class="tw"><table><thead><tr><th>겨울</th><th>11월 마지막 주</th><th>12월 하순까지</th><th>1월 중순까지</th><th>가을배추 생산량</th></tr></thead><tbody>
+  <tr><td>2010</td><td>8,789원</td><td class="dn">-8%</td><td class="up">+3%</td><td>119만 톤</td></tr>
+  <tr><td>2011</td><td>2,217원</td><td class="dn">-19%</td><td class="dn">-13%</td><td>190만 톤</td></tr>
+  <tr><td>2012</td><td>7,442원</td><td class="dn">-12%</td><td class="dn">-4%</td><td>130만 톤</td></tr>
+  <tr><td>2013</td><td>5,877원</td><td class="dn">-39%</td><td class="dn">-49%</td><td>154만 톤</td></tr>
+  <tr><td>2014</td><td>2,599원</td><td class="dn">-17%</td><td class="dn">-16%</td><td>170만 톤</td></tr>
+  <tr><td>2015</td><td>4,910원</td><td class="dn">-41%</td><td class="dn">-26%</td><td>144만 톤</td></tr>
+  <tr><td>2016</td><td>7,537원</td><td class="up">+1%</td><td class="dn">-5%</td><td>113만 톤</td></tr>
+  <tr><td>2017</td><td>4,899원</td><td class="dn">-12%</td><td class="dn">-6%</td><td>136만 톤</td></tr>
+  <tr><td>2018</td><td>3,966원</td><td class="dn">-38%</td><td class="dn">-38%</td><td>140만 톤</td></tr>
+  <tr><td>2019</td><td>7,821원</td><td class="dn">-4%</td><td class="dn">-2%</td><td>106만 톤</td></tr>
+  <tr><td>2020</td><td>4,958원</td><td class="dn">-46%</td><td class="dn">-22%</td><td>134만 톤</td></tr>
+  <tr><td>2021</td><td>7,954원</td><td class="dn">-18%</td><td class="dn">-26%</td><td>115만 톤</td></tr>
+  <tr><td>2022</td><td>4,301원</td><td class="dn">-4%</td><td class="dn">-20%</td><td>135만 톤</td></tr>
+  <tr><td>2023</td><td>4,946원</td><td class="up">+20%</td><td class="up">+2%</td><td>124만 톤</td></tr>
+  <tr><td>2024</td><td>8,798원</td><td class="up">+20%</td><td class="up">+44%</td><td>116만 톤</td></tr>
+  <tr><td>2025</td><td>11,277원</td><td class="dn">-30%</td><td class="dn">-32%</td><td>102만 톤</td></tr>
+  <tr><td><b>2026</b></td><td><b>5,090원(23~25일)</b></td><td></td><td></td><td>121만 톤(전망)</td></tr>
+  </tbody></table></div>
+  </details>
+  <details><summary>표 보는 법과 풀이 (올해 다른 점 포함)</summary>
+  <p class="note">11월 마지막 주는 23~29일, 12월 하순은 21~27일, 1월 중순은 11~17일의 해남 평균값입니다. 겨울 이름은 그해 가을을 가리킵니다(2025 = 2025년 11월~2026년 1월).</p>
+  <ul>
+    <li>12월 하순이 더 높았던 세 번(2016·2023·2024년)은 모두 가을배추 생산량이 125만 톤 아래였습니다. 그렇다고 생산량이 적은 해가 늘 오른 것은 아닙니다(2019·2021·2025년은 내림).</li>
+    <li>해남 하루 물량은 11월 마지막 주~12월 첫 주에 가장 많고, 12월 중순이면 줄었습니다.</li>
+    <li>가을배추에서 월동배추로 바뀌는 때는 연말입니다.</li>
+    <li><b>올해 다른 점</b>: 해남 출하가 늦게 시작돼 물량의 꼭대기가 12월 초·중순으로 밀릴 수 있습니다. 그러면 김장 수요가 빠지는 시기와 겹칩니다. 농업관측센터 조사에서 김장을 가장 많이 하는 때는 11월 하순(24.5%), 11월 중순(23.8%), 12월 상순(21.0%) 순이었습니다.</li>
+  </ul>
+</details>
+</section>
+
+<section id="flow">
+<h2>4. 산지 출하 달력: 어느 지역 배추가 언제 많이 나오는지</h2>
+<p class="asof">11월 26일 기준</p>
+<p class="lead">12월 상순부터 1월 하순까지 가락시장 배추의 열에 여덟아홉은 해남 것이고, 12월 중순부터는 나오는 양이 11월 하순의 3분의 1쯤으로 줄어듭니다. 올해는 해남이 평소보다 늦게 몰리고 있어, 12월 상순에 해남 물량이 한꺼번에 나올 수 있습니다.</p>
+<h3>앞으로 두 달, 어디서 얼마나 (최근 5년 평균)</h3>
+  <ul>
+    <li><b>12월 상순</b>: 열흘에 41만 망 · 해남 86%, 무안 5%</li>
+    <li><b>12월 중순</b>: 24만 망 · 해남 91%</li>
+    <li><b>12월 하순</b>: 24만 망 · 해남 87%, 진도 7%</li>
+    <li><b>1월 상순</b>: 17만 망 · 해남 84%, 진도 12%</li>
+    <li><b>1월 중순</b>: 22만 망 · 해남 77%, 진도 13%</li>
+    <li><b>1월 하순</b>: 20만 망 · 해남 75%, 진도 18%</li>
+  </ul>
+  <details><summary>표로 견주기: 최근 5년 평균, 지난겨울, 올해 (11월 중순부터)</summary>
+<div class="tw"><table><thead><tr><th>때</th><th>최근 5년 평균(열흘 물량, 산지 비중)</th><th>지난겨울</th><th>올해</th></tr></thead><tbody><tr><td>11월 중순</td><td>76만 망. 해남 38%, 춘천 15%, 강릉 14%, 고창 6%</td><td>79만 망. 해남 28%, 고창 17%, 춘천 12%</td><td class="up">73만 망. 서산 26%, 춘천 21%, 해남 14%, 고창 11%</td></tr><tr><td>11월 하순</td><td>67만 망. 해남 67%, 강릉 11%, 춘천 5%, 고창 3%</td><td>67만 망. 해남 71%, 고창 6%, 무안 5%</td><td class="up">26일까지 40만 망. 해남 53%, 고창 13%, 서산 12%, 무안 6%</td></tr><tr><td>12월 상순</td><td>41만 망. 해남 86%, 무안 5%, 강릉 3%</td><td>55만 망. 해남 75%, 무안 15%, 진도 5%</td><td>아직</td></tr><tr><td>12월 중순</td><td>24만 망. 해남 91%, 무안 5%, 진도 3%</td><td>32만 망. 해남 84%, 무안 9%, 진도 6%</td><td>아직</td></tr><tr><td>12월 하순</td><td>24만 망. 해남 87%, 진도 7%, 무안 4%</td><td>25만 망. 해남 88%, 무안 6%, 진도 6%</td><td>아직</td></tr><tr><td>1월 상순</td><td>17만 망. 해남 84%, 진도 12%</td><td>20만 망. 해남 87%, 진도 9%</td><td>아직</td></tr><tr><td>1월 중순</td><td>22만 망. 해남 77%, 진도 13%, 완도 5%</td><td>24만 망. 해남 75%, 진도 12%, 무안 7%</td><td>아직</td></tr><tr><td>1월 하순</td><td>20만 망. 해남 75%, 진도 18%, 완도 4%</td><td>25만 망. 해남 58%, 진도 28%, 완도 8%</td><td>아직</td></tr></tbody></table></div>
+<ul>
+<li><b>올해는 중부 배추가 늦게까지 나왔습니다.</b> 11월 중순에 서산이 26%(평소 5%)였고 해남은 14%(평소 38%)에 그쳤습니다. 11월 하순에도 해남 비중이 53%로 평소(67%)보다 낮고, 고창이 13%로 평소(3%)보다 훨씬 많습니다.</li>
+<li><b>해남 다음은 진도입니다.</b> 진도는 1월 하순부터 늘어 2월 하순에 38%, 4월 하순에는 해남과 같은 43%까지 올라옵니다. 무안은 12월 상순에 잠깐 나옵니다.</li>
+<li><b>겨울 물량은 12월 중순부터 열흘에 20만~25만 망</b>으로 고르게 이어집니다. 11월 중순(76만 망)이 한 해 가운데 가장 많이 나오는 때입니다.</li>
+</ul>
+</details>
+<details><summary>Claude의 해석: 12월 상순에 몰릴 수 있음 (틀릴 수 있습니다)</summary><div class="note"><b>Claude의 해석(틀릴 수 있습니다)</b><br>해남 배추가 11월에 덜 나왔다면 그만큼이 12월로 밀렸을 수 있습니다. 그렇게 되면 12월 상순에 값이 한 번 더 눌릴 수 있고, 덜 확보한 물량을 사서 채우기에는 그때가 유리할 수 있습니다. 다만 해남 밭에서 실제로 덜 뽑은 것인지, 공장으로 바로 간 것인지는 이 기록으로 알 수 없습니다. 두 분이 현장에서 보시는 것이 더 정확합니다.</div></details>
+<details><summary>우리 지역이 나올 때 함께 나오는 곳</summary>
+<ul>
+<li><b>영양 6월</b>: 6월 중순에 영양이 20%로 영월(21%)과 함께 가장 많습니다. 하순에는 횡성(29%)과 평창(26%)이 치고 올라옵니다.</li>
+<li><b>봉화 7월</b>: 7월 상순 봉화 18%, 평창 48%. 중순부터는 정선(19%)이 더해집니다.</li>
+<li><b>영양·봉화 10월</b>: 10월 하순 영양 10%, 봉화 6%. 이때는 평창(17%), 춘천(11%), 횡성(8%)으로 산지가 가장 넓게 흩어집니다.</li>
+<li><b>고창 11월</b>: 11월 중순 고창 6%. 같은 때 해남이 38%로 올라오기 시작합니다.</li>
+</ul>
+</details>
+<details><summary>군 안에서는 어느 면인가</summary>
+<p>경매 기록에는 산지가 군까지만 적혀 있어, 언제 얼마나 나왔는지는 군 단위가 끝입니다. 대신 농가가 나라에 신고한 재배 면적(농업경영체 등록, 2025년)으로 그 군의 배추밭이 어느 면에 몰려 있는지를 볼 수 있습니다. 괄호 안은 그 군에 등록된 배추 면적입니다.</p>
+<h4>겨울 배추 (12월~4월에 나오는 곳)</h4>
+<ul>
+<li><b>해남</b>(1,594ha): 산이면 36%, 황산면 22%, 문내면 19%, 화원면 12%, 북평면 5%. 앞의 네 면이 89%입니다.</li>
+<li><b>진도</b>(477ha): 지산면 25%, 군내면 18%, 임회면 17%, 고군면 16%, 의신면 15%. 고르게 퍼져 있습니다.</li>
+<li><b>무안</b>(60ha): 운남면 42%, 현경면 31%, 해제면 19%.</li>
+</ul>
+<h4>봄 배추 (5월~6월)</h4>
+<ul>
+<li><b>예산</b>(207ha, 하우스 포함): 신암면 50%, 오가면 27%, 예산읍 18%.</li>
+<li><b>문경</b>(319ha): 농암면 59%, 가은읍 39%.</li>
+<li><b>영양</b>(358ha): 석보면 64%, 입암면 20%, 청기면 7%.</li>
+<li><b>영월</b>(235ha): 남면 44%, 북면 22%, 김삿갓면 10%.</li>
+<li><b>평창</b>(299ha): 방림면 51%, 대화면 14%, 평창읍 12%.</li>
+<li><b>횡성</b>(73ha): 안흥면 46%, 둔내면 24%, 강림면 19%.</li>
+<li><b>아산</b>(61ha, 하우스 포함): 배방읍 92%.</li>
+</ul>
+<h4>여름·고랭지 배추 (7월~10월 상순)</h4>
+<ul>
+<li><b>평창</b>: 고랭지배추(402ha)는 대관령면 61%, 진부면 13%, 방림면 12%. 여름배추(358ha)는 진부면 22%, 봉평면 22%, 대화면 14%, 대관령면 12%, 용평면 12%로 퍼져 있습니다.</li>
+<li><b>정선</b>(718ha): 화암면 42%, 임계면 18%, 신동읍 13%, 남면 12%.</li>
+<li><b>태백</b>(469ha): 창죽동 29%, 하사미동 18%, 상사미동 16%.</li>
+<li><b>강릉</b>(466ha): 왕산면 99%.</li>
+<li><b>홍천</b>(134ha): 내면 98%.</li>
+<li><b>봉화</b>(112ha): 석포면 60%, 소천면 21%, 춘양면 14%.</li>
+</ul>
+<h4>가을 배추 (10월 하순~11월)</h4>
+<ul>
+<li><b>해남</b>(1,177ha): 황산면 21%, 산이면 20%, 화원면 13%, 문내면 12%, 북평면 9%, 마산면 5%.</li>
+<li><b>영양</b>(249ha): 석보면 56%, 입암면 12%, 일월면 12%.</li>
+<li><b>평창</b>(244ha): 방림면 34%, 봉평면 14%, 평창읍 13%, 대화면 13%.</li>
+<li><b>영월</b>(183ha): 남면 35%, 주천면 17%, 영월읍 10%.</li>
+<li><b>고창</b>(146ha): 대산면 53%, 공음면 18%, 무장면 9%.</li>
+<li><b>춘천</b>(124ha): 서면 63%, 사북면 14%, 신북읍 7%.</li>
+<li><b>아산</b>(114ha): 배방읍 62%.</li>
+<li><b>무안</b>(99ha): 현경면 38%, 해제면 15%, 운남면 13%.</li>
+<li><b>봉화</b>(48ha): 소천면 21%, 봉성면 19%, 춘양면 18%.</li>
+<li><b>서산</b>(37ha): 부석면·고북면·운산면에 조금씩 흩어져 있습니다. 등록된 면적이 작아서, 올해 11월 가락시장에 서산 배추가 많이 나온 것은 이 숫자로 설명되지 않습니다.</li>
+</ul>
+<p class="note">읽을 때 주의할 점: 농가가 신고한 면적이라 실제 심은 면적보다 작게 잡힙니다(해남군이 지난해 밝힌 면적은 가을배추 2,259ha, 겨울배추 1,998ha). 그래서 넓이보다 면 사이의 비중을 보시면 됩니다. 어느 면에서 지금 작업하고 있는지는 이 자료로 알 수 없고, 리 단위는 공개된 자료가 없습니다. 출처는 농림축산식품부 농업경영체 등록정보 현황서비스(노지 기준, 농업인과 농업법인 합계)입니다.</p>
+</details>
+<details><summary>한 해 전체 달력 (최근 5년 평균, 열흘마다)</summary><div class="tw"><table><thead><tr><th>때</th><th>열흘 물량(망)</th><th>많이 나온 산지</th></tr></thead><tbody><tr><td>1월 상순</td><td>17만</td><td>해남 84% · 진도 12% · 무안 2% · 완도 2%</td></tr><tr><td>1월 중순</td><td>22만</td><td>해남 77% · 진도 13% · 완도 5% · 무안 4%</td></tr><tr><td>1월 하순</td><td>20만</td><td>해남 75% · 진도 18% · 완도 4% · 무안 1%</td></tr><tr><td>2월 상순</td><td>21만</td><td>해남 73% · 진도 21% · 완도 3% · 무안 2%</td></tr><tr><td>2월 중순</td><td>18만</td><td>해남 63% · 진도 29% · 완도 4% · 무안 2%</td></tr><tr><td>2월 하순</td><td>18만</td><td>해남 55% · 진도 38% · 무안 3% · 완도 3%</td></tr><tr><td>3월 상순</td><td>23만</td><td>해남 68% · 진도 28% · 무안 3% · 완도 1%</td></tr><tr><td>3월 중순</td><td>24만</td><td>해남 79% · 진도 18% · 무안 2% · 신안 1%</td></tr><tr><td>3월 하순</td><td>27만</td><td>해남 76% · 진도 22% · 무안 1% · 제주 1%</td></tr><tr><td>4월 상순</td><td>25만</td><td>해남 70% · 진도 28% · 무안 1% · 제주 1%</td></tr><tr><td>4월 중순</td><td>26만</td><td>해남 58% · 진도 39% · 무안 2% · 제주 1%</td></tr><tr><td>4월 하순</td><td>26만</td><td>진도 43% · 해남 42% · 예산 11% · 나주 3%</td></tr><tr><td>5월 상순</td><td>28만</td><td>예산 55% · 진도 21% · 해남 20% · 서산 2%</td></tr><tr><td>5월 중순</td><td>28만</td><td>예산 38% · 해남 16% · 진도 10% · 의령 8%</td></tr><tr><td>5월 하순</td><td>30만</td><td>해남 26% · 아산 20% · 문경 12% · 홍성 8%</td></tr><tr><td>6월 상순</td><td>27만</td><td>문경 26% · 아산 15% · 해남 10% · 영양 9%</td></tr><tr><td>6월 중순</td><td>28만</td><td>영월 21% · 영양 20% · 횡성 9% · 문경 9%</td></tr><tr><td>6월 하순</td><td>32만</td><td>횡성 29% · 평창 26% · 영월 14% · 영양 7%</td></tr><tr><td>7월 상순</td><td>33만</td><td>평창 48% · 봉화 18% · 횡성 15% · 정선 5%</td></tr><tr><td>7월 중순</td><td>30만</td><td>평창 39% · 정선 19% · 봉화 11% · 횡성 6%</td></tr><tr><td>7월 하순</td><td>34만</td><td>평창 39% · 강릉 15% · 정선 14% · 태백 8%</td></tr><tr><td>8월 상순</td><td>29만</td><td>평창 30% · 강릉 15% · 태백 15% · 문경 10%</td></tr><tr><td>8월 중순</td><td>37만</td><td>평창 27% · 태백 21% · 강릉 15% · 영양 10%</td></tr><tr><td>8월 하순</td><td>45만</td><td>강릉 37% · 평창 21% · 태백 15% · 영양 5%</td></tr><tr><td>9월 상순</td><td>49만</td><td>강릉 47% · 평창 19% · 태백 13% · 정선 8%</td></tr><tr><td>9월 중순</td><td>43만</td><td>강릉 43% · 평창 16% · 태백 14% · 정선 13%</td></tr><tr><td>9월 하순</td><td>41만</td><td>평창 26% · 강릉 18% · 정선 16% · 태백 12%</td></tr><tr><td>10월 상순</td><td>42만</td><td>평창 37% · 홍천 15% · 정선 10% · 단양 6%</td></tr><tr><td>10월 중순</td><td>44만</td><td>평창 35% · 홍천 10% · 단양 9% · 정선 7%</td></tr><tr><td>10월 하순</td><td>49만</td><td>평창 17% · 춘천 11% · 영양 10% · 횡성 8%</td></tr><tr><td>11월 상순</td><td>54만</td><td>춘천 24% · 해남 9% · 강릉 8% · 문경 7%</td></tr><tr><td>11월 중순</td><td>76만</td><td>해남 38% · 춘천 15% · 강릉 14% · 고창 6%</td></tr><tr><td>11월 하순</td><td>67만</td><td>해남 67% · 강릉 11% · 춘천 5% · 고창 3%</td></tr><tr><td>12월 상순</td><td>41만</td><td>해남 86% · 무안 5% · 강릉 3% · 진도 3%</td></tr><tr><td>12월 중순</td><td>24만</td><td>해남 91% · 무안 5% · 진도 3%</td></tr><tr><td>12월 하순</td><td>24만</td><td>해남 87% · 진도 7% · 무안 4% · 문경 1%</td></tr></tbody></table></div></details>
+<p class="note">대아청과 경매 기록에 적힌 산지(군 단위)를 열흘씩 묶어 센 것입니다. 두 분이 경매 결과를 보고 재배 지역을 거꾸로 찾으시던 일을 17년치 기록으로 한 번에 해 둔 표입니다. 계산 방법: 대아청과 경매 기록(2021~2025년, 올해는 11월 26일까지)에서 10kg 망 배추만 골라 열흘마다 산지별 수량을 더했습니다. 가락시장 대아청과 한 곳에 나온 물량이며, 공장으로 바로 간 배추와 다른 도매시장 물량은 들어 있지 않습니다. 기록의 날짜는 경매 다음 날입니다.</p>
+</section>
+
+<section id="weather">
+  <h2>5. 날씨와 정부 대책</h2>
+  <p class="asof">11월 27일 기준</p>
+  <p class="lead">올겨울 전남은 강한 엘니뇨로 따뜻하고 비·눈이 많을 전망입니다. 정부는 해남 물량 약 3만 톤을 출하정지로 덜어내는 중입니다.</p>
+  <details><summary>날씨</summary>
+  <ul>
+    <li><b>열흘·한 달 예보</b>는 맨 앞 '앞으로 두 달 값과 날씨'에 모았습니다. 12월 2~7일은 아침 4~10도, 낮 12~18도로 평년보다 따뜻하고, 7일(월)에 한때 비가 옵니다(11월 27일 저녁 발표).</li>
+    <li><b>첫 영하</b>: 해남 관측소 최저기온이 11월 21~23일 영하 1~2도까지 내려갔습니다.</li>
+    <li><b>12월</b>(광주지방기상청 3개월 전망, 11월 23일): 전남 평균기온이 평년(3.4~4.4도)보다 높을 확률 50%, 비슷할 확률 40%, 낮을 확률 10%입니다. 비·눈은 평년보다 대체로 많겠습니다.</li>
+    <li><b>1월</b>: 평년(1.2~2.2도)보다 높거나 비슷할 확률이 각각 40%, 낮을 확률 20%입니다. 찬 공기가 잠깐씩 내려와 기온이 크게 출렁일 수 있다고 했습니다.</li>
+    <li>비·눈으로 작업이 막히는 날은 시장 물량이 줄어 값이 올랐습니다. 올겨울은 이런 날이 평년보다 잦을 수 있습니다.</li>
+  </ul>
+</details>
+  <details><summary>올가을 해남의 비 (10월 1일~11월 24일)</summary>
+  <p>올해는 비 온 날이 삼산면 19일, 옥천면 20일로 2014년 이후 가장 많았습니다. 10월 강수량도 2024년부터 3년 내리 120mm를 넘었습니다(2020~2023년은 6~42mm). 속이 차는 때에 비가 잦으면 무름병과 속잎 갈변이 늘 수 있어, 산지에서 나오는 '꿀통' 보도와 맞아떨어집니다.</p>
+  <details><summary>해마다의 비 (농촌진흥청 해남 관측 2곳)</summary>
+  <div class="tw"><table><thead><tr><th>해</th><th>삼산면 강수량</th><th>삼산면 비 온 날</th><th>옥천면 강수량</th><th>옥천면 비 온 날</th></tr></thead><tbody>
+  <tr><td>2014</td><td>62mm</td><td>7일</td><td>155mm</td><td>14일</td></tr>
+  <tr><td>2015</td><td>144mm</td><td>12일</td><td>147mm</td><td>12일</td></tr>
+  <tr><td>2016</td><td>274mm</td><td>18일</td><td>218mm</td><td>17일</td></tr>
+  <tr><td>2017</td><td>112mm</td><td>9일</td><td>110mm</td><td>6일</td></tr>
+  <tr><td>2018</td><td>221mm</td><td>13일</td><td>241mm</td><td>11일</td></tr>
+  <tr><td>2019</td><td>225mm</td><td>6일</td><td>277mm</td><td>8일</td></tr>
+  <tr><td>2020</td><td>48mm</td><td>6일</td><td>43mm</td><td>7일</td></tr>
+  <tr><td>2021</td><td>69mm</td><td>11일</td><td>85mm</td><td>12일</td></tr>
+  <tr><td>2022</td><td>45mm</td><td>6일</td><td>52mm</td><td>7일</td></tr>
+  <tr><td>2023</td><td>86mm</td><td>10일</td><td>111mm</td><td>11일</td></tr>
+  <tr><td>2024</td><td>215mm</td><td>15일</td><td>221mm</td><td>13일</td></tr>
+  <tr><td>2025</td><td>168mm</td><td>12일</td><td>167mm</td><td>12일</td></tr>
+  <tr><td><b>2026</b></td><td><b>211mm</b></td><td><b>19일</b></td><td><b>248mm</b></td><td><b>20일</b></td></tr>
+  </tbody></table></div>
+  <p class="note">비 온 날은 하루 1mm 이상 온 날입니다. 두 관측 지점은 해남읍 남쪽과 동쪽이어서 배추밭이 많은 산이면·화원면과는 거리가 있습니다.</p>
+  </details>
+</details>
+  <details><summary>영양·봉화에 첫 영하가 온 날 (2012~2026년, 15년)</summary>
+  <ul>
+    <li><b>영양읍</b>: 10월 20일 이전 4년, 10월 21~31일 9년, 11월 2년. 가장 이른 해는 10월 12일(2018년), 가장 늦은 해는 11월 6일(2024년)입니다. 올해는 10월 22일이었습니다.</li>
+    <li><b>봉화 봉성면</b>: 10월 20일 이전 7년, 10월 21~31일 7년, 11월 1년. 가장 이른 해는 10월 10일(2015년)입니다. 올해는 10월 22일이었습니다.</li>
+    <li>10월 하순 출하는 영양은 15년 중 13년, 봉화는 14년 첫 영하를 넘기거나 맞닥뜨린 때였습니다. 농촌진흥청 영양읍·봉성면 관측 자료입니다.</li>
+  </ul>
+</details>
+  <details><summary>한파와 값 (해남 관측소 최저기온과 대아청과 값)</summary>
+  <div class="tw"><table><thead><tr><th>겨울</th><th>1월에 영하 7도 아래로 내려간 날</th><th>가장 추운 날</th><th>12월에서 1월 값</th><th class="l">그 뒤</th></tr></thead><tbody>
+  <tr><td>2017~18</td><td>12일</td><td>영하 14.0도</td><td class="up">+14%</td><td class="l">2월에 30% 더 오름</td></tr>
+  <tr><td>2020~21</td><td>10일</td><td>영하 17.1도</td><td class="up">+29%</td><td class="l">2월에 45% 더 오름</td></tr>
+  <tr><td>2013~14</td><td>10일</td><td>영하 10.0도</td><td class="dn">-16%</td><td class="l">가을배추 154만 톤으로 물량이 많았음</td></tr>
+  <tr><td>2021~22</td><td>12일</td><td>영하 12.3도</td><td class="dn">-8%</td><td class="l">2월에 15% 오름</td></tr>
+  <tr><td>2023~24</td><td>0일</td><td>영하 6.1도</td><td class="dn">-2%</td><td class="l">따뜻한 겨울, 값은 옆걸음</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>배추는 영하 7도 아래에서 얼 수 있습니다(충남농업기술원). 무는 영하 0.5도입니다.</li>
+    <li>큰 한파는 그 달보다 그 다음 달 값에 더 크게 나타났습니다. 1월까지 출하하는 우리에게는 한파가 와도 덕을 보는 기간이 짧습니다.</li>
+    <li>해남 관측소 한 곳의 기온이라 밭마다 다를 수 있습니다.</li>
+  </ul>
+</details>
+  <details><summary>정부 대책 (농림축산식품부, 11월 11일)</summary>
+  <div class="tw"><table><thead><tr><th>대책</th><th class="l">내용</th><th>시기</th></tr></thead><tbody>
+  <tr><td>가을배추 수매비축</td><td class="l">1만 톤 (11월 12일부터 수매 중)</td><td>11월 중순부터</td></tr>
+  <tr><td>출하정지</td><td class="l">약 3만 톤(400ha 안팎), 해남 중심. 참여 농가는 경영비 이상 보전</td><td>11월 하순부터</td></tr>
+  <tr><td>겨울배추 추가 수매비축</td><td class="l">김장철 뒤에도 약세면 추진. 시기와 물량은 그때 정함</td><td>12월 하순부터</td></tr>
+  <tr><td>가격 차 보전</td><td class="l">평년 가격의 80%까지(안정생산 사업 참여 농가)</td><td>2027년 1분기</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>농업인신문(11월 중순)은 출하정지 대상이 12월부터 나오는 해남·진도 물량이어서, 이달 말 수확이 끝나는 중부 가을배추는 사실상 대상이 아니라고 짚었습니다.</li>
+    <li>해남 농민단체는 1,500ha를 미리 시장에서 빼 달라고 요구하고 있습니다(11월 4일). 정부 계획 400ha의 네 배 가까운 크기입니다.</li>
+  </ul>
+</details>
+  <p class="note">수입 배추: 중국산 배추가 2025년 2~4월과 2026년 8~10월에 대아청과에서 거래됐습니다. 두 번 모두 국산 값이 높았던 시기입니다.</p>
+</section>
+
+<section id="supply">
+  <h2>6. 출하량 전망 (농업관측센터 11월호)</h2>
+  <p class="asof">11월호(11월 초 발표) 기준</p>
+  <p class="lead">가을배추는 작년보다 18.5%, 겨울배추는 6.8% 더 많이 나올 전망입니다. 면적이 아니라 작황이 좋아서 늘어난 물량입니다.</p>
+  <details><summary>재배면적·수확량·생산량 표와 풀이</summary>
+<div class="tw"><table><thead><tr><th>구분</th><th>재배면적</th><th>10a당 수확량</th><th>생산량</th><th>작년 대비</th></tr></thead><tbody>
+  <tr><td>가을배추</td><td>12,955ha (-1.7%)</td><td>9,370kg (+20.6%)</td><td>121만 4천 톤</td><td class="up">+18.5%</td></tr>
+  <tr><td>겨울배추</td><td>3,882ha (+5.0%)</td><td>6,822kg (+1.7%)</td><td>26만 5천 톤</td><td class="up">+6.8%</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>겨울배추</b>: 양파·마늘·대파 값이 내려 배추로 옮겨 심은 농가가 늘었습니다. 겨울왕국 같은 조생종 면적이 늘어 김장철에 일찍 나올 수 있다고 했습니다.</li>
+    <li><b>작황</b>: 10월 중순부터 비가 알맞게 오고 따뜻해 양호합니다. 다만 10월 비 뒤로 일부 병해와 생리장해가 퍼져 예찰과 방제가 필요하다고 했습니다.</li>
+    <li><b>11월 값 전망</b>: 상품 10kg당 6,000원 안팎. 대아청과 전망과 같습니다.</li>
+    <li><b>김장 수요</b>: 소비자 1,000가구 조사에서 작년과 비슷 68%, 줄인다 16%, 늘린다 14%. 절임배추로 사겠다는 집이 47%로 가장 많았습니다.</li>
+  </ul>
+</details>
+  <h3>올해 값은 평년의 어느 정도였나 (가락시장 상품)</h3>
+  <p>올해는 1월(+48%)만 평년보다 높았고, 우리 출하 달인 6·7·9·10월은 모두 평년보다 22~34% 낮았습니다.</p>
+  <details><summary>달별 올해 값과 평년 값 표 펼쳐 보기</summary>
+  <div class="tw"><table><thead><tr><th>달</th><th>올해</th><th>평년</th><th>차이</th><th>우리 지역</th></tr></thead><tbody>
+  <tr><td>1월</td><td>9,205원</td><td>6,229원</td><td class="up">+48%</td><td>해남</td></tr>
+  <tr><td>6월</td><td>5,733원</td><td>7,349원</td><td class="dn">-22%</td><td>영양</td></tr>
+  <tr><td>7월</td><td>6,409원</td><td>9,677원</td><td class="dn">-34%</td><td>봉화</td></tr>
+  <tr><td>9월</td><td>12,793원</td><td>17,010원</td><td class="dn">-25%</td><td>봉화</td></tr>
+  <tr><td>10월</td><td>7,444원</td><td>10,131원</td><td class="dn">-27%</td><td>영양·봉화·고창</td></tr>
+  <tr><td>11월(전망)</td><td>6,000원 안팎</td><td>8,301원</td><td class="dn">-28%</td><td>고창·해남</td></tr>
+  <tr><td>12월</td><td>12월 2일 발표</td><td>8,057원</td><td></td><td>해남</td></tr>
+  </tbody></table></div>
+  </details>
+
+  <details><summary>다른 기관 숫자와 견주어 보기</summary>
+  <div class="tw"><table><thead><tr><th>항목</th><th>농업관측센터</th><th class="l">다른 기관</th></tr></thead><tbody>
+  <tr><td>가을배추 면적</td><td>12,955ha (-1.7%)</td><td class="l">국가데이터처 잠정 13,909ha (+5.5%), 10월 30일 발표</td></tr>
+  <tr><td>겨울배추 면적</td><td>3,882ha (+5.0%)</td><td class="l">해남군 집계로 해남만 3,063ha (+14%), 전국 3,897ha</td></tr>
+  <tr><td>김장배추 수요</td><td></td><td class="l">농식품부 추정 58만 3천 톤 (-9.1%)</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>겨울배추 26만 5천 톤은 2020년(28만 톤) 이후 가장 많은 양입니다. 최근 다섯 해는 22만 7천, 26만 2천, 24만, 21만 6천, 24만 1천 톤이었습니다(농업관측센터 농업전망).</li>
+    <li>기관마다 조사 방법이 달라 숫자가 다릅니다. 공식 가을배추 생산량은 국가데이터처가 12월 하순에 발표합니다.</li>
+    <li>이 숫자들은 밭에 있는 양입니다. 꿀통처럼 속이 상한 배추는 팔 수 있는 양에서 빠지므로, 시장에 나오는 양은 이보다 적을 수 있습니다.</li>
+  </ul>
+</details>
+</section>
+
+<section id="p2">
+<h2>둘. 풀어야 할 숙제와 새 길</h2>
+<p>자본금이 모자라 일을 크게 벌이지 못하는 것, 좋은 밭을 가진 농가를 구하기 어려운 것. 두 분이 꼽으신 두 가지 숙제의 길을 찾아본 것과, 아직 안 해 보신 돈 버는 길입니다.</p>
+</section>
+
+<section id="fund">
+<h2>7. 자본금을 마련하는 길 (담보 없이 알아볼 수 있는 것)</h2>
+<p class="asof">11월 28일 기준</p>
+<p class="lead">담보 없이 문을 두드려 볼 만한 곳은 세 군데입니다. ① 농협 창구의 농신보 보증 대출(3월 이후) ② 공장 선입금 늘리기 ③ 받을 돈을 미리 현금으로 바꾸는 팩토링. 어느 것도 된다고 장담할 수는 없고, 심사를 받아 봐야 압니다.</p>
+<div class="way">
+<h3>① 농신보 보증 대출 <span class="w">3월 이후 다시</span></h3>
+<p>부동산 담보 대신 보증서 · 법인 최고 20억 원 안에서 심사 · 이미 진 빚을 갚는 돈이나 밀린 외상값은 보증해 주지 않습니다</p>
+<p><b>먼저 할 일</b>: 지금은 서류만 모아 두고, 재무제표가 나오는 3월 이후 거래하는 농협 지점에 신청</p>
+<details><summary>자세히 보기</summary>
+<ul>
+<li><b>무엇인지</b>: 담보가 모자란 농업인·농업법인이 농협에서 돈을 빌릴 때 농림수산업자신용보증기금이 대신 보증을 서 주는 제도. 농산물 유통·가공에 쓰는 돈도 보증 대상입니다.</li>
+<li><b>한도</b>: 법인은 다른 보증기관 것과 합쳐 최고 20억 원 안에서 심사로 정합니다.</li>
+<li><b>대상</b>: 농업회사법인이 들어 있습니다.</li>
+<li><b>신청</b>: 보증과 대출을 농협 창구에서 한 번에 신청합니다.</li>
+<li><b>챙겨 갈 것</b>: 재무제표, 공장 납품 실적(세금계산서), 계약재배 계약서.</li>
+<li><b>두 분이 해 보신 것</b>: 농협은 보증서가 나오면 해 준다 하고, 농신보는 농협에 서류를 넣어 보라고 해 실제로는 어려웠습니다. 농신보 자금은 연초에 거의 바닥나므로 재무제표가 나오는 3월 이후에 문의할 수 있습니다. 내년에 다시 해 보실 생각입니다.</li>
+<li><b>Claude의 생각</b>: 다시 갈 때는 농협 창구에 "농신보 보증부 대출로 신청하겠다"고 먼저 말하고, 보증 신청서를 농협이 농신보로 넘겨 주는지(농협 대행) 그 자리에서 확인하는 편이 서로 미루는 일을 줄일 수 있습니다.</li>
+<li><b>보증료</b>: 예전 정부 발표(농신보 제도 개선)로는 법인 보증료가 한 해 보증 금액의 0.5~1.2%였습니다. 지금 요율은 창구에서 확인하세요.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 재무제표의 이익이 작거나 받을 돈(미수금)이 크게 잡혀 신용평가가 낮게 나오면, 3월에 가도 보증 한도가 거의 나오지 않을 수 있습니다.<br><b>확인 방법 하나</b>: 3월 초 거래하는 농협 지점에 2026년 재무제표를 들고 가서 "보증을 받으면 얼마까지 되는지" 미리 상담해 봅니다.</p>
+</details>
+</div>
+<div class="way">
+<h3>② 공장 선입금 늘리기 <span class="up">가장 현실적 (이미 하고 있는 일)</span></h3>
+<p>이자 없음 · 담보 없음</p>
+<p><b>먼저 할 일</b>: 공장은 보통 보름~한 달 전에 주문하고 단가를 정합니다. 그 주문 때마다 선입금을 얼마, 언제 줄지 함께 정하자고 제안</p>
+<details><summary>자세히 보기</summary>
+<ul>
+<li><b>무엇인지</b>: 지금도 학가산김치가 물량을 잡으라고 주는 돈.</li>
+<li><b>제안하는 말</b>: 이번에 몇 대를 대 줄 테니 주문 때 얼마를 먼저 달라. 밭 계약금이 미리 나가는 철(정식 무렵)에는 그만큼 먼저 달라.</li>
+<li><b>물어볼 것</b>: 공장도 정부 무이자 자금(아래 ⑧ 노지채소수급안정자금)의 대상이라, 공장이 그 돈을 받아 계약금으로 내려 주는 길이 있는지 공장에 물어볼 만합니다(확인하지 못한 생각입니다). 다시 찾아보니 유통공사 정책자금 공고(2022년)에서 노지채소수급안정자금은 '유통 사업자' 몫(5년, 무이자, 담보대출)이고, 김치공장 같은 식품 업체 몫은 '식품가공원료매입자금'(1년)으로 따로 있었습니다. 공장이 이 원료 자금을 쓰는지 물어보는 편이 더 맞을 수 있습니다.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 공장도 자금이 빠듯하거나 원료가 남는 철이면, 선입금을 늘려 주지 않거나 단가를 깎는 조건을 붙일 수 있습니다.<br><b>확인 방법 하나</b>: 다음 주문 때 "선입금 ○○만 원을 받으면 단가가 달라지느냐"를 공장 구매 담당에게 직접 묻습니다.</p>
+</details>
+</div>
+<div class="way">
+<h3>③ 매출채권 팩토링 <span>결제가 몇 달씩 늦는 거래처에</span></h3>
+<p>못 받은 납품 대금을 먼저 현금으로 · 한 해 10억 원(매출액의 3분의 1 안)까지 · 담보 없음, 대신 사 간 공장의 동의가 필요</p>
+<p><b>먼저 할 일</b>: 중진공 정책자금 상담 전화 1811-3655에 사업자등록증의 업종을 말하고 신청할 수 있는지 문의. 농업회사법인이라서 막는다는 규정은 찾지 못했습니다.</p>
+<details><summary>자세히 보기</summary>
+<ul>
+<li><b>무엇인지</b>: 공장에 납품하고 아직 못 받은 돈(외상 매출)을 중소벤처기업진흥공단에 넘기고 먼저 현금으로 받는 제도.</li>
+<li><b>신청 조건</b>: 최근 3년치 결산 재무제표가 있어야 합니다. 사 간 공장과 1년 넘게, 최근 1년 안에 3번 넘게 거래했어야 합니다. 넘길 수 있는 것은 1,000만 원 이상인 전자세금계산서입니다. 대금은 30~90일 가운데 골라 늦게 받는 것으로 잡고, 할인율은 사 간 공장의 신용에 따라 다릅니다.</li>
+<li><b>안 되는 경우</b>: 중진공이 빼는 업종(도박·유흥 같은 업종, 공공이 운영하는 업종, 금융·법무처럼 돈 구하기 쉬운 업종)이거나, 이미 신용보증기금·기술보증기금의 팩토링을 쓰고 있으면 신청할 수 없습니다. 공개된 기준에 농산물 유통은 들어 있지 않았지만, 업종 코드별 표까지는 보지 못했습니다.</li>
+<li><b>물어볼 말</b>: 농업회사법인이 김치공장 납품 대금으로 팩토링을 쓸 수 있는지.</li>
+<li><b>올해 규모</b>: 2026년 중진공 매출채권팩토링은 590억 원으로 1월 21일 접수를 시작했습니다. 예산이 차면 그해 신청이 막힐 수 있어, 연초에 내는 편이 낫습니다. 신청 전에 최근 3년 결산 재무제표를 중진공 팩토링 누리집에 올려야 합니다.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 공장이 동의해 주지 않거나, 넘길 대금이 1,000만 원 이상 전자세금계산서가 아니거나, 중진공이 청원의 업종을 제외 업종으로 보면 쓸 수 없습니다.<br><b>확인 방법 하나</b>: 중진공 1811-3655에 사업자등록증의 업종 코드를 불러 주고 신청 대상인지 묻습니다.</p>
+</details>
+</div>
+<details><summary>빌리기 전에: 묶여 있는 돈부터 (받을 돈이 곧 자본금)</summary>
+<ul>
+<li><b>받을 돈이 곧 자본금입니다.</b> 지금 받지 못한 돈 약 5,000만 원 · 11월 고창 납품분 잔액만 7,763만 원 · 다섯 달 뒤에야 들어온 대금도 있었음. 한 달만 빨리 돌아도 그만큼 밭을 더 잡을 수 있습니다.</li>
+<li><b>결제 날짜를 계약에 적습니다.</b> 납품한 달의 다음 달 며칠까지처럼 날짜를 정하고, 결제를 잘해 주는 공장에 물량을 먼저. 값이 kg에 10~20원 낮아도 한 달 빨리 주는 공장이 나을 때가 있습니다.</li>
+<li><b>늦게 주는 거래처는 팩토링(위 ③)이나 매출채권보험(아래 ④)을 붙입니다.</b></li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 공장이 결제 날짜를 계약에 적는 것을 꺼리거나, 날짜를 지키지 않아도 다른 공장이 없어 물량을 줄이기 어려우면 효과가 작습니다.<br><b>확인 방법 하나</b>: 지금 잔액이 남은 거래처에 "다음 차부터 결제일을 납품 다음 달 ○일로 적자"고 한 번 제안해 답을 봅니다.</p>
+</details>
+<details><summary>그 밖에 알아볼 다섯 곳 펼쳐 보기 (보험, 선도금, 도 기금, 정부 자금 둘)</summary>
+<div class="way">
+<h3>④ 매출채권보험 <span>새 공장과 거래를 틀 때</span></h3>
+<p>돈을 빌리는 것이 아니라, 납품 대금을 떼였을 때 최대 90%까지 물어 주는 보험(신용보증기금) · 담보 없음 · 떼일 걱정을 덜어 줍니다</p>
+<p><b>먼저 할 일</b>: 신용보증기금 1588-6565에 문의. 가입 대상은 중소기업(매출 3,000억 원 미만 중견기업 포함)이고, 신용보증기금이 빼는 업종은 임대업·보험업·숙박음식점업·주류담배 도소매 같은 것입니다. 농산물 유통은 찾은 목록에 없었습니다. 다만 같은 공장을 상대로 든 보험이 많아 그 공장 한도가 차면 가입이 막힐 수 있습니다. 도에 따라 보험료 일부를 대 주는 곳도 있습니다.</p>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 거래하는 공장의 신용등급이 낮거나 그 공장 앞으로 든 보험이 이미 많으면 가입이 안 되거나 보험료가 비쌉니다.<br><b>확인 방법 하나</b>: 신용보증기금 1588-6565에 공장 이름을 말하고 그 공장 앞으로 보험을 들 수 있는지 묻습니다.</p>
+</div>
+<div class="way">
+<h3>⑤ 도매법인 출하선도금 <span>청원은 한도가 작을 수 있음</span></h3>
+<p>도매시장 법인이 물건을 보내 주기로 약속한 출하자에게 미리 주는 돈 · 이자를 받지 않는 곳이 있음 · 담보는 법인마다 다름(거래 실적, 담보) · 시장 출하가 적으면 한도가 작을 수 있음</p>
+<p><b>먼저 할 일</b>: 대아청과 담당 경매사에게 출하 약정을 하면 선도금이 얼마나 되는지 문의. 대아청과 출하자 앱에 '출하선도금 내역' 메뉴가 있어 제도는 운영하고 있지만, 조건은 11월 28일 다시 찾아봐도 확인하지 못했습니다.</p>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 시장 출하가 가끔이라 약정할 물량이 작으면 선도금이 거의 나오지 않고, 약정을 하면 값이 낮은 날에도 시장에 내야 할 수 있습니다.<br><b>확인 방법 하나</b>: 대아청과 경매사에게 "한 해 몇 대를 약정하면 선도금이 얼마이고, 약정을 못 채우면 어떻게 되는지"를 묻습니다.</p>
+</div>
+<div class="way">
+<h3>⑥ 도·군의 농어촌 기금 <span>법인 주소지의 도에서만</span></h3>
+<p>도마다 농업인과 농업법인에 연 1% 안팎으로 빌려주는 기금 · 전북은 산지 수매·저장에 법인 20억 원까지, 강원은 단체 10억 원까지 · 보증서나 담보 필요</p>
+<p><b>전남(지금은 전남광주통합특별시)</b>: 법인 2억 원, 가공·유통 회사 10억 원까지, 연 1%. 운영자금은 2년 거치 뒤 3년에 나눠 갚습니다. 해마다 1월에 읍·면 사무소에서 받습니다(2025년 몫은 1월 24일까지 접수).</p>
+<p><b>경북</b>: 법인 최대 5억 원, 연 1%. 다음 해 몫을 가을에 받습니다(2026년 몫은 2025년 9월 17일~10월 22일). 2027년 몫은 이미 접수가 끝났을 수 있습니다.</p>
+<p><b>먼저 할 일</b>: 법인 주소지 군청 농정과(또는 읍·면 사무소)에 2027년 접수 일정과 유통 법인 한도를 문의. 전남이면 1월 접수를 놓치지 않게 12월에 미리 물어 둡니다. 어느 도든 보증서나 담보를 요구할 수 있습니다.</p>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 보증서나 담보를 꼭 요구하면 지금은 받기 어렵고, 접수 기간(전남 1월)을 놓치면 한 해를 기다려야 합니다.<br><b>확인 방법 하나</b>: 12월 안에 법인 주소지 군청 농정과에 2027년 접수 날짜와 담보 조건을 전화로 묻습니다.</p>
+</div>
+<div class="way">
+<h3>⑦ 산지유통활성화자금 <span class="dn">당장은 어려움</span></h3>
+<p>유통공사가 계약재배할 돈을 연 2.5%(농업법인)로 3년 빌려주는 정부 자금 · 이 자금의 안내문에는 담보 조건이 적혀 있지 않음</p>
+<p><b>어려운 까닭</b>: 산지유통 종합평가에서 뽑힌 조직(통합마케팅조직이나 그 참여 조직, 조직화 취급액 2억 원 이상)만 신청할 수 있고 가장 작은 단위가 5억 원입니다.</p>
+<p><b>먼저 할 일</b>: 길게 보고, 지역 통합마케팅조직(농협 연합사업단 등)에 참여 조직으로 들어갈 수 있는지 알아봄.</p>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 지역 통합마케팅조직에 참여 조직으로 들어갈 수 있으면 '어려움'이 아니라 해 볼 만한 길이 됩니다.<br><b>확인 방법 하나</b>: 해남군 농협 연합사업단(또는 군청 유통 담당)에 산지유통인 법인이 참여 조직이 되는 요건을 묻습니다.</p>
+</div>
+<div class="way">
+<h3>⑧ 노지채소수급안정자금 <span class="dn">담보가 없어 지금은 어려움</span></h3>
+<p>유통공사가 계약재배 자금을 이자 없이 빌려주는 정부 자금 · 담보 필요(2022년 공고: 유통 사업자 몫, 5년, 담보대출)</p>
+<p><b>먼저 할 일</b>: 농신보 보증서를 담보 대신 받아 주는지 유통공사에 한 번 물어볼 만합니다(확인하지 못했습니다).</p>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 유통공사가 농신보 보증서를 담보로 받아 주면 '지금은 어려움'이 틀립니다. 반대로 3월에 보증서가 나오지 않으면 이 길도 막힙니다.<br><b>확인 방법 하나</b>: 유통공사 전남광주지역본부에 보증서를 담보로 인정하는지와 다음 해 접수 시기를 묻습니다.</p>
+</div>
+</details>
+<p class="note">위 내용은 각 기관의 안내문과 기사에서 읽은 것을 모은 것이고, 금융 상담이 아닙니다. 한도와 금리, 받을 수 있는지는 기관의 심사로 정해집니다. 보증료와 이자가 얼마인지도 창구에서 꼭 확인하세요.</p>
+</section>
+
+<section id="field">
+<h2>8. 좋은 밭을 확보하는 길</h2>
+<p class="asof">11월 26일 기준</p>
+<p class="lead">좋은 밭에 값을 더 주면 남는다는 셈은 두 분이 이미 하고 계신 일입니다. 막힌 곳은 값이 아니라, 큰 상인들이 해마다 이어 잡고 있는 일등 농민과 닿는 길, 그리고 그 농민을 묶어 둘 자본금입니다.</p>
+<details><summary>두 분이 알려 주신 것</summary>
+<ul>
+<li><b>좋은 배추가 나오면 값을 더 주고라도 삽니다.</b> 평당 값을 더 줘도 양이 더 나오고 시세도 더 받아, 더 준 값보다 이익이 큽니다. 장부로 셈해도 같습니다. 평당 51kg 나오는 밭은 평당 1만 원을 줘도 배추 1kg에 196원이고, 34kg 나오는 밭은 8,250원에 계약해도 243원입니다.</li>
+<li><b>그런 배추를 늘 구할 수 있는 것은 아닙니다.</b> 필요하면 원하는 것보다 못한 물건도 사야 할 때가 있습니다.</li>
+<li><b>일등 농민은 이미 묶여 있습니다.</b> 수십 년 해 온, 자본금과 거래처가 탄탄한 상인들이 해마다 이어서 계약합니다. 잔금을 치를 때 다음 해 계약금을 미리 주고, 고맙다는 뜻으로 목돈을 따로 얹어 주기도 한다고 합니다.</li>
+<li><b>아직 놓치고 싶지 않은 농민은 만나지 못했습니다.</b> 지금까지는 올해 겨울배추를 계약재배한 해남 산이면 농가가 일등은 아니어도 가장 낫습니다.</li>
+<li><b>두 분의 목표</b>: 그런 농민을 만나고 자본금이 넉넉해지면 그 상인들 못지않게 관계를 맺는 것입니다. 지금 그쪽으로 나아가는 중입니다.</li>
+</ul>
+</details>
+<h3>그래서 해 볼 만한 것</h3>
+<p class="warn">여기부터는 두 분 말씀을 듣고 Claude(AI)가 내놓는 생각입니다. 현장을 모르고 하는 말이 섞여 있을 수 있습니다. 맞지 않는 것은 이 장 아래 칸에 적어 주세요.</p>
+<details><summary>하나. 아직 묶이지 않은 농가를 먼저 찾기</summary>
+<ul>
+<li><b>밭이 몰린 면의 옆 면을 봅니다.</b> 큰 상인은 밭이 몰린 면에서 물량을 채웁니다. 해남 겨울 배추는 산이면·황산면·문내면·화원면 네 곳에 89%가 있고, 영양 봄 배추는 석보면에 64%가 있습니다(4장). 그 옆의 북평면·마산면, 입암면·청기면처럼 밭이 적은 면에는 잘 짓는데도 큰 상인과 줄이 없는 농가가 있을 수 있습니다.</li>
+<li><b>농사를 물려받았거나 새로 시작한 농가를 봅니다.</b> 아직 정해진 상인이 없습니다. 군 농업기술센터, 지역 농협의 작목반, 모종을 대는 육묘장은 누가 새로 시작했고 누가 잘 짓는지 압니다.</li>
+<li><b>처음 보는 밭은 흙토람으로 먼저 봅니다.</b> 농촌진흥청 흙토람(soil.rda.go.kr)에 지번을 넣으면 배추 재배 적성 등급과 흙의 성질이 나옵니다.</li>
+</ul>
+</details>
+<details><summary>둘. 지금 거래하는 농가 가운데서 일등을 키우기</summary>
+<ul>
+<li><b>못한 물건도 사야 할 때가 있다면, 그 밭을 끌어올리는 일이 두 분의 강점입니다.</b> 농약과 비료를 직접 하시니, 계약 전에 군 농업기술센터에서 토양검정을 받아 처방대로 석회와 붕소를 넣으면 꿀통과 뿌리혹병을 줄일 수 있습니다.</li>
+<li><b>밭마다 평당 수확량을 적어 둡니다.</b> 올해 잘 나온 농가 두세 곳이 내년에 먼저 잡을 농가입니다(지금은 해남 산이면 계약 농가가 첫째). 숫자가 있으면 그 농가에 얼마까지 더 줘도 되는지가 나옵니다(공장 값 400원에서 작업비와 운임을 빼면 kg당 283원쯤 남습니다).</li>
+</ul>
+</details>
+<details><summary>셋. 큰 상인의 방식을 자본금이 되는 만큼 작게 따라 하기</summary>
+<ul>
+<li><b>가장 잘한 농가 한두 곳에만 먼저 합니다.</b> 잔금을 치를 때 다음 해 계약금의 일부라도 먼저 주고 내년 계약을 그 자리에서 약속합니다. 모든 농가에 하기는 어려워도 한두 곳은 자본금이 적어도 할 수 있습니다.</li>
+<li><b>목돈 대신 수확량에 따라 얹어 주는 약속을 합니다.</b> 예를 들어 평당 45kg을 넘으면 넘는 만큼 얼마를 더 준다고 미리 정해 두는 방식입니다. 돈이 나가는 때가 공장에서 값을 받은 뒤라 자본금 부담이 적고, 잘 지은 농가일수록 더 받습니다. 기준과 금액은 두 분이 정하실 일입니다.</li>
+<li><b>두세 해를 묶어 계약합니다.</b> 농가는 판로 걱정을 덜고 청원은 밭을 지킵니다.</li>
+<li><b>내년 정부 사업을 조건으로 내밉니다.</b> 9장의 정부 사업에 청원이 들어가면 계약 농가가 방제 약제 같은 지원을 받을 수 있습니다. 다른 상인이 주지 못하는 조건이 될 수 있습니다.</li>
+<li><b>자본금이 풀리면 가장 먼저 쓸 곳입니다.</b> 7장의 보증 대출이나 공장 선입금이 풀리면 그 돈을 일등 농가의 다음 해 계약금에 먼저 씁니다.</li>
+</ul>
+</details>
+<details><summary>밭을 직접 빌리는 길</summary>
+<ul>
+<li><b>농지은행</b>(1577-7770, fbo.or.kr)에는 농사를 그만두는 사람이 맡긴 땅이 나옵니다. 빌리면 5년 넘게 쓸 수 있어 해마다 농가를 찾는 수고가 줄어듭니다. 농업회사법인이 빌릴 수 있는지와 해남·영양·봉화에 나온 땅이 있는지는 11월 28일 다시 찾아봤지만 확인하지 못했습니다. 10월 21일부터 땅을 맡기는 쪽의 서류가 줄어 맡겨지는 땅이 늘 수 있습니다(농식품부).</li>
+</ul>
+</details>
+<p class="note">셈에 쓴 숫자는 2월 학가산 납품 기록의 두 밭(평당 34kg, 51kg)입니다. 두 분 말씀은 2026년 11월 26일에 들은 것입니다.</p>
+</section>
+
+<section id="gov">
+<h2>9. 내년에 바뀌는 정부 사업 (농산물 안정생산·공급지원사업)</h2>
+<p class="asof">11월 28일 기준</p>
+<p class="lead">내년부터 농업법인과 산지유통인의 계약재배도 정부 사업에 들어갈 수 있게 됩니다. 돈을 빌려주는 사업은 아닙니다. 계약 농가의 생산을 돕는 지원을 받는 대신, 정부가 요청하면 계약 물량의 절반까지 내거나 묶어 둬야 하는 사업입니다.</p>
+<details><summary>좋은 점, 걸리는 점, 새로 확인한 것, 아직 모르는 것</summary>
+<ul>
+<li><b>청원에 좋은 점</b>: 계약 농가에 정부 지원을 붙여 줄 수 있어, 좋은 밭을 가진 농가를 데려오는 조건이 됩니다.</li>
+<li><b>걸리는 점</b>: 정부가 수급을 조절할 때 계약 물량의 50%까지 따라야 해서, 공장에 대기로 한 물량과 겹치면 곤란합니다.</li>
+<li><b>새로 확인한 것</b>: 2027년까지는 시범사업이고 2028년부터 본사업이 됩니다. 신청은 농가가 아니라 농협·농업법인·산지유통인이 하고, 그 계약 농가가 지원을 받습니다. 농식품부가 10월에 지역을 돌며 내년 사업 설명회를 열었습니다. 담당은 농림축산식품부 원예산업과(044-201-2234)입니다.</li>
+<li><b>아직 모르는 것</b>: 2027년 시행 지침 원문을 찾지 못했습니다. 산지유통인의 물량 기준(예전 제도는 한 해 5천 톤)과 신청 시기, 지원 단가는 확인하지 못했습니다.</li>
+<li><b>11월 28일 더 찾은 것</b>: 농식품부 7월 24일 설명자료에 참여 대상을 산지유통법인까지 넓혔고(배추는 산지유통법인 몫이 70~80%), 내년부터 계약재배 물량 밖의 계통출하 물량도 넣을 예정이라고 적혀 있습니다. 함께 시행된 농산물가격안정제(평년 도매값의 80% 보장)는 올해 마늘·양파만 대상이고, 배추를 넣을지는 국회 예산(12월 2일 시한)에 달려 있습니다.</li>
+</ul>
+</details>
+<details><summary>사업 내용 문답 여덟 가지 (무슨 사업인지, 받는 것, 내야 하는 것)</summary>
+<div class="tw"><table><thead><tr><th>물음</th><th>답</th></tr></thead><tbody><tr><td>무슨 사업인지</td><td>지금의 채소가격안정제를 바꿔 내년(2027년)에 새로 하는 사업입니다. 배추를 비롯한 8개 품목이 대상입니다.</td></tr><tr><td>무엇이 바뀌는지</td><td>지금까지는 농협 계약재배 물량 위주였는데, 내년부터 농업법인과 산지유통인이 농가와 맺은 계약재배도 인정합니다. 신청도 농협, 농업법인, 산지유통인이 합니다.</td></tr><tr><td>대출이 되는지</td><td class="dn">아닙니다. 이 사업 자체는 돈을 빌려주지 않습니다.</td></tr><tr><td>받는 것</td><td>계약 농가의 생산을 안정시키는 지원입니다. 강원도의 예로는 방제 약제, 비닐(필름), 다시 심을 예비 모종이 있었습니다. 값이 크게 떨어진 해에는 출하를 줄이는 데 드는 돈을 보전받는 길이 있습니다.</td></tr><tr><td>내야 하는 것</td><td>정부가 수급을 조절할 때 계약 물량의 50%까지 따라야 합니다(값이 뛸 때 먼저 내놓기, 값이 떨어질 때 출하 늦추기나 줄이기). 따르지 않으면 3년 동안 사업에서 빠집니다. 법인과 유통인은 유통공사가 관리합니다.</td></tr><tr><td>청원에 좋은 점</td><td>계약 농가에 정부 지원을 붙여 줄 수 있어 좋은 밭을 가진 농가를 데려오는 조건이 됩니다. 정부 사업에 든 계약 실적은 농협이나 유통공사에서 돈을 빌릴 때 보여 줄 근거가 됩니다. 정책 자금을 이 사업 참여 조직에 먼저 주는 쪽으로 이어질 수 있습니다(아직 확정된 것을 보지 못했습니다).</td></tr><tr><td>청원에 걸리는 점</td><td>공장에 대기로 한 물량과 정부 요청이 겹치면 곤란합니다. 계약 물량 가운데 일부만 사업에 넣을 수 있는지, 공장 납품이 수급조절 이행으로 인정되는지를 꼭 물어야 합니다.</td></tr><tr><td>아직 모르는 것</td><td>2027년 시행 지침 원문을 찾지 못했습니다. 예전 제도에서는 산지유통법인의 취급 물량이 5천 톤을 넘어야 했는데(청원은 올해 공장 납품이 약 1,800톤), 새 사업의 물량 기준과 신청 시기, 지원 단가는 확인하지 못했습니다.</td></tr></tbody></table></div>
+</details>
+<details><summary>지금 해 둘 일 세 가지</summary>
+<ul>
+<li>유통공사(aT) 수급 담당 부서나 법인 주소지 도청 농산물 유통 담당에 전화해 세 가지를 묻습니다. 첫째, 연 2천 톤쯤 다루는 농업회사법인도 신청할 수 있는지. 둘째, 신청 시기와 서류. 셋째, 공장에 납품하기로 한 물량과 수급조절 의무가 겹칠 때 어떻게 되는지.</li>
+<li>올해 농가와 맺은 계약재배 계약서, 납품 세금계산서를 한곳에 모아 둡니다. 어느 사업이든 계약재배 실적을 서류로 보여 줘야 합니다.</li>
+<li>법인이 농업경영체로 등록돼 있는지 확인합니다. 정부 자금은 대부분 이 등록을 봅니다.</li>
+</ul>
+</details>
+<details><summary>함께 볼 사업: 모두의 상생 프로젝트 (시·도 마감 12월 8일)</summary>
+<ul>
+<li><b>무엇인지</b>: 기업과 생산자·유통 조직이 도(시·도)와 한 묶음으로 신청하면, 계약재배·품질관리·시험생산·판로 같은 일에 한 해 최대 5억 원(국비 2억, 지방비 2억, 자부담 1억 원)을 최대 3년 지원합니다. 해마다 성과를 보고 계속 줄지 정합니다.</li>
+<li><b>청원에 맞는 점</b>: 김치공장과 함께 신청하는 모양이 됩니다. 공장과 다년 계약재배를 묶는 근거가 됩니다(Claude의 생각, 틀릴 수 있습니다).</li>
+<li><b>걸리는 점</b>: 자부담이 한 해 1억 원입니다. 공장과 도가 함께해야 하고, 마감까지 시간이 짧습니다. 이번에 어렵다면 내년 공모를 보고 미리 준비합니다.</li>
+<li><b>먼저 할 일</b>: 학가산김치에 이 사업에 함께할 뜻이 있는지 묻고, 법인 주소지 도청 농식품 담당에 사전 협의를 신청합니다. 최종 접수는 유통공사(aT)입니다.</li>
+</ul>
+</details>
+<p class="note">농림축산식품부 발표와 기사에서 읽은 내용입니다. 시행 지침이 나오면 달라질 수 있습니다.</p>
+</section>
+
+<section id="more">
+<h2>10. 두 분이 아직 안 해 보신 돈 버는 길</h2>
+<p class="asof">11월 28일 기준</p>
+<p class="lead">두 분의 강점은 좋은 밭을 고르고 끝까지 관리하는 솜씨, 그리고 공장이 한 해 사이 물량을 네 배로 늘려 맡길 만큼 쌓은 믿음입니다. 이 두 가지를 더 비싸게 파는 길을 여섯 가지 찾았습니다. 이미 하고 계신 것은 넘기시면 됩니다.</p>
+<p class="warn">여기는 Claude(AI)가 자료를 찾아 내놓는 제안입니다. 틀릴 수 있고, 돈이 드는 것은 작게 시험해 본 뒤에 넓히는 편이 안전합니다.</p>
+<div class="way">
+<h3>① 공장 계약에 바닥 값 넣기 <span>돈 안 드는 것</span></h3>
+<p>값이 내릴 때 공장 값이 kg당 300원까지 깎이는 일을 막는 약속입니다.</p>
+<p><b>먼저 할 일</b>: 내년 물량 이야기를 할 때 함께 꺼냅니다. 숫자는 두 분이 정하실 일이고, 지난 2년 장부의 가장 낮은 값과 높은 값이 근거가 됩니다.</p>
+<details><summary>왜 청원에 맞는지, 걸리는 점</summary>
+<ul>
+<li><b>왜 청원에 맞는지</b>: 올해 10월 값이 내리자 한 공장은 kg당 300원을 불렀고 같은 주에 다른 공장은 550원을 줬습니다. 300원이면 남는 돈이 시장과 같아집니다. 물량을 믿고 맡기는 공장이라면 시세를 따르되 얼마 아래로는 내리지 않는다는 바닥과, 대신 얼마 위로는 올리지 않는다는 천장을 함께 정하자고 제안할 수 있습니다.</li>
+<li><b>걸리는 점</b>: 공장이 싫다고 할 수 있습니다. 천장을 내주는 만큼 값이 뛰는 해에는 덜 법니다.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 공장이 시세 연동 말고는 받지 않거나, 올해처럼 물건이 넘치는 해라 공장이 흥정에서 앞서면 바닥 값을 넣기 어렵습니다.<br><b>확인 방법 하나</b>: 다음 주문 때 "kg ○○원 아래로는 안 내리기로 할 수 있느냐"를 한 번 묻고, 공장의 답을 장부에 적어 둡니다.</p>
+</details>
+</div>
+<div class="way">
+<h3>② 8~9월 물량 대기 <span class="dn">위험이 가장 큼</span></h3>
+<p>배추가 한 해 가운데 가장 비싼 8~9월(평년 도매값이 6월의 2.1배, 2.6배)에 물량을 대는 길입니다.</p>
+<p><b>먼저 할 일</b>: 공장에 8~9월에 대 주면 얼마를 주고 선입금을 주는지 먼저 묻습니다. 주문을 받은 만큼만, 영양·봉화의 높은 밭 한두 곳이나 공장 창고를 빌려 작게 시작합니다.</p>
+<details><summary>왜 청원에 맞는지, 걸리는 점</summary>
+<ul>
+<li><b>왜 청원에 맞는지</b>: 지금은 8월 출하가 없습니다. 그런데 배추가 한 해 가운데 가장 비싼 때가 8~9월입니다(평년 도매값이 6월의 2.1배, 2.6배). 좋은 배추와 나쁜 배추의 값 차이도 7~9월에 가장 커서(3.5~5.1배), 밭을 관리하는 솜씨가 가장 비싸게 팔리는 때입니다. 공장도 이때 원료가 모자라 저장 배추를 찾습니다. 가락시장에는 8월 중순에 영양 배추가 10%쯤 나옵니다.</li>
+<li><b>두 분 말씀</b>: 7월 말~9월 말은 고온다습해 좋은 상품이 귀합니다. 평소 대아청과 한 대(1,000망)가 300~350평에서 나오는데, 이때는 1,000평에 한 대, 2,000~3,000평에 한 대일 때도 있습니다. 멀쩡하던 배추도 고온에 소나기 한 번이면 바로 꿀통이 됩니다. 그래서 두 분은 이때 거의 사업을 멈추십니다.</li>
+<li><b>그래서 Claude의 생각</b>: 평당으로 값을 치르는 밭떼기로는 손해가 너무 클 수 있습니다. 한다면 공장 주문을 먼저 받고, 밭이 아니라 실제 나온 무게(kg)나 망으로 사는 방식일 때만 작게 해 볼 만합니다. 그렇지 않으면 이 길은 맨 뒤로 미룹니다.</li>
+<li><b>걸리는 점</b>: 여름 배추는 병이 빨리 번져 농사가 어렵고 생산비가 겨울배추의 1.9배입니다. 6월 배추를 저온창고에 두었다가 내는 방법은 창고 값과 무르는 양(감모)이 듭니다. 둘 다 자본이 묶입니다.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 공장이 8~9월 물량을 kg으로 넉넉히 쳐주고 무게로 사는 방식이 가능하면 해 볼 만해지고, 반대로 평당으로만 살 수 있으면 손해가 클 수 있습니다.<br><b>확인 방법 하나</b>: 공장에 작년 8~9월 원료를 kg 얼마에 누구에게서 샀는지 묻습니다.</p>
+</details>
+</div>
+<div class="way">
+<h3>③ 온라인도매시장에서 팔기 <span>돈 안 드는 것</span> <span class="w">확인하지 못한 것 있음</span></h3>
+<p>2026년 9월부터 매출 요건 없이 판매자로 가입할 수 있습니다. 쓸모가 있을 곳은 낯선 구매자보다 <b>다음 날 대금이 들어오는 정산</b>입니다.</p>
+<p><b>먼저 할 일</b>: 유통공사(aT) 온라인도매시장에 ① 판매자 가입 방법 ② 거래하는 김치공장과 '지정거래'로 쓸 수 있는지 ③ 그때 대금이 언제 들어오는지를 문의. 공장이 구매자로 가입해 줄지도 물어봅니다.</p>
+<details><summary>어떻게 파는지</summary>
+<ul>
+<li><b>두 분 말씀과 견주면</b>: 활성화가 덜 됐다는 말을 들으셨는데, 거래의 대부분이 아는 상대와 값을 정해 두고 하는 거래라 그렇게 보일 수 있습니다.</li>
+<li><b>무엇인지</b>: 유통공사가 운영하는 인터넷 도매시장입니다. 판매자가 화면에 물건을 올리면 도매상·식자재 업체·가공 공장 같은 구매자가 사고, 물건은 산지에서 사는 쪽으로 바로 갑니다(청과는 75.9%가 바로 배송).</li>
+<li><b>파는 방식</b>: 값을 정해 올리거나 서로 흥정해 정하는 방식이 95%(2025년 거래 기준)이고, 경매처럼 값을 써내는 입찰 3%, 사는 쪽이 먼저 주문을 내는 발주 1%, 미리 날짜를 잡는 예약 0.4%입니다.</li>
+<li><b>지정거래</b>: 미리 이야기된 상대와 화면으로 거래하는 기능입니다. 지금 공장과 하는 거래를 그대로 옮겨 올 수 있습니다.</li>
+<li><b>규모</b>: 2025년 거래액 1조 2,365억 원, 판매자 1,863곳(2026년 8월).</li>
+<li><b>대금</b>: 구매자가 물건을 받고 구매를 확정하면 다음 날 정산됩니다. 구매자는 유통공사의 외상 한도(정산소 여신)를 쓸 수 있어, 판매자는 구매자가 늦게 내도 정산소에서 받습니다.</li>
+<li><b>수수료</b>: 출범 때 정한 수수료는 판매자 플랫폼 이용료 거래액의 0.3%(가락시장 사용료 0.55%), 구매자 정산수수료 0.2%, 위탁판매 수수료 최대 5%입니다. 판매자 이용료는 2023년 11월 30일 출범 때 3년 동안 면제하기로 해 곧 끝날 수 있습니다.</li>
+</ul>
+</details>
+<details><summary>좋은 점과 걸리는 점</summary>
+<ul>
+<li><b>좋은 점</b>: 가락시장을 거칠 때 낙찰금의 20%까지 빠지던 운임과 수수료를 줄일 수 있습니다. 대금이 다음 날 들어오고 떼일 걱정이 덜합니다. 값이 떨어진 해에 시장 말고 낼 곳이 하나 더 생깁니다.</li>
+<li><b>걸리는 점</b>: 모르는 구매자에게 팔려면 사진·규격·품질 기준을 맞춰 올리고 운송을 직접 잡아야 합니다. 품질 점검을 받고, 물건이 설명과 다르면 다툼이 생길 수 있습니다. 배추를 사는 구매자(김치공장, 식자재 업체)가 얼마나 있는지와 이용료 면제가 늘어났는지는 11월 28일 다시 찾아봤지만 확인하지 못했습니다.</li>
+<li><b>두 분이 할 수 있는지 (Claude의 판단)</b>: 가입 요건(한 해 거래 10억 원)이 없어져 할 수 있습니다. 가장 현실적인 쓰임은 낯선 구매자를 찾는 것보다, 지금 공장과의 거래를 지정거래로 옮겨 대금을 다음 날 받는 것입니다. 받지 못한 돈이 쌓이는 문제(7장)를 덜 수 있지만, 공장이 구매자 수수료(0.2%)를 내고 가입해 줘야 하므로 공장과 먼저 이야기해야 합니다. 시장으로 낼 물량 한두 차를 올려 보는 것은 그다음입니다.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 공장이 구매자로 가입하거나 구매 수수료(0.2%)를 내기 싫어하면 지정거래가 안 되고, 판매자 이용료 면제가 끝났으면 비용이 늡니다.<br><b>확인 방법 하나</b>: 유통공사 온라인도매시장 고객센터에 판매자 이용료가 지금도 면제인지와 지정거래 대금이 며칠 만에 들어오는지 묻습니다.</p>
+</details>
+</div>
+<div class="way">
+<h3>④ 배추도 수출업자에게 <span>돈 안 드는 것</span> <span class="w">확인하지 못한 것 있음</span></h3>
+<p>값이 떨어진 해에 시장 말고 낼 곳이 하나 더 생깁니다. 해남 배추 수출은 대만이 82%입니다.</p>
+<p><b>먼저 할 일</b>: 양배추를 받아 간 수출업자에게 해남 겨울 배추도 받는지, 한 망(또는 kg)에 얼마인지 문의.</p>
+<details><summary>왜 청원에 맞는지, 걸리는 점</summary>
+<ul>
+<li><b>왜 청원에 맞는지</b>: 양배추를 대만 수출업자에게 넘겨 본 경험이 있습니다. 해남 배추는 수출이 되는 품목이고 나가는 곳은 대만이 82%, 캐나다가 17%였습니다(지난해 전남 발표). 정부는 올해 11월 13일 배추·무 수출 조직과 간담회를 열어 남는 배추를 수출로 돌리려 하고 있습니다. 올해처럼 값이 떨어진 해에 시장 말고 낼 곳이 하나 더 생깁니다.</li>
+<li><b>걸리는 점</b>: 수출 값과 규격을 확인하지 못했습니다(공개된 자료가 없어 수출업자에게 직접 물어야 합니다). 농식품부는 11월에 배추·무 수출에 수출바우처와 해외 판촉 지원을 늘리기로 했습니다. 지원금은 들어온 뒤에 셈하고, 값을 정할 때 미리 넣지 않는 편이 안전합니다. 수출 값은 11월 28일 네이버까지 다시 찾아봤지만 공개된 것을 찾지 못했습니다.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 수출 규격(크기, 포장, 검역)이 공장 납품보다 까다로워 작업비가 더 들면 남는 돈이 공장보다 적을 수 있습니다.<br><b>확인 방법 하나</b>: 양배추를 받아 간 수출업자에게 해남 겨울배추의 kg 단가, 규격, 대금 날짜를 묻습니다.</p>
+</details>
+</div>
+<div class="way">
+<h3>⑤ 농업회사법인 세금 감면 확인 <span>돈 안 드는 것</span> <span class="w">확인하지 못한 것 있음</span></h3>
+<p>유통·판매 소득의 법인세를 50% 깎아 주는 규정을 받고 있는지 확인하는 일입니다.</p>
+<p><b>먼저 할 일</b>: 세무사에게 조세특례제한법 68조 감면을 받고 있는지 한 번 묻습니다.</p>
+<details><summary>왜 청원에 맞는지, 걸리는 점</summary>
+<ul>
+<li><b>왜 청원에 맞는지</b>: 농업회사법인이 농산물을 유통·판매해 번 소득은 법인세를 50% 깎아 주는 규정이 있습니다(처음 소득이 난 해와 그 뒤 4년). 올해 세제 개편안에는 이 특례를 기한 없이 이어 가는 내용이 들어 있습니다.</li>
+<li><b>걸리는 점</b>: 이미 받고 계실 수 있습니다. 이 특례는 원래 2026년 12월 31일에 끝나는데, 정부가 8월에 기한 없이 잇는 개편안을 냈고 12월 국회 의결로 확정됩니다(11월 27일 현재 확정 전). 청원의 감면 기간(처음 소득이 난 해부터 다섯 해)이 지났는지는 세무사만 알 수 있습니다. 세무 상담이 아닙니다.</li>
+<li><b>두 분 말씀</b>: 농산물은 부가세가 없고 법인세는 한 해에 한 번 냅니다. 정책자금을 받을 때 유리하려면 어느 정도 내야 해서, 올해 법인세는 약 280만 원이고 내년에는 매출이 약 5억 원 늘어 300만 원대를 내실 것으로 봅니다.</li>
+<li><b>그래서 Claude의 생각</b>: 감면은 이익을 줄이지 않고 낼 세금만 줄입니다. 정책자금 심사에서 보는 것이 낸 세금인지, 이익(재무제표)인지는 기관마다 다를 수 있으니, 감면을 받을 때와 안 받을 때 무엇이 달라지는지 세무사에게 함께 묻습니다(확인하지 못한 생각입니다).</li>
+<li><b>11월 28일 다시 본 것</b>: 농식품부는 8월 9일 세제 개편안에 농업법인 과세특례 상시화가 들어갔다고 밝혔습니다. 국회 의결은 아직입니다(지난해 세법은 12월 2일 국회 본회의를 통과했습니다).</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 이미 감면을 받고 있거나 감면 기간(처음 소득이 난 해부터 다섯 해)이 지났으면 더 얻을 것이 없고, 국회에서 상시화가 빠지면 내년에는 끝납니다.<br><b>확인 방법 하나</b>: 세무사에게 지난 법인세 신고서의 감면 항목(조세특례제한법 68조)을 보여 달라고 합니다.</p>
+</details>
+</div>
+<div class="way">
+<h3>⑥ 한 해 내내 대 주는 공급자 되기 <span class="dn">자본금이 풀린 뒤에</span></h3>
+<p>지금 비는 달(3~5월과 8월)을 채워, 공장이 값을 깎기 어려운 공급자가 되는 길입니다.</p>
+<p><b>먼저 할 일</b>: 지금 공장이 3~5월 배추를 누구에게서 얼마에 사는지 묻는 것부터.</p>
+<details><summary>왜 청원에 맞는지, 걸리는 점</summary>
+<ul>
+<li><b>왜 청원에 맞는지</b>: 공장은 일 년 내내 배추가 필요합니다. 지금 비는 달은 3~5월과 8월입니다. 3~4월은 해남과 진도의 겨울 배추가 가락시장의 거의 전부이고(4월 하순 진도 43%), 5월은 예산이 절반입니다. 해남 농가와 맺은 줄을 진도까지 넓히면 3~4월을 채울 수 있습니다. 빈 달 없이 대 주는 공급자는 공장이 값을 깎기 어렵고 선입금을 받기 쉽습니다.</li>
+<li><b>걸리는 점</b>: 새 지역은 밭과 농가를 모르는 채로 시작합니다. 자본금이 먼저 풀려야 합니다.</li>
+</ul>
+<p class="hyp"><b>이 판단이 틀리는 조건</b>: 진도·예산 같은 새 지역에서 믿을 농가를 구하지 못하거나, 공장이 그 철 원료를 이미 다른 상인과 묶어 두었으면 빈 달을 채우기 어렵습니다.<br><b>확인 방법 하나</b>: 공장에 3~5월 배추를 누구에게서 얼마에 사는지, 그 물량을 나눠 줄 수 있는지 묻습니다.</p>
+</details>
+</div>
+<details><summary>먼저 해 볼 순서 (Claude의 생각)</summary>
+<ol>
+<li><b>돈이 안 드는 것부터</b>: ① 바닥 값 제안, ⑤ 세금 확인, ③ 온라인도매시장 가입 문의, ④ 수출업자에게 값 묻기. 모두 전화와 이야기로 끝납니다.</li>
+<li><b>자본금이 풀린 뒤에</b>: ⑥ 3~4월 물량. 공장의 주문과 선입금을 먼저 받고 그만큼만 합니다.</li>
+<li><b>가장 나중에</b>: ② 8~9월 물량. 두 분이 거의 쉬시는 때일 만큼 위험이 커서, 무게로 사는 방식이 될 때만 봅니다.</li>
+</ol>
+<p class="note">찾아봤지만 권하지 않는 것: 절임배추 공장이나 저온창고를 직접 짓는 일. 시설 값이 크고 담보가 없는 지금은 맞지 않습니다. 근거로 쓴 자료는 농림축산식품부 보도자료(여름배추 값, 올해 수급 대책, 수출 간담회, 세제 개편안), 온라인도매시장 판매자 요건 폐지 보도(2026년 9월), 전남의 해남 배추 수출 발표(2025년 11월), 이 보고서의 경매 기록 분석입니다.</p>
+</details>
+</section>
+
+<section id="p3">
+<h2>셋. 돈 셈</h2>
+<p>두 분의 장부와 정산서로 셈한 것입니다. 공장에 낼지 시장에 낼지, 돈이 어디서 새는지, 내년 계약을 어떻게 볼지입니다.</p>
+</section>
+
+<section id="biz">
+  <h2>11. 우리 거래 한눈에 (두 분이 알려 주신 것)</h2>
+  <p class="asof">11월 26일 기준(두 분 말씀)</p>
+  <p class="lead">청원주식회사는 김치공장 납품이 먼저이고, 공장 값은 대아청과 시세를 따라갑니다. 그래서 이 보고서는 대아청과 시세를 '공장과 값을 정할 때의 기준'으로 봅니다.</p>
+  <details><summary>두 분이 알려 주신 거래 내용 14가지 (틀린 곳은 아래 칸에 적어 주세요)</summary>
+<div class="tw"><table><thead><tr><th class="l">무엇</th><th class="l">내용</th></tr></thead><tbody>
+  <tr><td class="l"><b>품목</b></td><td class="l">배추 95%, 무 5%쯤. 가끔 양배추를 대만으로 보내는 수출업자에게 팝니다.</td></tr>
+  <tr><td class="l"><b>파는 곳</b></td><td class="l">김치공장이 먼저입니다(지금은 학가산김치). 수익도 공장이 가장 큽니다. 도매시장(대아청과)에는 밭 작황이 고르고 시세가 비쌀 때 가끔 냅니다. 유통공사 정부 수매는 응찰해서 낙찰되면 내고, 안 되면 공장이나 시장으로 보냅니다.</td></tr>
+  <tr><td class="l"><b>공장 값</b></td><td class="l">미리 정해 두지 않고 대아청과 시세에 준합니다. 공장에 물건이 모자라면 시세보다 더 주고, 넘칠 때는 시세보다 싸게 달라고 합니다. 수수료와 하역비는 떼지 않습니다.</td></tr>
+  <tr><td class="l"><b>시장 값</b></td><td class="l">낙찰가에서 수수료 7%와 운임을 뗍니다. 하역비는 개인 중도매인에게 낼 때만 있고 도매법인(대아청과, 농협공판장)에는 없습니다. 지게차로 옮길 수 있게 밭에서 빠레트 작업을 더 해야 합니다.</td></tr>
+  <tr><td class="l"><b>요즘 값</b></td><td class="l">시장 10kg 한 망 5,000원. 공장은 kg당 망 400원, 박스 450원. 공장 값은 물건이 귀할 때 시세보다 2~5% 높고, 넘칠 때 2~5% 낮습니다.</td></tr>
+  <tr><td class="l"><b>작업비</b></td><td class="l">망 빠레트 작업 1빠레트 62,000원, 박스 빠레트 작업 1빠레트 45,000원, 망을 빠레트 없이 적재함에 싣는 작업(망 바라)은 1,000망에 75만 원.</td></tr>
+  <tr><td class="l"><b>무게</b></td><td class="l">한 망 10kg, 한 박스 15kg이 기준입니다. 11월 고창 납품 기록에서 실제로 잰 무게는 한 망 평균 11.3kg이었습니다(9.6~13.6kg).</td></tr>
+  <tr><td class="l"><b>물량</b></td><td class="l">학가산김치 납품이 작년 트럭 50대에서 올해 200대로 늘었습니다. 한 대에 9톤이니 올해 약 1,800톤입니다. 공장이 물량을 확보하라고 선입금을 줄 때도 있습니다.</td></tr>
+  <tr><td class="l"><b>물량 확보</b></td><td class="l">괜찮은 밭을 미리 계약재배로 60~70% 잡아 두고, 나머지는 공장 주문이 들어오면 확보해서 넘깁니다.</td></tr>
+  <tr><td class="l"><b>농가 계약</b></td><td class="l">평당 값으로 합니다. 해남 쪽은 평당 8,000~8,500원에 종자와 비닐을 대 주고, 영양·봉화는 평당 8,000~9,000원에 종자와 비닐을 농가가 준비합니다. 농약과 비료 주기는 어느 쪽이든 상인이 합니다.</td></tr>
+  <tr><td class="l"><b>포장</b></td><td class="l">한 망에 배추 3포기를 크기별로 담습니다. 공장에는 빠레트 위 망, 빠레트 위 플라스틱 박스, 빠레트 없이 망만 싣는 세 가지로 냅니다. 시장에는 빠레트 위에 망을 올려 냅니다.</td></tr>
+  <tr><td class="l"><b>박스</b></td><td class="l">크기가 고르지 않아 망에 맞지 않는 배추는 박스에 담는 쪽이 유리합니다. 박스는 kg으로 값을 셉니다. 공장 거래가 더 좋은 까닭 가운데 하나입니다.</td></tr>
+  <tr><td class="l"><b>정부 수매</b></td><td class="l">중급 물건도 낼 수 있습니다. 상급 물건은 공장이 더 쳐주기 때문에 수매가 먼저는 아닙니다. 계약재배한 것 가운데서 수매로 갈 물량을 정합니다.</td></tr>
+  <tr><td class="l"><b>품종</b></td><td class="l">영양·봉화 6~7월 춘광, 9~11월 청명가을, 해남 겨울 겨울왕국.</td></tr>
+  </tbody></table></div>
+</details>
+  <details><summary>현장에서 쓰는 말 풀이</summary>
+  <div class="tw"><table><thead><tr><th class="l">말</th><th class="l">뜻</th></tr></thead><tbody>
+  <tr><td class="l"><b>55망·52망·50망</b></td><td class="l">배추를 담는 그물망의 가로 길이(cm)입니다. 48망·50망·52망처럼 부르고 숫자가 클수록 큰 배추가 들어갑니다(한국농어민신문 2020년 9월). 두 분 말씀으로는 55망이 '특', 52망이 그다음, 50망이 그다음입니다.</td></tr>
+  <tr><td class="l"><b>특·상·하</b></td><td class="l">망 크기에 따라 붙는 등급입니다. 55망 특이 1만 원일 때 52망 상은 6,000~8,000원, 50망 하는 3,000~4,000원쯤입니다(두 분 말씀). 식자재 쇼핑몰에서는 52망을 '특'으로 적어 파는 곳도 있어, 파는 곳에 따라 부르는 기준이 다릅니다.</td></tr>
+  <tr><td class="l"><b>비규격망(가짜망)</b></td><td class="l">겉에 적힌 숫자보다 작게 만든 망입니다. 배추 값이 비쌌던 2020년 가을에 52망이라 적고 실제로는 48망에도 못 미치는 망이 나돌아 김치공장이 문제를 제기했고, 가락시장이 단속했습니다(한국농어민신문·KBS).</td></tr>
+  <tr><td class="l"><b>빠레트 하차거래</b></td><td class="l">차에 실은 채로 경매하지 않고 빠레트째 내려놓고 경매하는 방식입니다. 가락시장 배추는 2023년 4월부터 의무가 됐습니다(농업인신문). 2022년 시범 출하에서는 52망 기준 빠레트 하나에 72망(9단), 5톤 한 차에 1,008망을 실었습니다(한국농촌경제신문).</td></tr>
+  <tr><td class="l"><b>수수료·하역비</b></td><td class="l">도매시장에 내면 낙찰가의 7%를 수수료로 떼고 하역비를 따로 냅니다(두 분 말씀). 공장 납품에는 없습니다.</td></tr>
+  <tr><td class="l"><b>감모</b></td><td class="l">꿀통, 폭탄(폭우로 밭이 군데군데 비는 피해), 무름병, 바이러스 때문에 해마다 계약 면적에서 못 내는 몫입니다.</td></tr>
+  <tr><td class="l"><b>정가수의매매</b></td><td class="l">경매를 하지 않고 값을 미리 정해 파는 도매시장 거래 방식입니다.</td></tr>
+  </tbody></table></div>
+  <p class="note">공장 원료 기준의 한 예: 산지유통인과 김치업체의 계약을 다룬 학술 논문(2024년)에는 한 포기 2.5kg 이상, 병충해 없는 배추가 납품 기준이고, 기준에 못 미치거나 남는 물량은 도매시장으로 보낸다고 나옵니다. 다른 업체의 사례여서 학가산김치의 기준과는 다를 수 있습니다.</p>
+</details>
+</section>
+
+<section id="choice">
+  <h2>12. 공장에 낼까 시장에 낼까</h2>
+  <p class="asof">11월 26일 기준(장부·정산서)</p>
+  <p class="lead">요즘 값(시장 한 망 5,000원, 공장 kg당 망 400원·박스 450원)으로 한 차를 셈하면, 공장은 kg당 283~296원, 가락시장은 263원이 남습니다. 시장은 '특' 값이 한 망 5,300원쯤을 넘어야 공장만큼 남습니다.</p>
+  <h3>어디로 낼지</h3>
+  <div class="tw"><table><thead><tr><th class="l">밭과 물건</th><th class="l">먼저 볼 곳</th><th class="l">까닭</th></tr></thead><tbody>
+  <tr><td class="l">상급, 고르게 큰 밭</td><td class="l">김치공장. 시세가 공장 kg 단가의 13배를 넘으면 시장도</td><td class="l">공장은 수수료가 없고 무게로 값을 침</td></tr>
+  <tr><td class="l">50망 크기, 고르지 않은 밭</td><td class="l">김치공장(박스)</td><td class="l">시장에서 50망은 52망 값의 40%</td></tr>
+  <tr><td class="l">중급 물건</td><td class="l">정부 수매 입찰</td><td class="l">중급도 낼 수 있음. 낙찰이 안 되면 공장이나 시장으로</td></tr>
+  <tr><td class="l">값이 한 망 5,000원 아래인 날</td><td class="l">가까운 공장</td><td class="l">운임이 한 차 73만~80만 원으로 값과 상관없이 빠짐</td></tr>
+  </tbody></table></div>
+  <details><summary>이 표가 틀리는 조건과 확인 방법 (가설로 보세요)</summary>
+  <ul>
+    <li><b>상급 밭 → 공장</b>: 틀리는 조건은 시장 '특' 값이 공장 kg 단가의 13배를 넘는 날(공장 400원이면 한 망 5,300원)이거나, 공장이 값을 크게 깎는 때(10월 kg 300원)입니다. 확인 방법: 낼 날 아침 대아청과 전날 '특' 값과 공장 단가 × 13을 견줍니다.</li>
+    <li><b>50망·고르지 않은 밭 → 공장 박스</b>: 틀리는 조건은 박스 값이 kg 400원 아래로 내려가거나 박스 작업할 사람을 구하지 못할 때입니다. 확인 방법: 그 주 박스 kg 단가를 공장에 먼저 묻습니다.</li>
+    <li><b>중급 → 정부 수매</b>: 틀리는 조건은 낙찰 하한(예정가의 88%)의 kg 값이 공장 값보다 낮을 때(상품 평균 5,000원이면 kg 389원으로 공장 400원보다 낮음)와 품위검사(포기당 3.3kg 이상)에 떨어질 때입니다. 확인 방법: 공고의 입찰유의서에서 낙찰하한율, 규격, 입고 장소를 봅니다.</li>
+    <li><b>5,000원 아래인 날 → 가까운 공장</b>: 틀리는 조건은 가까운 공장이 시세보다 크게 깎아(kg 300원) 남는 돈이 시장과 같아질 때입니다. 확인 방법: 가까운 공장 두 곳에 그날 단가를 함께 묻습니다.</li>
+  </ul>
+  <p class="note">어디로 낼지는 밭과 거래처를 아시는 두 분이 정하실 일입니다. 위 셈은 요즘 값과 장부의 작업비·운임으로 한 것이라, 값이 바뀌면 함께 바뀝니다.</p>
+  </details>
+  <details><summary>한 차에 남는 돈 (요즘 값, 알려 주신 작업비, 장부의 실제 무게와 운임)</summary>
+  <div class="tw"><table><thead><tr><th class="l">내는 방식</th><th>한 차 물량</th><th>받는 돈</th><th>작업비</th><th>운임</th><th>수수료</th><th>남는 돈</th><th>kg당</th></tr></thead><tbody>
+  <tr><td class="l">공장, 망 바라(빠레트 없이)</td><td>1,266망 14.4톤</td><td>574만 원</td><td>95만 원</td><td>54만 원</td><td>없음</td><td class="up">425만 원</td><td class="up">296원</td></tr>
+  <tr><td class="l">공장, 망 빠레트</td><td>16빠레트 13.5톤</td><td>538만 원</td><td>99만 원</td><td>58만 원</td><td>없음</td><td>381만 원</td><td>283원</td></tr>
+  <tr><td class="l">공장, 박스 빠레트</td><td>16빠레트 8.7톤</td><td>391만 원</td><td>72만 원</td><td>70만 원</td><td>없음</td><td>249만 원</td><td>286원</td></tr>
+  <tr><td class="l">가락 대아청과, 망 빠레트</td><td>14빠레트 994망 11.2톤</td><td>497만 원</td><td>87만 원</td><td>80만 원</td><td>35만 원</td><td class="dn">295만 원</td><td class="dn">263원</td></tr>
+  </tbody></table></div>
+  <p class="note">한 차 물량과 운임은 11월 고창 납품 36대와 10월 대아청과 정산서의 실제 값입니다. 시장 차는 망이 모두 '특'으로 5,000원에 팔린다고 놓았습니다. 50망이 섞이면 더 낮아집니다. 여기에는 밭값(평당 계약 값)과 종자·농약·비료 값은 들어 있지 않습니다.</p>
+  <ul>
+    <li><b>망 바라가 가장 많이 남습니다.</b> 빠레트 작업비가 덜 들고 한 차에 더 많이 실립니다. 공장이 망 바라를 받아 주는 곳이면 그쪽이 먼저입니다.</li>
+    <li><b>박스는 한 차에 덜 실리지만 kg당 남는 돈은 망과 같습니다.</b> 박스 값이 500원인 거래처(11월 장부에 있음)라면 kg당 336원으로 가장 높습니다.</li>
+    <li><b>한 망이 10kg보다 무거울수록 공장이 유리합니다.</b> 시장은 망 수로, 공장은 무게로 값을 치기 때문입니다. 11월 고창 배추는 한 망이 평균 11.3kg이었습니다.</li>
+  </ul>
+</details>
+  <details><summary>시장에 낼 만한 값: 공장 kg 단가의 13배</summary>
+  <div class="tw"><table><thead><tr><th>공장 값(kg당, 망)</th><th>시장 '특'이 이 값을 넘으면 시장도 가능</th></tr></thead><tbody>
+  <tr><td>400원</td><td>한 망 약 5,300원</td></tr>
+  <tr><td>450원</td><td>약 5,900원</td></tr>
+  <tr><td>550원</td><td>약 7,100원</td></tr>
+  <tr><td>650원</td><td>약 8,300원</td></tr>
+  </tbody></table></div>
+  <p class="note">수수료 7%, 가락까지 운임 80만 원, 빠레트 작업비, 한 망 11.3kg으로 셈한 값입니다. 밭이 고르게 52망 이상으로 나올 때의 이야기이고, 가끔 내는 물건은 같은 등급도 낮게 매겨질 수 있다는 두 분 말씀을 생각하면 이보다 넉넉히 높을 때가 안전합니다.</p>
+</details>
+  <details><summary>망 크기에 따른 값</summary>
+  <div class="tw"><table><thead><tr><th>망</th><th>두 분 말씀 (55망이 1만 원일 때)</th><th>10월 7일 구리공판장 정산서</th></tr></thead><tbody>
+  <tr><td>55망</td><td>10,000원 (특)</td><td>-</td></tr>
+  <tr><td>52망</td><td>6,000~8,000원 (상)</td><td>8,300원, 8,600원</td></tr>
+  <tr><td>50망</td><td>3,000~4,000원 (하)</td><td>3,500원, 3,500원, 3,000원</td></tr>
+  </tbody></table></div>
+  <p>정산서에는 다섯 줄이 모두 '특'으로 적혀 있지만 값은 망 크기대로 갈렸습니다. 한 차 994망 가운데 50망이 568망이어서, 52망 값(평균 8,450원)의 40%인 평균 3,375원을 받았습니다. 가락시장 등급 기록(2017~2024년)에서 '상'이 '특' 값의 60%에 팔린 것과 같은 흐름입니다.</p>
+</details>
+  <details><summary>시장에 낼 때 알아 둘 것 (경매 기록에서 확인한 것)</summary>
+  <ul>
+    <li>물량이 평소보다 20% 넘게 적은 날은 값이 9% 높았고, 20% 넘게 많은 날은 6% 낮았습니다.</li>
+    <li>요일로는 월요일자 경매(일요일 밤)가 17년 중 13년 가장 좋았습니다(그 주 평균보다 +2.7%).</li>
+    <li>10월은 달 초가 비쌌고(17년 중 16년), 7월은 달 말이 비쌌습니다(17년 중 14년).</li>
+    <li>하역비는 개인 중도매인에게 낼 때만 있습니다. 10월 엄궁에서는 한 차 12만 원이었습니다.</li>
+    <li><b>출하비용 보전</b>: 2026년 3월부터 가락시장 도매법인 6곳(대아청과 포함)이 경락 값이 내려가면 포장비·운송비 같은 출하 비용 일부를 대 주는 사업을 합니다(서울시). 품목은 법인마다 정하고, 값이 오를 때는 출하장려금(거래금액의 0.45~0.6%)도 있습니다. 대아청과가 배추를 넣었는지, 산지유통인도 받는지는 확인하지 못했습니다. 대아청과 경매사에게 물어볼 만합니다.</li>
+  </ul>
+</details>
+  <details><summary>공장과 값을 이야기할 때</summary>
+  <p>공장은 물건이 귀하면 시세보다 2~5% 더 주고, 넘치면 2~5% 덜 줍니다. 1,800톤에 kg당 400원이면 2%가 1,440만 원, 5%가 3,600만 원입니다. 시장에 물건이 모자라는지 넘치는지를 알려 주는 신호('기준 시세 전망' 장의 '앞으로 지켜볼 신호' 표)가 공장과 이야기할 때의 근거가 됩니다.</p>
+</details>
+</section>
+
+<section id="money">
+  <h2>13. 장부와 정산서에서 본 것: 돈이 새는 곳과 더 버는 길</h2>
+  <p class="asof">11월 26일 기준(장부·정산서)</p>
+  <p class="lead">청원주식회사의 매출 장부와 10월 정산서 다섯 장을 읽었습니다. 값을 더 받는 것보다, 싼 날의 시장 출하·작은 망·먼 운임·삭감·늦게 들어오는 돈을 줄이는 쪽이 더 크게 남습니다.</p>
+  <h3>더 버는 길, 먼저 할 것부터 (Claude의 제안, 틀릴 수 있습니다)</h3>
+  <ol>
+    <li><b>값이 내려도 값을 지켜 주는 공장을 늘립니다.</b> 10월에 한 공장은 550원을 주고 다른 공장은 300원을 불렀습니다. 값이 내릴 때 깎지 않는 공장, 선입금을 주는 공장의 몫이 클수록 잃는 해가 줄어듭니다.</li>
+    <li><b>시장에 낼지 정하는 기준을 숫자로 둡니다.</b> "공장 kg 단가 × 13"보다 '특' 값이 높고, 밭이 고르게 52망 이상일 때만 시장. 나머지는 공장.</li>
+    <li><b>작은 것과 고르지 않은 것은 박스로.</b> 박스는 한 차에 8.7톤밖에 못 싣지만 kg당 값이 50원 높아, 남는 돈은 망과 비슷합니다(kg당 286원). 망으로 시장에 가서 40% 값을 받는 것보다 낫습니다.</li>
+    <li><b>10월 시장 출하는 상순에 몹니다.</b> 올해 정산서도, 17년 기록도 같은 말을 합니다.</li>
+    <li><b>직접 거래하는 공장을 늘리고, 돈이 빨리 들어오는 순서로 채웁니다.</b> 값이 같다면 선입금·당일 입금 거래처가 먼저입니다.</li>
+    <li><b>밭마다 평당 수확량과 삭감을 적습니다.</b> 지금 장부에 초사리·고평리처럼 적어 두신 방식이 가장 값진 기록입니다. 모든 밭에 이어 가면 내년에 어느 농가와 얼마에 계약할지가 숫자로 나옵니다.</li>
+  </ol>
+  <details><summary>정산서 석 장을 나란히 놓으면 (모두 10월)</summary>
+  <div class="tw"><table><thead><tr><th class="l">날짜와 시장</th><th>망 수</th><th>낙찰금액</th><th>수수료</th><th>운임</th><th>하역비</th><th>들어온 돈</th><th>낙찰금액 대비</th><th>한 망에</th></tr></thead><tbody>
+  <tr><td class="l">10월 6일 부산 엄궁(중도매인)</td><td>968</td><td>830만 원</td><td>58만 1천 원</td><td>75만 원</td><td>12만 원</td><td>684만 9천 원</td><td>83%</td><td>7,075원</td></tr>
+  <tr><td class="l">10월 7일 구리 농협공판장</td><td>994</td><td>551만 7천 원</td><td>38만 6천 원</td><td>73만 원</td><td>없음</td><td>440만 원</td><td>80%</td><td>4,427원</td></tr>
+  <tr><td class="l">10월 16일 가락 대아청과</td><td>994</td><td>404만 원</td><td>28만 3천 원</td><td>80만 원</td><td>없음</td><td>295만 7천 원</td><td>73%</td><td>2,975원</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>열흘 사이에 값이 절반이 됐습니다.</b> 10월 6일 엄궁은 한 망 1만 원(작은 것 5,000원), 7일 구리는 52망 8,300~8,600원, 16일 대아청과는 '특'이 4,000~4,300원이었습니다. 경매 기록에서도 10월은 17년 중 16년 달 초가 비쌌습니다.</li>
+    <li><b>운임은 값과 상관없이 한 차에 73만~80만 원입니다.</b> 그래서 값이 쌀수록 들어오는 몫이 줄어듭니다(83% → 73%). 여기에 빠레트 작업비(14빠레트 86만 8천 원)는 따로 듭니다.</li>
+    <li><b>10월 대아청과 출하는 모두 4,622만 원, 수수료는 323만 5천 원</b>이었습니다(월 거래 실적).</li>
+  </ul>
+</details>
+  <details><summary>돈이 새는 곳 일곱 가지: 장부에서 본 숫자와 줄이는 길</summary>
+  <div class="tw"><table><thead><tr><th class="l">새는 곳</th><th class="l">장부에서 본 숫자</th><th class="l">줄이는 길 (Claude의 제안)</th></tr></thead><tbody>
+  <tr><td class="l"><b>1. 값이 내릴 때 공장 값도 함께 깎임</b></td><td class="l">10월 16일 대아청과 한 차는 작업비까지 빼면 kg당 약 186원이 남았습니다. 그 주에 값이 내리자 싸게 넘기는 상인이 늘어 공장이 kg당 300원을 불렀고, 300원이면 작업비와 운임을 뺀 뒤 183~196원이 남습니다. 시장과 거의 같았으니 시장으로 내신 판단이 맞았습니다. 같은 주에 550원을 준 공장(7대)도 장부에 있습니다.</td><td class="l">값이 내리는 때에는 공장마다 값이 크게 갈립니다(300원과 550원). 값을 지켜 주는 공장의 주문을 먼저 채우고, 남는 물량만 "공장 kg 단가 × 13"으로 시장과 견줍니다. 300원이면 13배가 3,900원이라, 그날 시장 값 4,000~4,300원이 조금 나았습니다.</td></tr>
+  <tr><td class="l"><b>2. 작은 망(50망)을 시장에</b></td><td class="l">10월 7일 구리에서 52망 426망은 평균 8,450원, 50망 568망은 평균 3,375원(40%)이었습니다. 50망은 수수료·운임·작업비를 빼면 한 망에 1,500원쯤 남습니다.</td><td class="l">50망 크기와 고르지 않은 밭은 박스로 공장에 냅니다. 박스 450원이면 kg당 290원쯤 남아, 그날 50망 568망을 박스로 냈다면 70만 원 남짓 더 남는 셈입니다.</td></tr>
+  <tr><td class="l"><b>3. 먼 시장의 운임</b></td><td class="l">가락까지 80만 원, 구리 73만 원, 부산 75만 원. 11월 고창에서 가까운 공장까지는 54만~63만 원이었습니다.</td><td class="l">값이 한 망 5,000원 아래인 날은 먼 시장보다 가까운 공장이 낫습니다.</td></tr>
+  <tr><td class="l"><b>4. 중개 수수료와 소개 마진</b></td><td class="l">중개인을 거친 납품은 kg당 30원을 뗀 것이 있습니다(400원의 7.5%로 도매시장 수수료와 같은 크기). 2월 창고배추 납품에서는 소개 마진으로 800만 원이 더 깎였습니다.</td><td class="l">학가산처럼 직접 거래하는 공장의 몫을 늘립니다. 1,800톤을 직접 내면 kg당 30원 기준 5,400만 원을 아끼는 셈입니다.</td></tr>
+  <tr><td class="l"><b>5. 삭감</b></td><td class="l">11월 고창 납품 3차는 꿀통으로 1톤씩 깎였습니다(한 차의 7%쯤). 2월 창고배추 14대는 꿀통으로 782만 5천 원(6.5%)이 깎였습니다. 대파 두 차는 불량으로 잔액 403만 원을 받지 못했습니다.</td><td class="l">꿀통이 보이는 밭과 창고 배추는 싣기 전에 골라내고, 삭감 기준(몇 %부터 얼마)을 납품 전에 문자로라도 남겨 둡니다.</td></tr>
+  <tr><td class="l"><b>6. 늦게 들어오는 돈</b></td><td class="l">수출업자 두 곳에서 받을 돈이 실제로 약 5,000만 원 남아 있고 지금 조율 중입니다(두 분 말씀. 계산서 거래장에 적힌 잔액은 실제보다 큽니다). 2025년 1월 채가원 매출 5,356만 원은 5월에야 다 들어왔습니다. 11월 고창 납품분은 7,763만 원이 아직 잔액입니다.</td><td class="l">선입금을 주는 공장을 먼저 채웁니다. 잔액이 쌓인 거래처에는 다음 차를 보내기 전에 앞 차 값을 받는 순서를 정합니다. 자본금이 모자란 지금은 값이 조금 낮아도 돈이 빨리 들어오는 거래가 더 값집니다.</td></tr>
+  <tr><td class="l"><b>7. 평당 수확량</b></td><td class="l">2월 학가산 납품에서 초사리 약 3,000평은 12대 102톤(평당 34kg), 고평리 680평은 4대(평당 약 51kg)가 나왔습니다. 평당 8,250원이면 밭값이 kg당 243원과 162원입니다.</td><td class="l">공장 값이 kg당 400원인 해에는 평당 30kg이 안 나오는 밭은 밭값도 건지기 어렵습니다. 밭마다 '몇 평에서 몇 대'를 적어 두고 내년 계약 때 씁니다.</td></tr>
+  </tbody></table></div>
+</details>
+  <details><summary>읽은 자료와 셈한 방법</summary>
+  <p class="note">읽은 것: 매출 장부 엑셀(2024년 12월~2026년 11월, 학가산·해남들·채가원·송이식품·고창 11월 등), 10월 정산서 다섯 장(대아청과 2장, 구리 농협공판장, 부산 엄궁 중도매인 2장). 운임은 공장 납품이든 시장 출하든 청원이 냅니다(공장은 기사에게 바로 주고, 시장은 도매법인이 먼저 내준 뒤 경매 대금에서 뺍니다). 망 무게는 실제 잰 평균 11.3kg으로 셈했습니다.</p>
+</details>
+</section>
+
+<section id="spot">
+  <h2>14. 덜 확보한 물량을 살 때</h2>
+  <p class="asof">11월 26일 기준</p>
+  <p class="lead">계약재배로 잡아 둔 60~70% 밖의 물량은 주문이 왔을 때의 시세로 사야 합니다. 올해 200대라면 60~80대(540~720톤)가 여기에 듭니다. 시세가 오르내리는 대로 맞는 몫입니다.</p>
+  <details><summary>경매 기록에서 본 '살 때'의 버릇</summary>
+  <ul>
+    <li><b>값은 그해 생산량이 정했습니다.</b> 가을배추 생산량이 10% 많으면 김장철 값은 약 22% 낮았습니다. 올해 가을배추는 작년보다 18.5%, 겨울배추는 6.8% 많이 나올 전망입니다(농업관측센터 11월호). 사서 채우는 쪽에는 유리한 해입니다.</li>
+    <li><b>해남 겨울 배추는 뒤로 갈수록 쌌던 해가 많았습니다.</b> 11월 마지막 주보다 12월 하순이 낮았던 해가 16번 중 13번, 1월 중순이 낮았던 해도 16번 중 13번입니다.</li>
+    <li><b>다만 1월 말은 한파가 오면 올랐습니다.</b> 김장철 값이 낮았던 8번의 겨울 가운데 6번은 1월 마지막 주에 값이 전주보다 올랐고, 크게 오른 해는 모두 해남 최저기온이 영하 10도 안팎까지 내려갔습니다.</li>
+    <li><b>10월은 달 말이 쌌습니다</b>(17년 중 16년 달 초가 비쌈). 7월은 반대로 달 초가 쌌습니다(17년 중 14년 달 말이 비쌈).</li>
+    <li><b>좋은 배추와 나쁜 배추의 값 차이는 7~9월에 가장 큽니다.</b> 여름에 좋은 물건을 그때 가서 사려면 가장 비싸게 사야 한다는 뜻입니다.</li>
+  </ul>
+</details>
+  <details><summary>Claude의 생각 (틀릴 수 있습니다): 여름은 계약재배 몫을 높이고, 겨울은 서두르지 않기</summary>
+  <ul>
+    <li>값 차이가 크게 벌어지는 여름(봉화 7월·9월) 물량은 계약재배 몫을 높여 두는 쪽이, 그때 가서 사는 것보다 안전해 보입니다.</li>
+    <li>올해 해남 겨울 물량처럼 전국에 물건이 많은 철에는, 덜 확보한 물량을 서둘러 잡지 않아도 값이 오를 가능성이 낮습니다. 다만 1월 한파 예보가 나오면 그 전에 잡아 두는 것이 낫습니다.</li>
+    <li>이 판단은 대아청과 경매 값으로 본 것입니다. 밭에서 직접 사는 값과 물건 구하기의 어려움은 두 분이 더 잘 아십니다.</li>
+  </ul>
+  </details>
+</section>
+
+<section id="next">
+  <h2>15. 내년 계약을 정할 때</h2>
+  <p class="asof">11월 27일 기준</p>
+  <p class="lead">값이 낮았던 해 다음 해에는 농가가 덜 심어 값이 오른 적이 많았습니다. 김장철 값이 낮았던 8번 가운데 7번은 이듬해 가을배추 면적이 줄었고, 6번은 이듬해 김장철 값이 올랐습니다.</p>
+  <details><summary>올해 규모로 본 셈과 Claude의 생각</summary>
+  <ul>
+    <li><b>올해 규모로 셈하면</b>: 200대의 60~70%를 계약재배로 잡는다면 120~140대(1,080~1,260톤)입니다. 내년에도 이 물량이 이어진다면 그만큼의 밭을 미리 잡아야 합니다.</li>
+    <li><b>올해 손해 본 농가와 상인이 물량을 줄일 때가 좋은 농가를 잡기 쉬운 때</b>일 수 있습니다. 반대로 내년 값이 오르면, 계약재배로 잡지 않은 몫을 비싸게 사서 공장에 대야 합니다. 값이 낮았던 해 다음 해일수록 계약재배 몫을 넉넉히 잡는 쪽이 안전하다는 것이 Claude의 생각입니다.</li>
+    <li><b>선입금을 받을 때</b>: 선입금에는 물량 약속이 따라옵니다. 약속한 물량 가운데 계약재배로 덮이지 않는 몫이 얼마인지 먼저 세어 두면, 값이 오른 해에 질 부담을 미리 알 수 있습니다.</li>
+  </ul>
+  <p class="hyp"><b>이 판단이 틀리는 조건</b>: 내년 가을배추 면적이 줄지 않거나(올해처럼 작황이 좋으면 값은 또 낮을 수 있음), 공장 주문이 올해보다 줄면 계약재배 몫을 넉넉히 잡은 만큼 남는 물량을 싸게 넘겨야 합니다.<br><b>확인 방법 하나</b>: 내년 봄 농업관측센터의 가을배추 재배의향 조사(작년 대비 %)를 보고 계약 면적을 정합니다.</p>
+  </details>
+  <details><summary>근거와 확인할 것 (농가가 쓰는 돈, 평당 수확량, 확인할 발표)</summary>
+  <ul>
+    <li><b>평당 계약 값과 농가가 쓰는 돈</b>: 농촌진흥청 조사로 전남 가을배추 농가는 2025년에 평당 약 6,200원을 썼고(2018년의 2.2배), 경북 가을배추는 평당 약 4,600원이었습니다. 이 숫자에는 종자·비닐·농약·비료 값이 들어 있고 두 분 계약에서는 그 일부를 상인이 맡으므로 그대로 견줄 수는 없지만, 농가 쪽 사정을 가늠하는 숫자입니다. 자세한 표는 기초 자료에 있습니다.</li>
+    <li><b>평당 수확량으로 본 계약 값</b>: 평당 34kg 나오는 밭과 51kg 나오는 밭은 같은 값에 계약해도 밭값이 kg당 243원과 162원으로 갈립니다. 계약할 때 그 농가 밭의 지난 수확량을 함께 보는 것이 평당 값을 깎는 것보다 중요합니다. 셈과 웃돈 이야기는 8장에 있습니다.</li>
+    <li><b>확인할 발표</b>: 내년 봄 농업관측센터의 재배의향 조사, 10월 말 국가데이터처의 가을배추 면적.</li>
+  </ul>
+</details>
+<details><summary>요즘 밭떼기(포전) 값 (해남, 2026년 11월)</summary>
+<div class="tw"><table><thead><tr><th>무엇</th><th>평당</th><th>34kg 밭 1kg</th><th>51kg 밭 1kg</th></tr></thead><tbody>
+<tr><td>해남 일부 농가 밭떼기 계약(11월)</td><td>8,000원 선</td><td>235원</td><td>157원</td></tr>
+<tr><td>두 분 해남 계약(종자·비닐 청원)</td><td>8,000~8,500원</td><td>235~250원</td><td>157~167원</td></tr>
+<tr><td>정부 출하정지 보전</td><td>4,471원</td><td>132원</td><td>88원</td></tr>
+<tr><td>해남 농민단체가 요구한 지원 기준</td><td>4,716원</td><td>139원</td><td>92원</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>값은 두 분 계약과 같은 자리</b>: 해남 일부 농가는 수확 전에 평당 8,000원 선에 밭떼기 계약을 했습니다(농업인신문). 두 분 해남 계약(8,000~8,500원)도 같은 자리입니다.</li>
+<li><b>올해 밭떼기 시장 모습</b>: 해남 겨울배추는 80% 넘게 상인과의 밭떼기로 나갑니다. 보통 아주심기 뒤 한 달 안에 계약 값의 3분의 1쯤을 중도금으로 주는데, 올해는 값이 떨어져 중도금이 밀리고 계약을 포기하는 상인이 나왔습니다(농민신문·해남군농민회).</li>
+<li><b>Claude의 생각</b>: 값이 떨어진 해에도 계약을 끝까지 지키는 상인이라는 이름은 일등 농가를 잡는 데 돈보다 센 조건이 될 수 있습니다(8장). 올해 약속대로 치른 농가에는 내년 계약 때 그 점을 분명히 말씀하셔도 좋겠습니다. 틀릴 수 있습니다.</li>
+</ul>
+<p class="note">1kg 값 = 평당 값 ÷ 평당 수확량(2월 장부의 두 밭, 34kg·51kg). 농업관측센터 월보는 예전(2010~2011년)에는 밭떼기 값을 실었지만, 2026년 11월호 배추 쪽에는 실리지 않았습니다. 그래서 지금은 기사와 두 분 계약 값을 모았고, 공식 조사 숫자는 확인하지 못했습니다. 매달 새 기사와 월보를 보고 고칩니다.</p>
+</details>
+</section>
+
+<section id="farm">
+  <h2>16. 지금 시기 농가 점검 (해남)</h2>
+  <p class="asof">11월 27일 기준(병해충 발생정보 11월호)</p>
+  <p class="lead">올겨울은 비가 많고 따뜻할 전망이어서, 추위보다 습기로 인한 무름병과 밑둥썩음병을 먼저 살필 때입니다.</p>
+  <details><summary>지금 살필 일곱 가지와 병해충 예보</summary>
+  <ul class="check">
+    <li><b>속 갈라 보기</b>: 겉이 멀쩡해도 속잎이 갈변한 꿀통 배추가 해남 여러 밭에서 보도됐습니다. 계약 밭마다 몇 포기씩 갈라 속을 확인하고, 성한 밭과 피해 밭을 나눠 출하 순서와 판매처를 정합니다.</li>
+    <li><b>어는 피해와 한파 예보</b>: 배추는 영하 7도 아래에서 얼 수 있습니다. 1월에 기온이 급히 떨어질 수 있으니, 주간 예보에 해남 최저기온 영하 7도나 한파가 보이면 그 전에 나갈 밭과 출하 물량을 정해 둡니다.</li>
+    <li><b>물 빠짐</b>: 수확기에 밭이 질면 밑둥썩음병이 생깁니다. 비 온 뒤 고랑에 물이 고이는 밭이 있는지 봅니다.</li>
+    <li><b>무름병</b>: 아래 잎자루가 물에 데친 듯 연한 갈색으로 무르고 냄새가 나는 포기가 있는지 봅니다.</li>
+    <li><b>병해 확산</b>: 10월 비 뒤 일부 병해·생리장해가 퍼졌다고 합니다. 계약 밭마다 퍼진 정도를 확인합니다.</li>
+    <li><b>출하 순서</b>: 밭에서 오래 버티기 어려운 밭(습한 밭, 병이 도는 밭)부터 출하할지 검토합니다.</li>
+    <li><b>농약</b>: 등록된 약제만 안전사용기준대로 씁니다. 등록 여부는 농촌진흥청 농약안전정보시스템(psis.rda.go.kr)에서 확인합니다.</li>
+  </ul>
+  <p class="note">농촌진흥청 병해충 발생정보 11월호(11월 1~30일)는 배추에 무름병·노균병·검은썩음병·그루썩음병·반쪽시들음병·뿌리혹병·배추좀나방 7가지를 '예보' 단계로 올렸습니다. 달마다 ncpms.rda.go.kr 에서 볼 수 있습니다.</p>
+  </details>
+</section>
+
+<section id="ref">
+  <h2>넷. 참고 자료: 도매시장 기록 분석</h2>
+  <p>여기부터는 가락시장(대아청과)의 경매 기록을 분석한 것입니다. 시장에 내실 때와 시세의 버릇을 확인할 때 찾아보시는 자료입니다. 장마다 첫 줄에 결론만 두고 나머지는 접어 두었습니다. 초록 글씨 제목을 누르면 펼쳐집니다.</p>
+</section>
+
+<section id="quality">
+  <h2>17. 품질에 따른 값 차이</h2>
+  <p class="asof">11월 26일 기준</p>
+  <p class="lead">같은 날 같은 시장에서도 여름(7~9월)에는 좋은 배추가 나쁜 배추의 3.5~5.1배를 받았습니다. 농가를 골라 관리하는 일의 값어치가 가장 큰 때는 7~10월입니다.</p>
+  <p>두 분 말씀: 7월 말~9월 말은 고온다습해 좋은 상품이 귀하기 때문입니다. 이때는 평소 300~350평에서 나오던 한 대(1,000망)가 1,000평, 많게는 2,000~3,000평에서야 나오고, 멀쩡하던 배추도 고온에 소나기 한 번이면 꿀통이 됩니다.</p>
+<details><summary>자세히 펼쳐 보기</summary>
+
+  <div class="chart" id="c-qual"></div>
+  <p class="note">막대는 그 달에 좋은 배추 값이 나쁜 배추 값의 몇 배였는지입니다(2023~2026년 네 해의 평균, 12월은 세 해). 좋은 배추 값은 날마다 물량을 값 순서로 세웠을 때 위에서 10% 자리의 값, 나쁜 배추 값은 아래에서 10% 자리의 값입니다. 해마다 그 달 날들의 평균끼리 나눈 뒤 네 해를 평균했습니다. 아래 표의 올해 값과 같은 셈입니다.</p>
+  <h3>올해 우리 출하 달의 실제 값 차이 (한 망)</h3>
+  <div class="tw"><table><thead><tr><th>달</th><th>좋은 배추(상위 10%)</th><th>나쁜 배추(하위 10%)</th><th>차이</th><th>지역</th></tr></thead><tbody>
+  <tr><td>6월</td><td>6,500원</td><td>2,028원</td><td>4,472원</td><td>영양</td></tr>
+  <tr><td>7월</td><td>7,292원</td><td>2,177원</td><td>5,115원</td><td>봉화</td></tr>
+  <tr><td>9월</td><td>15,000원</td><td>4,967원</td><td>10,033원</td><td>봉화</td></tr>
+  <tr><td>10월</td><td>8,431원</td><td>3,842원</td><td>4,589원</td><td>영양·봉화·고창</td></tr>
+  <tr><td>11월</td><td>6,747원</td><td>3,995원</td><td>2,752원</td><td>고창·해남</td></tr>
+  <tr><td>12월(작년)</td><td>10,512원</td><td>7,292원</td><td>3,220원</td><td>해남</td></tr>
+  <tr><td>1월</td><td>9,832원</td><td>5,936원</td><td>3,896원</td><td>해남</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>달마다의 배수(2023~2026년 평균): 6월 2.6배, 7월 3.5배, 8월 4.3배, 9월 5.1배, 10월 3.0배, 11월 1.9배, 12월 1.4배, 1월 1.7배.</li>
+    <li>해마다 차이가 큽니다. 9월은 2023년 6.3배, 2024년 4.9배, 2025년 6.1배, 올해 3.0배였고, 7월은 2.3~4.7배, 8월은 2.7~5.3배 사이였습니다.</li>
+    <li>값이 싼 때에도 비율은 그대로였습니다. 하루 평균이 4,700원 안팎이던 날들도 11,600원 안팎이던 날들도 좋은 배추는 나쁜 배추의 약 2.4~2.5배를 받았습니다.</li>
+    <li>12월은 차이가 가장 작아, 품질보다 출하 시기와 물량이 값을 더 크게 좌우했습니다.</li>
+  </ul>
+
+  <h3>가락시장 등급 기록으로 본 것 (2017~2024년)</h3>
+  <p class="lead">등급을 맞춰 견줘도 지역 간 값 차이는 거의 그대로였습니다. 가락 배추의 '특'과 '상'은 두 분 말씀으로는 배추 크기에 따라 정해지는 등급이고, 상은 특 값의 60%에 팔렸습니다.</p>
+  <p>서울시농수산식품공사가 공개하는 가락시장 경매결과에는 대아청과 기록에 없는 등급이 적혀 있습니다. 통배추(10kg·12kg) 약 23만 7천 건을 읽었습니다.</p>
+  <div role="img" aria-label="한 차 1,000망이 800망은 특 7,000원, 200망은 상 4,200원으로 나뉘어 팔린 예" style="font-size:.9rem;line-height:1.4">
+    <div style="color:var(--muted);margin-bottom:4px">한 차 1,000망이 이렇게 나뉘어 팔렸습니다 (2021년 11월 16일 해남 배추의 예)</div>
+    <div style="display:flex;width:100%;border-radius:10px;overflow:hidden;color:#fff;font-weight:700;text-align:center">
+      <div style="width:80%;background:var(--accent);padding:12px 4px">특 800망<br>한 망 7,000원</div>
+      <div style="width:20%;background:var(--muted);padding:12px 4px">상 200망<br>4,200원</div>
+    </div>
+    <div style="color:var(--muted);margin-top:4px">상은 특 값의 60%입니다.</div>
+  </div>
+  <ul>
+    <li><b>열에 여섯은 '특'입니다.</b> 우리 출하 달 기준으로 특 58~69%, 상 28~37%, 보통·등외 3~5%였습니다(건수 기준).</li>
+    <li><b>'상'은 '특' 값의 60%였습니다.</b> 같은 날 특의 가운데값은 상보다 67% 높았고, 일곱 달 모두 똑같이 67%였습니다. 건별 기록을 보면 한 차 물량이 둘로 나뉘어 팔린 것이 보입니다. 예를 들어 2021년 11월 16일 해남 배추는 800망이 7,000원, 200망이 그 60%인 4,200원에 팔린 기록이 여러 번 나옵니다.</li>
+    <li><b>두 분이 알려 주신 것</b>: 상이 특 값의 60%인 것은 맞습니다. 다만 특과 상은 정해진 비율로 나누는 것이 아니라 배추 크기에 따라 정해지고(알려 주신 기준은 55망 특, 52망 상, 50망 하), 보내는 사람이 한 차에 무엇을 얼마나 싣느냐에 달렸습니다. 위의 800망과 200망은 그날 그 차가 그렇게 실렸다는 뜻입니다.</li>
+    <li><b>지역별 '특' 비중은 큰 차이가 없었습니다.</b> 고창 11월 52%(그 달 시장 전체 58%), 봉화 10월 56%(63%)로 조금 낮았고, 봉화 7월 71%(69%), 영양 6월 71%(68%), 해남 11월 63%(58%)는 시장과 비슷하거나 조금 높았습니다.</li>
+  </ul>
+  <h4>등급을 맞춰도 지역 차이는 그대로</h4>
+  <div class="tw"><table><thead><tr><th>지역·달</th><th>등급 안 가리고</th><th>특끼리</th><th>상끼리</th></tr></thead><tbody>
+  <tr><td class="l">고창 11월</td><td class="l dn">-5%</td><td class="l dn">-8% (7년 중 2년 높음)</td><td class="l dn">-7%</td></tr>
+  <tr><td class="l">봉화 7월</td><td class="l up">+9%</td><td class="l up">+8% (7년 중 4년 높음)</td><td class="l up">+13%</td></tr>
+  <tr><td class="l">봉화 10월</td><td class="l up">+9%</td><td class="l up">+11% (6년 중 4년 높음)</td><td class="l up">+9%</td></tr>
+  <tr><td class="l">영양 6월</td><td class="l">같음</td><td class="l up">+4% (7년 중 6년 높음)</td><td class="l up">+3%</td></tr>
+  <tr><td class="l">영양 10월</td><td class="l up">+11%</td><td class="l up">+12% (6년 중 5년 높음)</td><td class="l up">+10%</td></tr>
+  <tr><td class="l">해남 11월</td><td class="l up">+39%</td><td class="l up">+41% (7년 중 7년 높음)</td><td class="l up">+39%</td></tr>
+  <tr><td class="l">해남 12월</td><td class="l up">+28%</td><td class="l up">+40% (7년 중 7년 높음)</td><td class="l up">+41%</td></tr>
+  <tr><td class="l">해남 1월</td><td class="l dn">-4%</td><td class="l dn">-2% (4년 중 2년 높음)</td><td class="l dn">-4%</td></tr>
+  </tbody></table></div>
+  <p class="note">숫자는 그 지역 배추의 값이 같은 날 다른 산지 배추보다 몇 % 높았는지입니다(건별 값의 가운데값끼리 견줌, 물량은 반영하지 못함). 그래서 물량을 반영해 시장 평균과 견준 20장의 숫자와 크기가 다릅니다. 여기서 볼 것은 '등급 안 가리고'와 '특끼리'가 거의 같다는 점입니다. 해남 12월만 등급을 맞추면 차이가 더 커졌습니다(+28% → +40%).</p>
+  <p><b>Claude의 해석(틀릴 수 있습니다):</b> 가락의 등급은 "이 차는 특, 저 차는 상" 식으로 차마다 품질을 매긴 것이 아니라, 한 차 안에서 값을 제대로 받는 물량과 60%만 받는 물량을 나누는 표시로 보입니다. 그래서 등급으로는 지역 간 값 차이를 설명할 수 없었고, 값 차이는 대부분 차와 차 사이(누가 어떤 밭에서 키웠는지)에서 났습니다. 60%로 깎이는 물량이 얼마나 되는지가 실제 받는 값에 영향을 주므로, 이 방식이 지금도 그런지는 두 분께 확인이 필요합니다.</p>
+  <p class="warn">이 자료에는 물량이 없어 건수로만 셌습니다. 2024년 9월부터는 기록 방식이 바뀌어 건수가 크게 줄었기 때문에 2024년 7월까지만 썼습니다. 2017~2018년은 기록이 적습니다.</p>
+
+</details>
+</section>
+
+<section id="month">
+  <h2>18. 월별 값 달력</h2>
+  <p class="asof">11월 27일 기준</p>
+  <p class="lead">값이 높은 달은 대체로 8~9월, 낮은 달은 5~7월과 11~12월입니다. 달 안에서는 10월의 내림과 7월의 오름이 17년 동안 가장 뚜렷한 버릇이었습니다.</p>
+<details><summary>자세히 펼쳐 보기</summary>
+
+  <div class="chart" id="c-month"></div>
+  <h3>달 안에서 값이 움직이는 버릇 (상순에서 하순으로, 17년)</h3>
+  <div class="tw"><table><thead><tr><th>달</th><th>오른 해</th><th>내린 해</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th class="l">버릇</th></tr></thead><tbody>
+  <tr><td>6월</td><td>8</td><td>9</td><td class="dn">-5%</td><td class="up">+16%</td><td class="dn">-7%</td><td class="dn">-25%</td><td class="l">뚜렷하지 않음</td></tr>
+  <tr><td>7월</td><td>14</td><td>3</td><td class="up">+90%</td><td class="up">+25%</td><td class="up">+66%</td><td class="up">+49%</td><td class="l">달 말이 비쌈</td></tr>
+  <tr><td>9월</td><td>10</td><td>7</td><td class="up">+16%</td><td class="up">+24%</td><td class="up">+16%</td><td class="up">+37%</td><td class="l">최근 4년만 오름. 길게 보면 반반</td></tr>
+  <tr><td>10월</td><td>1</td><td>16</td><td class="dn">-22%</td><td class="dn">-51%</td><td class="dn">-28%</td><td class="dn">-52%</td><td class="l">달 말에 크게 내림</td></tr>
+  <tr><td>11월</td><td>11</td><td>6</td><td class="dn">-13%</td><td class="up">+13%</td><td class="up">+34%</td><td class="up">+10%</td><td class="l">오른 해가 더 많음</td></tr>
+  <tr><td>12월</td><td>8</td><td>8</td><td class="up">+8%</td><td class="up">+33%</td><td class="dn">-19%</td><td></td><td class="l">반반</td></tr>
+  <tr><td>1월</td><td>8</td><td>9</td><td class="up">+56%</td><td class="up">+7%</td><td class="dn">-19%</td><td class="dn">-1%</td><td class="l">반반</td></tr>
+  </tbody></table></div>
+  <p class="note">해마다 열흘별 평균값(물량 가중)으로, 그 달 상순 평균에서 하순 평균으로 몇 % 움직였는지 셈했습니다. 12월은 16년, 나머지는 17년입니다. 올해 11월 하순은 27일까지입니다.</p>
+  <ul>
+    <li><b>10월</b>: 가을배추 산지가 전국으로 넓어지면서 달 말로 갈수록 내렸습니다. 올해도 8,640원에서 4,116원이 됐습니다. 영양·봉화·고창 10월 출하는 달 초가 유리했던 해가 17년 중 16년입니다.</li>
+    <li><b>7월</b>: 장마와 더위로 좋은 물건이 줄어드는 달 말에 올랐습니다(봉화 7월).</li>
+    <li><b>9월</b>: 최근 4년은 달 말이 더 비쌌지만, 17년으로 보면 10번 오르고 7번 내렸습니다. 믿고 기댈 버릇은 아닙니다.</li>
+    <li><b>출렁임</b>: 하루 평균값이 전날보다 움직인 폭은 6~7월이 가장 크고 12~3월이 가장 작았습니다.</li>
+  </ul>
+
+</details>
+</section>
+
+<section id="calendar">
+  <h2>19. 지역별 출하 달력: 값이 좋았던 열흘 (17년)</h2>
+  <p class="asof">11월 25일 기준</p>
+  <p class="lead">영양과 봉화의 가을배추는 10월 상·중순이 가장 좋았고, 물량이 가장 몰린 10월 하순~11월 상순이 가장 낮았습니다. 고창은 11월 중순, 해남은 11월이 가장 좋았습니다.</p>
+<details><summary>자세히 펼쳐 보기</summary>
+
+  <p class="note">가락시장(대아청과)에서 받은 값으로 만든 달력입니다.</p>
+  <style>.calrow{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.calc{flex:1 0 96px;border:2px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}.cald{font-size:.78rem}.calv{font-size:1.5rem;font-weight:700;line-height:1.3}.cals{font-size:.68rem;opacity:.85}</style>
+  <p class="note">큰 숫자는 그 지역이 그 철에 받은 평균값을 100으로 놓았을 때 그 열흘에 받은 값입니다. 110이면 평균보다 10% 더 받았다는 뜻입니다. 초록 칸이 가장 좋았던 열흘, 노란 칸이 가장 낮았던 열흘입니다. 아래 작은 글씨는 그 열흘에 나간 물량 비중과, 17년 중 그 열흘에 2천 망 넘게 거래된 햇수입니다.</p>
+  <h3>영양 여름 (6~7월)</h3>
+  <div class="calrow"><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">6월 상순</div><div class="calv">93</div><div class="cals">물량 8% · 11년</div></div><div class="calc" style="background:var(--card)"><div class="cald">6월 중순</div><div class="calv">97</div><div class="cals">물량 43% · 17년</div></div><div class="calc" style="background:var(--card)"><div class="cald">6월 하순</div><div class="calv">97</div><div class="cals">물량 25% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">7월 상순</div><div class="calv">95</div><div class="cals">물량 3% · 8년</div></div><div class="calc" style="background:var(--card)"><div class="cald">7월 중순</div><div class="calv">95</div><div class="cals">물량 8% · 8년</div></div><div class="calc" style="background:var(--accent);color:var(--bg);border-color:var(--accent)"><div class="cald">7월 하순</div><div class="calv">130</div><div class="cals">물량 13% · 9년</div></div></div>
+  <p>6월 안에서는 열흘 사이 차이가 거의 없었습니다. 7월 하순은 값이 높았지만 17년 중 9년만 나왔고, 같은 날 시장 평균보다는 6% 낮았습니다.</p>
+  <h3>영양 가을 (10~11월)</h3>
+  <div class="calrow"><div class="calc" style="background:var(--accent);color:var(--bg);border-color:var(--accent)"><div class="cald">10월 상순</div><div class="calv">132</div><div class="cals">물량 3% · 6년</div></div><div class="calc" style="background:var(--card)"><div class="cald">10월 중순</div><div class="calv">105</div><div class="cals">물량 13% · 15년</div></div><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">10월 하순</div><div class="calv">90</div><div class="cals">물량 35% · 17년</div></div><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">11월 상순</div><div class="calv">90</div><div class="cals">물량 31% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">11월 중순</div><div class="calv">98</div><div class="cals">물량 18% · 16년</div></div></div>
+  <p>물량의 3분의 2가 값이 가장 낮은 10월 하순~11월 상순에 나갔습니다. 10월 중순이 5%, 상순이 32% 더 받았습니다(상순은 6년뿐).</p>
+  <h3>봉화 여름 (6~8월)</h3>
+  <div class="calrow"><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">6월 하순</div><div class="calv">89</div><div class="cals">물량 11% · 13년</div></div><div class="calc" style="background:var(--card)"><div class="cald">7월 상순</div><div class="calv">90</div><div class="cals">물량 41% · 17년</div></div><div class="calc" style="background:var(--card)"><div class="cald">7월 중순</div><div class="calv">101</div><div class="cals">물량 28% · 17년</div></div><div class="calc" style="background:var(--card)"><div class="cald">7월 하순</div><div class="calv">105</div><div class="cals">물량 14% · 13년</div></div><div class="calc" style="background:var(--accent);color:var(--bg);border-color:var(--accent)"><div class="cald">8월 상순</div><div class="calv">126</div><div class="cals">물량 6% · 11년</div></div></div>
+  <p>실제 받은 값은 늦을수록 높았습니다. 7월은 시장 전체가 달 말에 오르기 때문입니다. 다만 늦게 나온 봉화 물건은 같은 날 평균보다 낮게 팔렸고(8월 상순 -13%), 최근 더운 해에는 7월 중순 이후 물건이 버티지 못했습니다. 밭이 버텨 주면 늦게, 못 버틸 밭이면 일찍입니다.</p>
+  <h3>봉화 가을 (9~11월)</h3>
+  <div class="calrow"><div class="calc" style="background:var(--accent);color:var(--bg);border-color:var(--accent)"><div class="cald">9월 하순</div><div class="calv">147</div><div class="cals">물량 2% · 5년</div></div><div class="calc" style="background:var(--card)"><div class="cald">10월 상순</div><div class="calv">122</div><div class="cals">물량 19% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">10월 중순</div><div class="calv">102</div><div class="cals">물량 25% · 17년</div></div><div class="calc" style="background:var(--card)"><div class="cald">10월 하순</div><div class="calv">81</div><div class="cals">물량 33% · 17년</div></div><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">11월 상순</div><div class="calv">80</div><div class="cals">물량 16% · 15년</div></div></div>
+  <p>10월 상순이 17년 중 9번 가장 좋은 열흘이었습니다. 물량의 절반은 값이 20% 낮은 10월 하순~11월 상순에 나갔습니다.</p>
+  <h3>고창 (11~12월)</h3>
+  <div class="calrow"><div class="calc" style="background:var(--card)"><div class="cald">11월 상순</div><div class="calv">99</div><div class="cals">물량 7% · 9년</div></div><div class="calc" style="background:var(--accent);color:var(--bg);border-color:var(--accent)"><div class="cald">11월 중순</div><div class="calv">113</div><div class="cals">물량 41% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">11월 하순</div><div class="calv">105</div><div class="cals">물량 38% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">12월 상순</div><div class="calv">88</div><div class="cals">물량 13% · 13년</div></div><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">12월 중순</div><div class="calv">76</div><div class="cals">물량 2% · 5년</div></div></div>
+  <p>11월 중순이 16년 중 9번 가장 좋았습니다. 12월로 넘어가면 12~24% 낮았습니다.</p>
+  <h3>해남 (11~2월)</h3>
+  <div class="calrow"><div class="calc" style="background:var(--accent);color:var(--bg);border-color:var(--accent)"><div class="cald">11월 상순</div><div class="calv">112</div><div class="cals">물량 1% · 8년</div></div><div class="calc" style="background:var(--accent);color:var(--bg);border-color:var(--accent)"><div class="cald">11월 중순</div><div class="calv">112</div><div class="cals">물량 7% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">11월 하순</div><div class="calv">110</div><div class="cals">물량 18% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">12월 상순</div><div class="calv">96</div><div class="cals">물량 17% · 16년</div></div><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">12월 중순</div><div class="calv">93</div><div class="cals">물량 12% · 16년</div></div><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">12월 하순</div><div class="calv">93</div><div class="cals">물량 11% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">1월 상순</div><div class="calv">96</div><div class="cals">물량 9% · 16년</div></div><div class="calc" style="background:var(--warn-soft);border-color:var(--warn)"><div class="cald">1월 중순</div><div class="calv">93</div><div class="cals">물량 9% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">1월 하순</div><div class="calv">100</div><div class="cals">물량 9% · 16년</div></div><div class="calc" style="background:var(--card)"><div class="cald">2월 상순</div><div class="calv">101</div><div class="cals">물량 8% · 16년</div></div></div>
+  <p>11월이 12~1월보다 10~12% 높았습니다. 가장 낮은 때는 12월 중순~1월 중순이고, 1월 하순부터 조금 되올랐습니다.</p>
+  <h3>달력을 볼 때 조심할 점</h3>
+  <ul>
+    <li>17년 평균입니다. 해마다 날씨와 작황에 따라 좋은 열흘이 앞뒤로 움직였습니다. 햇수가 적은 칸(5~9년)은 믿음이 덜 갑니다.</li>
+    <li>값이 좋은 열흘에 맞추려고 덜 자란 배추를 뽑으면 값을 덜 받습니다. 올해 영양 10월 중순 물건은 같은 날 평균보다 7% 낮았습니다.</li>
+    <li>대아청과에 나온 그 지역 물량 전체의 값입니다. 김치공장·절임공장에 내는 값은 다를 수 있습니다.</li>
+    <li>출하 시기는 밭 상태를 아시는 두 분이 정하실 일이고, 이 달력은 지난 17년에 시장이 어땠는지 보여 주는 참고 자료입니다.</li>
+  </ul>
+
+</details>
+</section>
+
+<section id="region">
+  <h2>20. 우리 4개 지역 성적표 (17년)</h2>
+  <p class="asof">11월 25일 기준</p>
+  <p class="lead">가락시장(대아청과)에서 해남 11월은 17년 모두 시장 평균보다 높게 팔렸습니다. 고창 11월은 17년 중 11년 평균보다 낮았고, 봉화 7월·10월은 최근 3년 연속 낮았습니다.</p>
+<details><summary>자세히 펼쳐 보기</summary>
+
+  <div class="chart" id="c-region"></div>
+  <p class="note">막대와 표의 숫자는 그 지역 배추가 같은 날 가락시장(대아청과) 전체 평균보다 몇 % 더 받았는지입니다(막대는 17년 평균). 위로 솟으면 더 받은 것, 아래로 내려가면 덜 받은 것입니다. 가락시장 한 곳에 나온 그 지역 물량 전체의 성적이며, 우리 물건만의 성적은 아닙니다.</p>
+  <div class="tw"><table><thead><tr><th>지역·출하 달</th><th>평균보다 높았던 해</th><th>17년 평균</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th><th>상위 25% 값에 팔린 비율</th></tr></thead><tbody>
+  <tr><td>영양 6월</td><td>17년 중 13년</td><td class="up">+5%</td><td class="dn">-1%</td><td class="up">+5%</td><td class="up">+2%</td><td class="dn">-11%</td><td>33%</td></tr>
+  <tr><td>영양 10월</td><td>17년 중 12년</td><td class="up">+5%</td><td class="up">+20%</td><td class="up">+5%</td><td class="dn">-1%</td><td class="up">+5%</td><td>33%</td></tr>
+  <tr><td>봉화 7월</td><td>17년 중 8년</td><td class="up">+3%</td><td class="up">+5%</td><td class="dn">-6%</td><td class="dn">-6%</td><td class="dn">-9%</td><td>31%</td></tr>
+  <tr><td>봉화 9월</td><td>거래 적음</td><td></td><td class="dn">-35%</td><td class="dn">-3%</td><td class="up">+1%</td><td>거래 없음</td><td>18%</td></tr>
+  <tr><td>봉화 10월</td><td>17년 중 10년</td><td class="up">+2%</td><td class="up">+9%</td><td class="dn">-18%</td><td class="dn">-8%</td><td class="dn">-9%</td><td>26%</td></tr>
+  <tr><td>고창 11월</td><td>17년 중 3년</td><td class="dn">-8%</td><td class="dn">-23%</td><td>0%</td><td class="up">+7%</td><td class="up">+1%</td><td>15%</td></tr>
+  <tr><td>해남 11월</td><td>17년 모두</td><td class="up">+13%</td><td class="up">+8%</td><td class="up">+3%</td><td class="up">+12%</td><td class="up">+3%</td><td>41%</td></tr>
+  <tr><td>해남 12월</td><td>16년 중 14년</td><td class="up">+4%</td><td>0%</td><td class="up">+1%</td><td class="up">+2%</td><td></td><td>32%</td></tr>
+  <tr><td>해남 1월</td><td>차이 없음</td><td>+1%</td><td class="dn">-1%</td><td>0%</td><td>0%</td><td>0%</td><td>29%</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>마지막 칸이 25%면 시장 평균이고, 높을수록 좋은 물건이 많았다는 뜻입니다.</li>
+    <li><b>해남</b>: 다른 산지와 섞이는 11월에 가장 돋보였습니다. 12~1월은 해남이 시장의 77~86%라 해남 값이 곧 시장 값입니다.</li>
+    <li><b>영양</b>: 6월과 10월 모두 길게 보면 시장 평균보다 5% 높았습니다. 다만 올해 6월은 -11%로 17년 중 가장 낮았습니다.</li>
+    <li><b>봉화</b>: 7월과 10월 모두 예전에는 평균보다 높은 해가 많았는데 최근 3년은 낮습니다.</li>
+    <li><b>고창 11월</b>: 좋았던 해는 2010년, 2025년, 올해뿐입니다. 해남과 같은 때에 나오면 값에서 밀렸습니다.</li>
+  </ul>
+
+</details>
+</section>
+
+
+
+
+
+
+
+
+
+<section id="base">
+  <h2>21. 기초 자료</h2>
+  <p class="asof">11월 26일 기준</p>
+  <p class="lead">농가가 농사에 쓰는 돈, 계약과 보험, 경매 값 읽는 법처럼 가끔 다시 찾아보게 되는 내용을 모았습니다. 초록 글씨 제목을 누르면 펼쳐집니다.</p>
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  <details><summary>배추 농사에 드는 돈 (농촌진흥청 소득조사)</summary>
+  <p>농가가 300평(10a)에 실제로 쓴 돈(경영비)입니다. 전남 가을배추는 2018년 86만 원에서 2025년 188만 원으로 2.2배가 됐습니다. 계약 단가를 정할 때 농가 쪽 바닥선을 가늠하는 숫자입니다.</p>
+  <div class="tw"><table><thead><tr><th>작형·지역</th><th>2018년</th><th>2022년</th><th>2025년</th><th>2025년 평당</th><th>2025년 10kg 한 망당</th></tr></thead><tbody>
+  <tr><td>가을배추 전남</td><td>86만 원</td><td>140만 원</td><td>188만 원</td><td>약 6,200원</td><td>약 1,950원</td></tr>
+  <tr><td>가을배추 전북</td><td>90만 원</td><td>149만 원</td><td>184만 원</td><td>약 6,100원</td><td>약 4,030원</td></tr>
+  <tr><td>가을배추 경북</td><td>117만 원</td><td>132만 원</td><td>140만 원</td><td>약 4,600원</td><td>약 2,310원</td></tr>
+  <tr><td>고랭지배추 경북</td><td>110만 원</td><td>147만 원</td><td>148만 원</td><td>약 4,900원</td><td>약 2,080원</td></tr>
+  <tr><td>봄배추 경북</td><td>75만 원</td><td>125만 원</td><td>152만 원</td><td>약 5,000원</td><td>약 1,650원</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>경영비는 종자·비료·농약·품삯·빌린 땅값처럼 밖으로 나간 돈입니다. 농가 자기 품과 자기 땅의 값은 빠져 있습니다.</li>
+    <li>한 망당 값은 경영비를 그해 수확량으로 나눈 것입니다. 전북은 2025년 수확량이 300평에 4.6톤으로 적어 한 망당 값이 높게 나왔습니다.</li>
+    <li>수확 작업비·운송비·경매 수수료처럼 산지유통인이 따로 내는 돈은 들어 있지 않을 수 있습니다. 표본 농가 평균이라 우리 계약 농가와는 다를 수 있습니다.</li>
+  </ul>
+  </details>
+  <details><summary>계약·보험·정부 사업에서 확인해 둘 것</summary>
+  <ul>
+    <li><b>농가와의 계약(두 분이 알려 주신 방식)</b>: 평당 값으로 계약합니다. 해남 쪽은 종자와 비닐을 상인이 대 주고, 농가는 거름 살포 같은 밭 준비, 모종 기르기, 비닐 깔기, 아주심기까지 한 뒤 물과 풀을 관리합니다. 영양·봉화는 종자와 비닐을 농가가 준비합니다. 어느 쪽이든 농약과 비료 주기는 상인이 합니다.</li>
+    <li><b>밭떼기 계약</b>(농수산물 유통 및 가격안정에 관한 법률 53조): 계약은 서면으로 해야 합니다. 따로 약속이 없으면, 사는 쪽이 계약서의 반출 약정일에서 10일 안에 가져가지 않으면 계약이 해제된 것으로 봅니다. 약정일이 지나기 전에 늦어지는 까닭과 가져갈 날을 서면으로 알리면 늦출 수 있고, 표준계약서는 한 번에 10일씩 두 번까지로 정하고 있습니다. 출하가 늦어질 밭은 약정일 전에 알려 두는 것이 안전합니다.</li>
+    <li><b>정부 수매</b>: 유통공사가 입찰로 사들이며 가장 낮은 값을 써낸 쪽부터 낙찰됩니다. 올해 봄배추부터는 낙찰가와 실제 도매가의 차이를 일부 메워 주는 도매가격 연동제가 들어왔습니다(한국농어민신문).</li>
+    <li><b>채소가격안정지원(산지유통인)</b>: 겨울배추와 여름배추가 대상입니다. 최근 3년 연평균 출하 5천 톤 이상인 산지유통법인을 통해 참여하며, 값이 기준보다 내리거나 출하정지를 할 때 지원받습니다(유통공사 공고).</li>
+  </ul>
+  <div class="tw"><table><thead><tr><th>농작물재해보험</th><th>가입 시기</th><th class="l">지역</th></tr></thead><tbody>
+  <tr><td>고랭지배추</td><td>5~7월</td><td class="l">강원·경북·전북</td></tr>
+  <tr><td>가을배추</td><td>8~9월</td><td class="l">전국. 고창은 올해(2026년)부터 가입 시작</td></tr>
+  <tr><td>월동배추</td><td>8~10월</td><td class="l">해남·무안·진도</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>가입은 농가(농업경영체)가 지역 농협에서 합니다. 계약 농가가 가입했는지 확인해 둘 만합니다.</li>
+    <li>가을배추는 값이 내릴 때도 보장하는 농업수입안정보험이 따로 있습니다. 해남에서는 무름병까지 보장하는 상품이 시범 운영 중입니다.</li>
+  </ul>
+  <p class="note">법과 제도는 해마다 바뀝니다. 계약이나 가입 전에 농협·군청·유통공사에 확인하십시오. 법률 자문이 아닙니다.</p>
+  </details>
+
+  <details><summary>경매 값 읽는 법</summary>
+  <ul>
+    <li>대아청과의 '기준일자'는 경매 다음 날입니다. 경매는 전날 밤 11시에 열리고(월요일자는 일요일 밤), 토요일 밤 경매는 없습니다.</li>
+    <li>한 망 10kg은 보통 3포기입니다. 포기당 값에 3을 곱하면 한 망 값과 비슷합니다.</li>
+    <li>상품·중품·하품의 값 차이가 큽니다. 농식품부가 든 예로 2022년 11월 23일 가락시장에서 포기당 상품 1,615원, 중품 1,006원, 하품 581원이었습니다.</li>
+    <li>경매에서 낙찰되지 않으면 그 자리에서 정가·수의로 거래하기도 합니다(농식품부). 대아청과 기록에는 값이 0원으로 적힌 줄이 더러 있는데, 이 보고서의 평균에서는 뺐습니다.</li>
+  </ul>
+  </details>
+</section>
+
+<section id="limits">
+  <h2>22. 이 보고서의 한계와 쓴 자료</h2>
+  <p class="asof">11월 28일 기준</p>
+  <p class="lead">대부분 대아청과 한 곳의 경매 값이고, 우리 물건이 아니라 지역 전체 물량의 성적입니다. 공장 납품 값, 등급, 품종 자료가 없고, 예측은 틀릴 수 있습니다. 하나씩 줄이는 방법도 아래에 적었습니다.</p>
+  <details><summary>한계 여섯 가지 펼쳐 보기</summary>
+  <ul>
+    <li><b>대부분 대아청과 한 곳의 경매 값입니다.</b> 가락 배추는 거의 대아청과가 받습니다. 김치공장·절임공장 납품 값은 들어 있지 않고, 밭떼기 값은 기사와 두 분 계약 값만 15장에 모았습니다.</li>
+    <li><b>지역 전체 물량의 성적이지 우리 물건의 성적이 아닙니다.</b> 두 분은 주로 김치공장과 거래하시고 대아청과에는 가끔 보내십니다. 가끔 보내는 물건은 같은 등급이라도 일 년 내내 보내는 상인의 물건보다 낮게 매겨지는 일이 잦고, 물건이 귀할 때는 그런 차이 없이 거래된다고 하십니다. 그래서 이 보고서의 경매 값은 시세의 흐름을 읽는 데 쓰시고, 우리 물건이 받을 값으로 그대로 보시면 안 됩니다.</li>
+    <li><b>품질을 직접 잰 자료가 없습니다.</b> 가락시장 등급 기록(특·상)을 따로 읽어 봤지만, 상은 대개 특 값의 60%로 매겨져 있고, 두 분 말씀으로는 배추 크기에 따라 정해지는 등급입니다(17장). 종자 품종은 어느 공개 자료에도 없습니다. 그래서 산지별 값 차이에는 품질과 출하 시기의 차이가 섞여 있습니다.</li>
+    <li><b>잘못 적힌 값은 뺐습니다.</b> 그날 가운데값의 5배가 넘거나 15분의 1에 못 미치는 449건과 값이 0원인 줄입니다.</li>
+    <li><b>통계와 밭은 다를 수 있습니다.</b> 꿀통 피해는 조사된 숫자가 없어 두 분이 보신 대로(평년보다 조금 많은 정도) 적었습니다. 두 분이 밭에서 보신 것이 가장 정확합니다.</li>
+    <li><b>예측은 틀릴 수 있습니다.</b> 맞았는지 틀렸는지는 '앞으로 두 달 값과 날씨'의 '지난 어림과 실제'에 매주 쌓습니다. 값은 물가 상승을 빼지 않은 숫자입니다.</li>
+  </ul>
+  </details>
+  <details><summary>쓴 자료와 찾아가는 길</summary>
+  <div class="tw"><table><thead><tr><th>출처</th><th class="l">볼 수 있는 것</th><th class="l">찾아가는 길</th></tr></thead><tbody>
+  <tr><td>대아청과</td><td class="l">날마다의 경매결과(2010년부터), 일일시황, 월별 전망</td><td class="l">dagreen.co.kr → 오늘의 경매결과</td></tr>
+  <tr><td>농업관측센터</td><td class="l">매달 초 엽근채소 관측(면적·생산량·값 전망), 해마다 1월 농업전망</td><td class="l">aglook.krei.re.kr</td></tr>
+  <tr><td>농넷 수급일보</td><td class="l">가락시장 전체 평균값, 산지별 반입량, 수급 위기단계. 유통공사 운영</td><td class="l">nongnet.or.kr → 생산정보 → 수급일보 → 배추</td></tr>
+  
+  <tr><td>농업날씨365(농촌진흥청)</td><td class="l">읍·면 관측 자료. 영양읍, 봉화 봉성면·석포면, 해남 삼산면·옥천면</td><td class="l">weather.rda.go.kr → 농업기상관측</td></tr>
+  <tr><td>농사로 농산물소득정보</td><td class="l">작목별·도별 300평당 수입, 경영비, 소득(2012년부터)</td><td class="l">nongsaro.go.kr → 농업경영 → 농산물소득정보</td></tr>
+  <tr><td>병해충관리시스템(NCPMS)</td><td class="l">달마다 병해충 발생정보, 지역별 예찰 결과</td><td class="l">ncpms.rda.go.kr → 병해충 발생정보</td></tr>
+  <tr><td>서울시농수산식품공사</td><td class="l">가락시장 법인별·품목별 하루 반입량</td><td class="l">data.seoul.go.kr 에서 '가락시장 반입물량' 검색</td></tr>
+  <tr><td>국가데이터처(옛 통계청)</td><td class="l">가을배추 재배면적(10월 말), 생산량(12월 하순)</td><td class="l">mods.go.kr → 새소식 → 보도자료</td></tr>
+  <tr><td>기상청</td><td class="l">3개월·1개월 전망, 중기예보, 관측소별 지난 날씨(해남·고창·봉화)</td><td class="l">weather.go.kr → 과거관측 → 요소별자료</td></tr>
+  <tr><td>정책브리핑</td><td class="l">농식품부 수급 대책 보도자료 원문</td><td class="l">korea.kr → 브리핑룸 → 보도자료</td></tr>
+  <tr><td>농민신문·농업인신문</td><td class="l">산지 현장 소식(병해, 밭떼기 거래, 조합장·경매사의 말)</td><td class="l">nongmin.com, nongupin.co.kr 에서 '배추' 검색</td></tr>
+  <tr><td>농촌진흥청</td><td class="l">재배 기술, 병해충, 농약 등록 정보</td><td class="l">nongsaro.go.kr, psis.rda.go.kr</td></tr>
+  <tr><td>유통공사(aT) 정책자금</td><td class="l">산지유통활성화자금, 노지채소수급안정자금의 대상과 조건</td><td class="l">at.or.kr 에서 정책자금 안내를 찾음(메뉴 위치는 확인하지 못했습니다)</td></tr>
+  <tr><td>농신보</td><td class="l">보증 대상, 한도, 신청 방법(자주 묻는 질문)</td><td class="l">nongshinbo.nonghyup.com 또는 가까운 농협 창구</td></tr>
+  <tr><td>중소벤처기업진흥공단</td><td class="l">매출채권 팩토링 신청 조건과 한도</td><td class="l">kosmes.or.kr → 매출채권팩토링, 전화 1811-3655</td></tr>
+  <tr><td>흙토람(농촌진흥청)</td><td class="l">지번별 흙의 성질, 작물 재배 적성</td><td class="l">soil.rda.go.kr</td></tr>
+  <tr><td>농지은행</td><td class="l">빌릴 수 있는 농지 매물</td><td class="l">fbo.or.kr, 전화 1577-7770</td></tr>
+  <tr><td>농업경영체 등록정보 현황서비스</td><td class="l">읍·면별, 품목별 재배 면적과 농가 수(2015~2025년)</td><td class="l">uni.agrix.go.kr 첫 화면 → 농업경영체 등록정보 현황 서비스 → 농작물 재배현황 → 지역별 품목별 현황</td></tr>
+  </tbody></table></div>
+  </details>
+<details><summary>한계를 넘는 방법 아홉 가지</summary>
+<p>위 한계는 아래처럼 하나씩 줄일 수 있습니다. 공개 자료로 되는 것은 아들과 Claude(AI)가 바로 할 수 있고, 장부나 정산서가 필요한 것은 두 분이 보내 주셔야 합니다.</p>
+<div class="tw"><table><thead><tr><th>지금 한계</th><th>넘는 방법</th><th>필요한 것</th></tr></thead><tbody>
+<tr><td class="l">1. 대아청과 한 곳의 값</td><td class="l">엄궁·구리·광주 같은 다른 도매시장 값과 전국 건별 경매를 함께 봅니다.</td><td class="l">공개 자료라 바로 할 수 있음</td></tr>
+<tr><td class="l">2. 우리 물건의 성적이 아님</td><td class="l">시장에 낸 날의 정산서와 건별 경매 기록을 맞춰, 우리 물건이 같은 날 평균보다 몇 % 받았는지 셈합니다.</td><td class="l">시장에 낼 때마다 정산서 사진</td></tr>
+<tr><td class="l">3. 공장 납품 값이 없음</td><td class="l">매달 장부로 '공장 kg 값 ÷ 그 주 대아청과 값'을 쌓아, 공장 값이 시세의 몇 %인지 숫자로 냅니다.</td><td class="l">매달 초 장부 엑셀</td></tr>
+<tr><td class="l">4. 밭떼기 값이 없음</td><td class="l">15장에 '요즘 밭떼기(포전) 값'을 실었습니다. 지금은 기사와 두 분 계약 값이고, 매달 새 기사와 월보를 보고 고칩니다.</td><td class="l">했음 (2026년 11월 27일)</td></tr>
+<tr><td class="l">5. 품질을 잰 자료가 없음</td><td class="l">밭별 기록 칸에 꿀통·삭감 비율과 망 크기(55·52·50망) 비율을 더해 밭마다 품질 점수를 냅니다.</td><td class="l">출하 때 숫자 몇 개</td></tr>
+<tr><td class="l">6. 꿀통 피해 숫자가 없음</td><td class="l">두 분이 밭에서 보신 것을 밭마다 한 줄씩 말로 적는 칸을 두고, 산지 기사와 함께 봅니다.</td><td class="l">가끔 말로 적기</td></tr>
+<tr><td class="l">7. 종자 품종이 없음</td><td class="l">계약 밭마다 품종과 아주심은 날을 적어 두면 2~3년 뒤 품종별 평당 수확량이 나옵니다.</td><td class="l">내년 계약부터</td></tr>
+<tr><td class="l">8. 예측이 틀릴 수 있음</td><td class="l">매주 '지난 어림과 실제'를 한 줄씩 쌓고, 지난 16번의 겨울을 한 해씩 빼고 맞혀 본 성적을 함께 적습니다. 농업관측센터 전망과 Claude 어림 가운데 어느 쪽이 더 맞았는지도 쌓습니다.</td><td class="l">했음 (2026년 11월 28일부터)</td></tr>
+<tr><td class="l">9. 물가 상승을 빼지 않음</td><td class="l">소비자물가지수로 나눠 '오늘 돈 값'으로 바꾼 값을 함께 보여 드립니다.</td><td class="l">공개 자료라 바로 할 수 있음</td></tr>
+</tbody></table></div>
+<p class="warn">이 가운데 했으면 하는 것을 이 장 아래 <b>이 장에 답하거나 묻기</b>에 번호나 말로 적어 보내 주시면 그대로 하겠습니다. 장부나 정산서가 필요한 것은 아들에게 보내 주시면 됩니다.</p>
+</details>
+</section>
+
+<section id="ask">
+  <h2>그 밖에 궁금한 점이나 더 알고 싶은 것</h2>
+  <p>장마다 아래에 답하거나 묻는 칸이 있습니다. 어느 장에도 맞지 않는 이야기나 새로 알고 싶은 것은 여기에 글로 적거나 말로 하신 뒤 보내기를 눌러 주세요. 아들에게 바로 전달됩니다.</p>
+  <label for="askbox" class="note">예: 12월 둘째 주 해남 날씨, 새로 거래를 틀 만한 김치공장, 이런 것도 알아봐 달라</label>
+  <textarea id="askbox" maxlength="2000" placeholder="여기에 적어 주세요"></textarea>
+  <div class="row"><button type="button" id="asksend">보내기</button><button type="button" id="askbtn" class="sub">적은 내용 복사하기</button></div>
+  <p id="askmsg" role="status" aria-live="polite"></p>
+  <p class="note">보내기가 안 되면 적은 내용 복사하기를 누른 뒤 카톡으로 아들에게 붙여넣어 보내 주세요.</p>
+</section>
+
+<footer>
+  <details><summary>자료 기준일과 보는 법</summary>
+  <p>자료: 대아청과 오늘의 경매결과(2010년 1월 4일~2026년 11월 28일, 10kg 그물망 배추 약 56만 7천 건. 쌈배추·절임배추·우거지·수입과 값이 0원이거나 잘못 적힌 줄 제외. 17년 분석 가운데 일부 장은 11월 25~27일까지 자료로 셈했고, 장마다 제목 아래에 기준일을 적었습니다), 대아청과 일일시황·월별 전망, 농업관측센터 엽근채소 2026년 11월호와 농업전망 2026, 국가데이터처 가을배추 재배면적(2026년 10월 30일)·생산량(2025년 12월 24일), 농림축산식품부 보도자료(11월 11일, 가격안정제 9월 10일), 농넷 일일 수급상황(11월 28일), 기상청 해남 과거관측과 광주지방기상청 10일 예보(11월 27일)·1개월 전망(11월 26일)·3개월 전망(11월 23일), 유통공사 정부수매 공고 게시판(11월 28일), 농민신문(11월 5~6일, 23일)·농업인신문(11월 20일), 농촌진흥청 배추 재배 기술.</p>
+  <p>보는 법: 대아청과 한 곳의 거래여서 가락시장 전체와 차이가 날 수 있습니다. 경매 기록에 등급과 품종 표시가 없어, 산지별 값 차이에는 품질과 출하 시기의 차이가 섞여 있습니다. 평균은 물량을 반영했고 물가 상승은 빼지 않았습니다. '기준 시세 전망' 장은 Claude(AI)의 판단이며 틀릴 수 있습니다.</p>
+  </details>
+</footer>
+</main>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+  function css(v){return 'var('+v+')';}
+  function fmt(v){return v.toLocaleString('ko-KR');}
+  var NAR=(document.documentElement.clientWidth||800)<560;
+  function line(id,labels,series,step,title){
+    var host=document.getElementById(id);if(!host)return;
+    var W=NAR?380:760,H=NAR?300:360,L=NAR?50:64,R=NAR?62:70,T=20,B=44,w=W-L-R,h=H-T-B;
+    var peak=0;series.forEach(function(s){s.v.forEach(function(x){if(x!=null&&x>peak)peak=x;});});
+    var mx=Math.ceil(peak*1.05/step)*step;
+    var x=function(i){return L+i*(w/(labels.length-1));},y=function(v){return T+h-v/mx*h;};
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title});
+    for(var t=0;t<=mx;t+=step){svg.appendChild(el('line',{x1:L,x2:L+w,y1:y(t),y2:y(t),stroke:css('--line')}));if(!(NAR&&mx/step>8&&Math.round(t/step)%2))svg.appendChild(el('text',{x:L-8,y:y(t)+5,'text-anchor':'end','font-size':13,fill:css('--muted')},fmt(t)));}
+    var sk=NAR?Math.ceil(labels.length/5):1;labels.forEach(function(l,i){if(i%sk)return;svg.appendChild(el('text',{x:x(i),y:H-14,'text-anchor':'middle','font-size':13,fill:css('--muted')},l));});
+    series.forEach(function(s){
+      var pts=[];s.v.forEach(function(v,i){if(v!=null)pts.push(x(i)+','+y(v));});
+      var col=s.accent?css('--accent'):css('--muted');
+      var a={points:pts.join(' '),fill:'none',stroke:col,'stroke-width':s.accent?3.5:2,'stroke-linejoin':'round'};
+      if(s.dash)a['stroke-dasharray']=s.dash;if(!s.accent)a['stroke-opacity']=.75;
+      svg.appendChild(el('polyline',a));
+      s.v.forEach(function(v,i){if(v==null)return;var c=el('circle',{cx:x(i),cy:y(v),r:s.accent?4.5:3,fill:col});c.appendChild(el('title',{},s.name+' '+labels[i]+': '+fmt(v)+'원'));svg.appendChild(c);});
+      if(s.accent){var li=-1;s.v.forEach(function(v,i){if(v!=null)li=i;});svg.appendChild(el('text',{x:x(li)+10,y:y(s.v[li])-8,'font-size':14,'font-weight':700,fill:col},fmt(s.v[li])+'원'));}
+    });
+    host.appendChild(svg);
+    var lg=document.createElement('div');lg.className='legend';
+    series.forEach(function(s){var sp=document.createElement('span');var i=document.createElement('i');i.style.borderTopColor=s.accent?'var(--accent)':'var(--muted)';i.style.borderTopStyle=s.dash?(s.dash.charAt(0)==='2'?'dotted':'dashed'):'solid';sp.appendChild(i);sp.appendChild(document.createTextNode(s.name));lg.appendChild(sp);});
+    host.appendChild(lg);
+  }
+  function bars(id,labels,vals,unit,title){
+    var host=document.getElementById(id);if(!host)return;
+    var W=NAR?380:760,H=NAR?270:320,L=NAR?8:20,R=NAR?8:20,T=30,B=40,w=W-L-R,h=H-T-B,peak=Math.max.apply(null,vals),band=w/vals.length;
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title});
+    vals.forEach(function(v,i){
+      var bh=v/peak*h,bx=L+i*band+band*.18;
+      var r=el('rect',{x:bx,y:T+h-bh,width:band*.64,height:bh,rx:3,fill:v===peak?css('--accent'):css('--muted'),'fill-opacity':v===peak?1:.55});
+      r.appendChild(el('title',{},labels[i]+': '+v+unit));svg.appendChild(r);
+      svg.appendChild(el('text',{x:L+i*band+band/2,y:T+h-bh-7,'text-anchor':'middle','font-size':NAR?11:14,'font-weight':v===peak?700:500,fill:css('--ink')},NAR?String(v):v+unit));
+      svg.appendChild(el('text',{x:L+i*band+band/2,y:H-14,'text-anchor':'middle','font-size':NAR?11:13,fill:css('--muted')},labels[i]));
+    });
+    svg.appendChild(el('line',{x1:L,x2:L+w,y1:T+h,y2:T+h,stroke:css('--line')}));
+    host.appendChild(svg);
+  }
+  function pm(id,labels,vals,title){
+    var host=document.getElementById(id);if(!host)return;
+    var W=NAR?380:760,H=NAR?300:330,L=NAR?8:20,R=NAR?8:20,T=34,B=88,w=W-L-R,h=H-T-B;
+    var mx=0,mn=0;vals.forEach(function(v){if(v==null)return;if(v>mx)mx=v;if(v<mn)mn=v;});
+    var span=(mx-mn)||1,band=w/vals.length,zero=T+h*(mx/span);
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title});
+    vals.forEach(function(v,i){
+      var cx=L+i*band+band/2;
+      String(labels[i]).split('|').forEach(function(t,k){svg.appendChild(el('text',{x:cx,y:H-34+k*17,'text-anchor':'middle','font-size':13,fill:css('--muted')},t));});
+      if(v==null)return;
+      var bh=Math.abs(v)/span*h,col=v>=0?css('--up'):css('--down');
+      var r=el('rect',{x:cx-band*.3,y:v>=0?zero-bh:zero,width:band*.6,height:Math.max(bh,1.5),rx:3,fill:col});
+      r.appendChild(el('title',{},String(labels[i]).replace('|',' ')+': '+(v>0?'+':'')+v+'%'));svg.appendChild(r);
+      svg.appendChild(el('text',{x:cx,y:v>=0?zero-bh-7:zero+bh+17,'text-anchor':'middle','font-size':14,'font-weight':700,fill:col},(v>0?'+':'')+v+'%'));
+    });
+    svg.appendChild(el('line',{x1:L,x2:L+w,y1:zero,y2:zero,stroke:css('--ink'),'stroke-opacity':.5}));
+    host.appendChild(svg);
+  }
+  var M=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  line('c-month',M,[
+    {name:'2023년',dash:'2 5',v:[3698,4389,5643,7175,6717,6222,5270,8362,8429,7766,5366,5652]},
+    {name:'2024년',dash:'8 5',v:[5524,6852,9481,11899,8389,5835,8061,13075,16043,14333,7434,9066]},
+    {name:'2025년',v:[12475,13104,11449,7985,4500,5127,7020,9437,9721,6124,9365,9109]},
+    {name:'2026년',accent:true,v:[8042,7657,6716,5180,4041,4136,4380,7186,9734,6209,5346,null]}
+  ],5000,'월별 평균 낙찰가 4년 비교');
+  line('c-two',['11일','12일','13일','14일','16일','17일','18일','19일','20일','21일','23일','24일','25일'],[
+    {name:'고창',dash:'8 5',v:[4852,5975,5025,5910,5384,5372,6105,6584,7079,5944,4454,4252,4620]},
+    {name:'해남',accent:true,v:[5212,5829,5117,5215,5341,5494,6431,7211,7558,6205,4790,4626,5882]}
+  ],2000,'11월 11일부터 25일까지 해남과 고창 평균 낙찰가');
+  line('c-winter',['11월 말','12월 1주','12월 2주','12월 3주','12월 4주','연말연시','1월 2주','1월 3주','1월 4주','1월 말'],[
+    {name:'2023 겨울',dash:'2 5',v:[4946,5359,5433,6324,5915,5654,5271,5038,5632,6018]},
+    {name:'2024 겨울',dash:'8 5',v:[8798,7982,8588,9709,10578,13437,13508,12672,11045,11828]},
+    {name:'2025 겨울',accent:true,v:[11277,10557,9018,8648,7891,8764,8275,7622,8068,8034]}
+  ],5000,'해남 배추 주간 평균 낙찰가, 최근 세 번의 겨울');
+  line('c-proj',['11월 말','12월 1주','12월 2주','12월 3주','12월 4주','연말연시','1월 2주','1월 3주','1월 4주','1월 말'],[
+    {name:'나머지 8번의 겨울 흐름을 올해에 대입',dash:'8 5',v:[5090,4920,4780,5040,4890,5470,5280,4960,4920,4800]},
+    {name:'김장철 값이 낮았던 8번의 겨울 흐름을 올해에 대입',accent:true,v:[5090,4400,3890,3820,3720,3990,3800,3890,3880,4970]}
+  ],1000,'지난 겨울들의 흐름을 올해 11월 마지막 주 해남 값에 대입한 그림');
+  bars('c-qual',M,[1.69,1.87,1.9,2.45,2.95,2.59,3.49,4.33,5.09,3,1.91,1.4],'배','달마다 좋은 배추 값이 나쁜 배추 값의 몇 배인지, 2023~2026년 평균');
+  pm('c-region',['영양|6월','영양|10월','봉화|7월','봉화|10월','고창|11월','해남|11월','해남|12월','해남|1월'],[5,5,3,2,-8,13,4,1],'우리 지역이 가락시장 평균보다 몇 퍼센트 더 받았는지, 17년 평균');
+  
+  
+  
+
+  var bb=document.getElementById('bigbtn');
+  function setBig(on,save){document.documentElement.classList.toggle('big',on);if(bb){bb.setAttribute('aria-pressed',on?'true':'false');bb.textContent=on?'글자 보통으로':'글자 크게';}if(save){try{localStorage.setItem('baechu-big',on?'1':'0');}catch(e){}}try{fitTables();}catch(e){}}
+  if(bb){setBig(document.documentElement.classList.contains('big'),false);bb.addEventListener('click',function(){setBig(!document.documentElement.classList.contains('big'),true);});}
+  Array.prototype.forEach.call(document.querySelectorAll('nav a'),function(a){a.addEventListener('click',function(ev){var id=(a.getAttribute('href')||'').slice(1);var t=document.getElementById(id);if(t){ev.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+
+  var API=window.__API||'';
+  var box=document.getElementById('askbox'),btn=document.getElementById('askbtn'),send=document.getElementById('asksend'),msg=document.getElementById('askmsg'),KEY='baechu-ask-draft';
+  try{var saved=localStorage.getItem(KEY);if(saved)box.value=saved;}catch(e){}
+  box.addEventListener('input',function(){msg.textContent='';try{localStorage.setItem(KEY,box.value);}catch(e){}});
+  function post(body,left){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(r){return r.json();}).catch(function(e){if(left>0){return new Promise(function(res){setTimeout(res,1500);}).then(function(){return post(body,left-1);});}throw e;});
+  }
+  send.addEventListener('click',function(){
+    if(curStop)curStop();var text=box.value.trim();
+    if(!text){msg.textContent='먼저 궁금한 점을 적어 주세요.';box.focus();return;}
+    if(!API){msg.textContent='지금은 보내기가 안 됩니다. 아래 복사하기를 눌러 카톡으로 보내 주세요.';return;}
+    send.disabled=true;msg.textContent='보내는 중입니다.';
+    post(JSON.stringify({fn:'saveRequest',a:[text,'맨 아래 칸']}),2).then(function(o){
+      send.disabled=false;
+      if(o&&o.r==='ok'){msg.textContent='아들에게 전달했습니다. 확인하고 답을 보고서에 더하겠습니다.';box.value='';try{localStorage.removeItem(KEY);}catch(e){}}
+      else{msg.textContent='전달이 안 됐습니다. 아래 복사하기를 눌러 카톡으로 보내 주세요.';}
+    },function(){send.disabled=false;msg.textContent='전달이 안 됐습니다. 아래 복사하기를 눌러 카톡으로 보내 주세요.';});
+  });
+  btn.addEventListener('click',function(){
+    var text=box.value.trim();
+    if(!text){msg.textContent='먼저 궁금한 점을 적어 주세요.';box.focus();return;}
+    var out='[배추 보고서 질문]\n'+text;
+    function ok(){msg.textContent='복사했습니다. 카톡을 열어 아들에게 붙여넣어 보내 주세요.';}
+    function manual(){box.focus();box.select();msg.textContent='복사가 막혀 있습니다. 적은 글을 길게 눌러 직접 복사해 주세요.';}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out).then(ok,manual);}else{manual();}}catch(e){manual();}
+  });
+
+
+  
+
+  var curStop=null;
+  function addMic(ta,row,m,key){
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){
+      var tip=document.createElement('p');tip.className='note';
+      tip.textContent='말로 적으려면 자판에 있는 마이크 단추를 누르고 말씀하시면 됩니다.';
+      if(/Android/i.test(navigator.userAgent)){var a=document.createElement('a');a.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';a.textContent=' 크롬으로 열면 말로 적기 단추가 나옵니다(여기를 누르면 크롬으로 엽니다).';tip.appendChild(a);}
+      row.parentNode.insertBefore(tip,row.nextSibling);return;
+    }
+    var mic=document.createElement('button');mic.type='button';mic.className='mic';mic.textContent='말로 적기';
+    var rec=null,want=false,base='';
+    function idle(){mic.textContent='말로 적기';mic.classList.remove('on');}
+    function stop(){want=false;try{if(rec)rec.stop();}catch(e){}}
+    function go(){
+      try{rec=new SR();}catch(e){want=false;idle();m.textContent='이 화면에서는 말로 적기가 안 됩니다. 자판의 마이크 단추를 써 주세요.';return;}
+      rec.lang='ko-KR';rec.interimResults=true;rec.continuous=false;
+      base=ta.value.replace(/\s+$/,'');if(base)base+=' ';
+      rec.onresult=function(ev){var s='';for(var i=0;i<ev.results.length;i++){s+=ev.results[i][0].transcript;}ta.value=base+s;try{localStorage.setItem(key,ta.value);}catch(e){}};
+      rec.onerror=function(ev){var c=ev.error;want=false;if(c==='not-allowed'||c==='service-not-allowed'){m.textContent='마이크 사용이 막혀 있습니다. 마이크를 허용해 주시거나 자판의 마이크 단추를 써 주세요.';}else if(c==='no-speech'){m.textContent='소리가 들리지 않아 멈췄습니다. 다시 누르고 말씀해 주세요.';}else if(c!=='aborted'){m.textContent='말로 적기가 멈췄습니다. 다시 누르거나 자판의 마이크 단추를 써 주세요.';}};
+      rec.onend=function(){if(want){go();}else{idle();if(m.textContent.indexOf('듣고 있습니다')===0)m.textContent='적힌 글을 확인하고 보내기를 눌러 주세요.';}};
+      try{rec.start();}catch(e){want=false;idle();m.textContent='말로 적기를 시작하지 못했습니다. 다시 눌러 주세요.';}
+    }
+    mic.addEventListener('click',function(){
+      if(want){stop();return;}
+      if(curStop&&curStop!==stop)curStop();
+      curStop=stop;want=true;mic.textContent='듣는 중 (누르면 멈춤)';mic.classList.add('on');m.textContent='듣고 있습니다. 말씀하세요. 다 하시면 단추를 다시 눌러 주세요.';go();
+    });
+    row.insertBefore(mic,row.firstChild);
+  }
+  addMic(box,document.querySelector('#ask .row'),msg,KEY);
+
+  var SKIP={p1:1,p2:1,p3:1,ref:1,ask:1};
+  Array.prototype.forEach.call(document.querySelectorAll('section'),function(s){
+    if(!s.id||SKIP[s.id])return;
+    var h2=s.querySelector('h2');if(!h2)return;
+    var name=h2.textContent.trim().slice(0,60);
+    var k='baechu-fb-'+s.id;
+    var d=document.createElement('div');d.className='fb';
+    var lb=document.createElement('label');lb.textContent='이 내용에 답하거나 묻기';lb.setAttribute('for','fb-'+s.id);
+    var hint=document.createElement('p');hint.className='note';hint.textContent='실제와 다른 점, 요즘 상황, 궁금한 점을 글로 적거나 말로 하신 뒤 보내기를 눌러 주세요. 아들에게 바로 전달됩니다.';
+    var ta=document.createElement('textarea');ta.id='fb-'+s.id;ta.maxLength=2000;ta.placeholder='여기에 적어 주세요';
+    var b=document.createElement('button');b.type='button';b.textContent='보내기';
+    var m=document.createElement('p');m.className='fbmsg';m.setAttribute('role','status');m.setAttribute('aria-live','polite');
+    try{var sv=localStorage.getItem(k);if(sv)ta.value=sv;}catch(e){}
+    ta.addEventListener('input',function(){m.textContent='';try{localStorage.setItem(k,ta.value);}catch(e){}});
+    b.addEventListener('click',function(){
+      if(curStop)curStop();var text=ta.value.trim();
+      if(!text){m.textContent='먼저 내용을 적어 주세요.';ta.focus();return;}
+      if(!API){m.textContent='지금은 보내기가 안 됩니다. 적은 글을 복사해 카톡으로 보내 주세요.';return;}
+      b.disabled=true;m.textContent='보내는 중입니다.';
+      post(JSON.stringify({fn:'saveRequest',a:[text,name]}),2).then(function(o){
+        b.disabled=false;
+        if(o&&o.r==='ok'){m.textContent='아들에게 전달했습니다. 확인하고 이 길잡이를 고치겠습니다.';ta.value='';try{localStorage.removeItem(k);}catch(e){}}
+        else{m.textContent='전달이 안 됐습니다. 적은 글을 복사해 카톡으로 보내 주세요.';}
+      },function(){b.disabled=false;m.textContent='전달이 안 됐습니다. 적은 글을 복사해 카톡으로 보내 주세요.';});
+    });
+    var row=document.createElement('div');row.className='fbrow';row.appendChild(b);d.appendChild(lb);d.appendChild(hint);d.appendChild(ta);d.appendChild(row);d.appendChild(m);addMic(ta,row,m,k);
+    var dt=document.createElement('details');dt.className='fbd';var sm=document.createElement('summary');sm.textContent='이 장에 답하거나 묻기 (누르면 적는 칸이 열립니다)';dt.appendChild(sm);dt.appendChild(d);if(ta.value)dt.open=true;s.appendChild(dt);
+  });
+  function fitTables(){
+    var mw=document.querySelector('main');var W=((mw&&mw.clientWidth)||800)-80;
+    Array.prototype.forEach.call(document.querySelectorAll('.tw'),function(w){
+      var t=w.querySelector('table');if(!t)return;
+      var hs=Array.prototype.map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim();});
+      if(!w.getAttribute('data-kind')){
+        var n=0,len=0;
+        Array.prototype.forEach.call(t.querySelectorAll('tbody tr'),function(r){Array.prototype.forEach.call(r.children,function(c,i){if(hs[i])c.setAttribute('data-l',hs[i]);n++;len+=c.textContent.trim().length;});});
+        w.setAttribute('data-kind',(n&&len/n>18)?'cards':'num');
+      }
+      var stack=w.getAttribute('data-kind')==='cards'||W<hs.length*(w.classList.contains('keep')?(document.documentElement.classList.contains('big')?80:60):125);
+      if(stack)w.classList.add('stack');else w.classList.remove('stack');
+    });
+  }
+  fitTables();window.addEventListener('resize',fitTables);
+
+
+
+  (function(){
+    var boxI=document.getElementById('inst'),txt=document.getElementById('insttxt'),ib=document.getElementById('instbtn');
+    if(!boxI)return;
+    var alone=false;try{alone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){}
+    if(alone)return;
+    var ua=navigator.userAgent||'',deferred=null;
+    var isIOS=/iPhone|iPad|iPod/i.test(ua),isAnd=/Android/i.test(ua),isKakao=/KAKAOTALK/i.test(ua);
+    function show(t){txt.textContent=t;boxI.hidden=false;}
+    if(isKakao){
+      show('카톡 안에서는 설치가 안 됩니다. 화면 귀퉁이의 점 세 개(더보기)를 눌러 다른 브라우저로 열기를 고른 뒤, 거기서 설치해 주세요.');
+      if(isAnd){var a=document.createElement('a');a.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';a.textContent=' 여기를 누르면 크롬으로 엽니다.';txt.appendChild(a);}
+      return;
+    }
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show('아래 단추를 누르면 바탕화면(홈 화면)에 배추 길잡이 아이콘이 생깁니다. 다음부터는 그 아이콘만 누르면 열립니다.');ib.hidden=false;});
+    ib.addEventListener('click',function(){if(!deferred)return;deferred.prompt();var p=deferred.userChoice;deferred=null;ib.hidden=true;if(p&&p.then){p.then(function(c){if(c&&c.outcome==='accepted'){show('설치했습니다. 바탕화면(홈 화면)의 배추 길잡이 아이콘으로 여시면 됩니다.');}else{show('설치를 미루셨습니다. 브라우저 메뉴의 앱 설치(홈 화면에 추가)로 언제든 설치할 수 있습니다.');}});}});
+    window.addEventListener('appinstalled',function(){ib.hidden=true;show('설치했습니다. 바탕화면(홈 화면)의 배추 길잡이 아이콘으로 여시면 됩니다.');});
+    if(isIOS){show('아이폰에서는 사파리로 연 뒤, 화면 아래 가운데의 공유 단추(네모에서 화살표가 올라가는 모양)를 누르고 홈 화면에 추가를 누르면 앱처럼 쓸 수 있습니다.');return;}
+    if(isAnd){setTimeout(function(){if(!deferred&&boxI.hidden){show('브라우저 메뉴(점 세 개 또는 줄 세 개)에서 홈 화면에 추가 또는 앱 설치를 누르면 앱처럼 쓸 수 있습니다.');}},4000);}
+  })();
+
+})();
+</script>
+<script>
+(function(){
+  var w=document.getElementById('fieldcalc');if(!w)return;
+  var KEY='baechu-fields',API=window.__API||'';
+  var list=[];try{list=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){list=[];}
+  var nm=document.getElementById('fc-name'),py=document.getElementById('fc-py'),tn=document.getElementById('fc-ton'),pr=document.getElementById('fc-price');
+  var out=document.getElementById('fc-out'),add=document.getElementById('fc-add'),ul=document.getElementById('fc-list'),snd=document.getElementById('fc-send'),msg=document.getElementById('fc-msg');
+  function num(v){v=String(v||'').replace(/,/g,'').replace(/[^0-9.]/g,'');var n=parseFloat(v);return isFinite(n)?n:0;}
+  function comma(n){return Math.round(n).toLocaleString('ko-KR');}
+  function calc(f){var per=f.p>0?f.t*1000/f.p:0;var unit=(per>0&&f.c>0)?f.c/per:0;return {per:per,unit:unit};}
+  function text(f){var r=calc(f);var s=(f.n||'이름 없는 밭')+': '+comma(f.p)+'평, '+f.t+'톤 → 평당 '+comma(r.per)+'kg';
+    if(r.unit){s+=', 1kg 밭값 '+comma(r.unit)+'원, 공장 400원이면 kg당 약 '+comma(283-r.unit)+'원 남음';}return s;}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){}}
+  function draw(){ul.innerHTML='';list.forEach(function(f,i){var li=document.createElement('li');li.appendChild(document.createTextNode(text(f)));
+    var x=document.createElement('button');x.type='button';x.className='sub';x.textContent='지우기';
+    x.addEventListener('click',function(){list.splice(i,1);save();draw();});li.appendChild(x);ul.appendChild(li);});
+    snd.hidden=!list.length;}
+  function cur(){return {n:nm.value.trim(),p:num(py.value),t:num(tn.value),c:num(pr.value)};}
+  function preview(){var f=cur();if(f.p>0&&f.t>0){out.textContent=text(f);}else{out.textContent='평수와 무게를 적으면 여기에 셈이 나옵니다.';}}
+  [nm,py,tn,pr].forEach(function(i){i.addEventListener('input',function(){msg.textContent='';preview();});});
+  add.addEventListener('click',function(){var f=cur();if(!(f.p>0&&f.t>0)){msg.textContent='평수와 실은 무게를 먼저 적어 주세요.';return;}
+    list.push(f);save();draw();nm.value='';py.value='';tn.value='';pr.value='';preview();msg.textContent='기록에 넣었습니다.';});
+  snd.addEventListener('click',function(){if(!list.length)return;
+    var body=list.map(function(f){return text(f);}).join('\n');
+    if(!API){msg.textContent='지금은 보내기가 안 됩니다. 화면을 찍어 카톡으로 보내 주세요.';return;}
+    snd.disabled=true;msg.textContent='보내는 중입니다.';
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'saveRequest',a:['[밭별 기록]\n'+body,'밭별 기록']})})
+    .then(function(r){return r.json();}).then(function(o){snd.disabled=false;msg.textContent=(o&&o.r==='ok')?'아들에게 보냈습니다. 기록은 이 폰에도 그대로 남아 있습니다.':'보내지 못했습니다. 화면을 찍어 카톡으로 보내 주세요.';})
+    .catch(function(){snd.disabled=false;msg.textContent='보내지 못했습니다. 화면을 찍어 카톡으로 보내 주세요.';});});
+  draw();preview();
+})();
+</script>
+</body>
+</html>

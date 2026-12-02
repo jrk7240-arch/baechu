@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배추사업 길잡이 (시험)</title><meta name="robots" content="noindex">
+<meta property="og:title" content="배추사업 길잡이">
+<meta property="og:description" content="시세 전망, 산지 출하 달력, 자본금과 좋은 밭, 돈 셈">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c7a4b">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="배추 길잡이">
+<style>body{margin:0;font-family:"Malgun Gothic",sans-serif;background:#f3f5ee;color:#1b2a1f}#w{max-width:600px;margin:0 auto;padding:60px 20px;font-size:20px;line-height:1.7;text-align:center}a{color:#2c7a4b}</style>
+</head>
+<body>
+<div id="w"><p id="m">보고서를 불러오는 중입니다. 잠시만 기다려 주세요.</p></div>
+<script>
+(function(){
+  if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}}
+  var API="https://script.google.com/macros/s/AKfycbzJoi4J7mFhEuoj5sa1IfzmVvuj4QdmGNkYsXjDmK2xBDVjQvS7R5GOX1uY2WvdnOEI/exec";
+  var SRC="app-test.html";
+  var KH="baechu-test-html",KT="baechu-test-time";
+  var m=document.getElementById("m");
+  var cached=null,ctime=0,shown=false;
+  try{cached=localStorage.getItem(KH);ctime=parseInt(localStorage.getItem(KT)||"0",10)||0;}catch(e){}
+  function when(t){var d=new Date(t);var h=d.getHours();return (d.getMonth()+1)+"월 "+d.getDate()+"일 "+(h<12?"오전 ":"오후 ")+((h%12)||12)+"시 "+d.getMinutes()+"분";}
+  function bar(text,btn){
+    try{
+      var b=document.getElementById("cachebar");
+      if(!b){b=document.createElement("div");b.id="cachebar";b.setAttribute("role","status");
+        b.style.cssText="position:sticky;top:0;z-index:50;background:#fbefd8;color:#5a3a00;border-bottom:2px solid #9a5b00;padding:10px 14px;font-size:16px;line-height:1.5;font-family:sans-serif;display:flex;flex-wrap:wrap;gap:8px;align-items:center";
+        document.body.insertBefore(b,document.body.firstChild);}
+      b.innerHTML="";var s=document.createElement("span");s.textContent=text;b.appendChild(s);
+      if(btn){var k=document.createElement("button");k.type="button";k.textContent="새 내용 보기";
+        k.style.cssText="font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border:0;border-radius:10px;background:#2c7a4b;color:#fff";
+        k.addEventListener("click",function(){location.reload();});b.appendChild(k);}
+      return b;
+    }catch(e){return null;}
+  }
+  function write(html){document.open();document.write(html);document.close();}
+  function save(html){try{localStorage.setItem(KH,html);localStorage.setItem(KT,String(Date.now()));}catch(e){}}
+  if(cached){
+    shown=true;write(cached);
+    setTimeout(function(){bar(when(ctime)+"에 받은 내용입니다. 새 내용을 확인하는 중입니다.");},0);
+  }
+  function fail(){
+    if(shown){bar("인터넷이 약해 "+when(ctime)+"에 받은 내용을 보여 드립니다.");return;}
+    m.innerHTML='보고서를 불러오지 못했습니다. <a href="'+API+'">여기를 눌러 열어 보세요.</a>';
+  }
+  function load(left){
+    fetch(SRC+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("http");return r.text();})
+    .then(function(t){
+      if(!t||t.indexOf("<head>")<0)throw new Error("empty");
+      var h=t.replace("<head>","<head><script>window.__API=\""+API+"\"<\/script>");
+      if(!shown){save(h);shown=true;write(h);return;}
+      if(h===cached){save(h);var b=bar("가장 새 내용입니다.");if(b){setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},2500);}return;}
+      save(h);
+      if((window.scrollY||0)<80){write(h);}else{bar("새 내용이 왔습니다.",true);}
+    })
+    .catch(function(){if(left>0){setTimeout(function(){load(left-1);},1500);}else{fail();}});
+  }
+  load(2);
+})();
+</script>
+</body>
+</html>
