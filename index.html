@@ -21,6 +21,7 @@
 (function(){
   if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}}
   var API="https://script.google.com/macros/s/AKfycbzJoi4J7mFhEuoj5sa1IfzmVvuj4QdmGNkYsXjDmK2xBDVjQvS7R5GOX1uY2WvdnOEI/exec";
+  var SRC="app.html";
   var KH="baechu-last-html",KT="baechu-last-time";
   var m=document.getElementById("m");
   var cached=null,ctime=0,shown=false;
@@ -50,14 +51,15 @@
     m.innerHTML='보고서를 불러오지 못했습니다. <a href="'+API+'">여기를 눌러 열어 보세요.</a>';
   }
   function load(left){
-    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:"getApp",a:[]})})
-    .then(function(r){return r.json();})
-    .then(function(o){
-      if(!o||!o.r)throw new Error("empty");
-      if(!shown){save(o.r);shown=true;write(o.r);return;}
-      if(o.r===cached){save(o.r);var b=bar("가장 새 내용입니다.");if(b){setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},2500);}return;}
-      save(o.r);
-      if((window.scrollY||0)<80){write(o.r);}else{bar("새 내용이 왔습니다.",true);}
+    fetch(SRC+"?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){if(!r.ok)throw new Error("http");return r.text();})
+    .then(function(t){
+      if(!t||t.indexOf("<head>")<0)throw new Error("empty");
+      var h=t.replace("<head>","<head><script>window.__API=\""+API+"\"<\/script>");
+      if(!shown){save(h);shown=true;write(h);return;}
+      if(h===cached){save(h);var b=bar("가장 새 내용입니다.");if(b){setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},2500);}return;}
+      save(h);
+      if((window.scrollY||0)<80){write(h);}else{bar("새 내용이 왔습니다.",true);}
     })
     .catch(function(){if(left>0){setTimeout(function(){load(left-1);},1500);}else{fail();}});
   }
