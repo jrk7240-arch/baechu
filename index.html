@@ -24,6 +24,7 @@
   var SRC="app.html";
   var KH="baechu-last-html",KT="baechu-last-time";
   var m=document.getElementById("m");
+  var last=0;
   var cached=null,ctime=0,shown=false;
   try{cached=localStorage.getItem(KH);ctime=parseInt(localStorage.getItem(KT)||"0",10)||0;}catch(e){}
   function when(t){var d=new Date(t);var h=d.getHours();return (d.getMonth()+1)+"월 "+d.getDate()+"일 "+(h<12?"오전 ":"오후 ")+((h%12)||12)+"시 "+d.getMinutes()+"분";}
@@ -40,7 +41,11 @@
       return b;
     }catch(e){return null;}
   }
-  function write(html){document.open();document.write(html);document.close();}
+  function write(html){
+    document.open();document.write(html);document.close();
+    // 앱을 켜 둔 채 30분 넘게 지나 다시 보면 새 내용이 있는지 확인한다.
+    document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-last>1800000)load(1);});
+  }
   function save(html){try{localStorage.setItem(KH,html);localStorage.setItem(KT,String(Date.now()));}catch(e){}}
   if(cached){
     shown=true;write(cached);
@@ -51,15 +56,16 @@
     m.innerHTML='보고서를 불러오지 못했습니다. <a href="'+API+'">여기를 눌러 열어 보세요.</a>';
   }
   function load(left){
-    fetch(SRC+"?t="+Date.now(),{cache:"no-store"})
+    last=Date.now();
+    fetch(SRC,{cache:"no-cache"})
     .then(function(r){if(!r.ok)throw new Error("http");return r.text();})
     .then(function(t){
       if(!t||t.indexOf("<head>")<0)throw new Error("empty");
       var h=t.replace("<head>","<head><script>window.__API=\""+API+"\"<\/script>");
-      if(!shown){save(h);shown=true;write(h);return;}
-      if(h===cached){save(h);var b=bar("가장 새 내용입니다.");if(b){setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},2500);}return;}
+      if(!shown){save(h);cached=h;ctime=Date.now();shown=true;write(h);return;}
+      if(h===cached){save(h);ctime=Date.now();var b=bar("가장 새 내용입니다.");if(b){setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);},2500);}return;}
       save(h);
-      if((window.scrollY||0)<80){write(h);}else{bar("새 내용이 왔습니다.",true);}
+      if((window.scrollY||0)<80){cached=h;ctime=Date.now();write(h);}else{bar("새 내용이 왔습니다.",true);}
     })
     .catch(function(){if(left>0){setTimeout(function(){load(left-1);},1500);}else{fail();}});
   }
