@@ -1,0 +1,37 @@
+# 배추사업 길잡이: 대아청과 경매 값을 매일 아침 읽어 data/daily.json 에 적는다.
+# 공개 저장소(baechu)에서만 돈다. 원본 저장소(baechu-src)에서는 건너뛴다.
+name: daily-price
+on:
+  schedule:
+    - cron: "40 21 * * *"   # 한국 시각 06:40
+    - cron: "40 23 * * *"   # 한국 시각 08:40 (첫 번째가 늦거나 실패했을 때)
+  push:
+    branches: [main]
+    paths-ignore: ["data/daily.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-price
+  cancel-in-progress: false
+jobs:
+  daily:
+    if: github.repository == 'jrk7240-arch/baechu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 경매 값 읽기
+        run: python tools/daily.py
+      - name: 바뀐 값 올리기
+        run: |
+          git config user.name "baechu-daily"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f data/daily.json
+          git diff --cached --quiet && exit 0
+          git commit -m "경매 값 $(TZ=Asia/Seoul date +%m-%d)"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
